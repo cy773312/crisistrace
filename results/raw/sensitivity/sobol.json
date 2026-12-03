@@ -1,0 +1,988 @@
+{
+  "schema": "crisistrace-sobol-experiment/v1",
+  "phase": "4.7",
+  "created_at": "2026-12-03T05:10:14.782Z",
+  "model_version": "crisistrace-model/v1",
+  "scenario": {
+    "id": "SYN-05",
+    "file": "benchmarks/scenarios/SYN-05.json",
+    "scenario_id": "syn-05-threat-feedback"
+  },
+  "design": {
+    "schema": "crisistrace-sampling-design/v1",
+    "design_id": "design-4aa87bb1edb1635e",
+    "description": "Exploratory uniform ranges; not empirical distributions.",
+    "sampling_strategy": "random",
+    "independence_assumption": "assumed_independent",
+    "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+    "parameters": [
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.55,
+        "upper": 0.95,
+        "fixed_value": 0.78,
+        "mean": 0.78,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.3,
+        "upper": 0.8,
+        "fixed_value": 0.55,
+        "mean": 0.55,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.5,
+        "upper": 0.9,
+        "fixed_value": 0.72,
+        "mean": 0.72,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.25,
+        "upper": 0.75,
+        "fixed_value": 0.5,
+        "mean": 0.5,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "初始信任",
+        "distribution": "uniform",
+        "lower": 0.05,
+        "upper": 0.3,
+        "fixed_value": 0.1,
+        "mean": 0.1,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      }
+    ],
+    "joint_distribution": null,
+    "correlation": null
+  },
+  "settings": {
+    "base_seed": 50007,
+    "stability_seed": 50008,
+    "N": 16384,
+    "replications": 2,
+    "bootstrap": 200,
+    "output": "mean final tension over the two inner seeds (conditional mean, not fully marginalized model noise)"
+  },
+  "feasibility": {
+    "ok": true,
+    "assessment_completed": true,
+    "schema": "crisistrace-sobol-feasibility/v1",
+    "status": "FEASIBLE_IN_PRINCIPLE",
+    "feasible_in_principle": true,
+    "k": 5,
+    "N": 16384,
+    "required_runs": 196608,
+    "budget": 393216,
+    "conditions": {
+      "independent_inputs": true,
+      "dimension_at_most_5": true,
+      "finite_bounds": true,
+      "continuous_output": true,
+      "stochastic_model_seed_fixed": true,
+      "budget_sufficient": true
+    },
+    "reasons": [
+      "固定模拟种子/CRN 只是必要条件，不是充分条件；Sobol 指数条件于该随机流，随机模型的期望输出通常需要重复平均或随机敏感性设计。"
+    ],
+    "recommendations": [
+      "先用 Morris 筛选降维；仅对少数参数做 Sobol。",
+      "为每次模型评估固定模拟种子，或使用共同随机数。",
+      "报告输入分布、变换方式和 Sobol 估计器；不要把指数解释为现实因果贡献。",
+      "当前版本不实现 Sobol；需要时单独设计并做收敛诊断。"
+    ],
+    "warnings": [
+      "非均匀输入（截断正态/Beta）通常需要先变换到独立均匀空间；Sobol 指数解释的是变换后输入。"
+    ],
+    "boundary": [
+      "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+      "模拟升级频率不是现实国际危机发生战争的客观概率。",
+      "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+      "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+      "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+      "结构不确定性不能通过加大参数扰动来代表。",
+      "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+    ]
+  },
+  "runs": [
+    {
+      "seed": 50007,
+      "result": {
+        "ok": true,
+        "schema": "crisistrace-sobol/v1",
+        "status": "COMPLETED",
+        "N": 16384,
+        "k": 5,
+        "replications": 2,
+        "seed": 50007,
+        "cost": 393216,
+        "variance": 76.16434996171219,
+        "first_order": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.022747684108288774,
+            "ci95": {
+              "下限": -0.06060139873160493,
+              "上限": 0.10097379765264891
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.31547981314333434,
+            "ci95": {
+              "下限": 0.16889373387452605,
+              "上限": 0.44364766918740445
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": -0.005835652066402084,
+            "ci95": {
+              "下限": -0.03263057973609392,
+              "上限": 0.025189445516026
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.24787248441903179,
+            "ci95": {
+              "下限": 0.1532921388959574,
+              "上限": 0.3533443935674242
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": -0.005168534539101103,
+            "ci95": {
+              "下限": -0.03749805910477396,
+              "上限": 0.02662748759898944
+            }
+          }
+        ],
+        "total_effect": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.30303810824298305,
+            "ci95": {
+              "下限": 0.278661970524645,
+              "上限": 0.33040847704236964
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.7736037185122572,
+            "ci95": {
+              "下限": 0.7440827040247007,
+              "上限": 0.8055662935692974
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.04413615400156848,
+            "ci95": {
+              "下限": 0.034808670730448306,
+              "上限": 0.052573496762979614
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.48936089225013024,
+            "ci95": {
+              "下限": 0.4567144302420446,
+              "上限": 0.5180093165989358
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03986974255778967,
+            "ci95": {
+              "下限": 0.03042033546857409,
+              "上限": 0.04824636683327511
+            }
+          }
+        ],
+        "convergence": {
+          "points": [
+            {
+              "sample_size": 4096,
+              "variance": 79.30785586158646,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.01855020999355596
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.37175156058694725
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.019285624703545657
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.33231016997564217
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.013477127404656267
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.2683284549035003
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7421379950581566
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.04592036987855835
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.46475615457011427
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.046680381705790884
+                }
+              ]
+            },
+            {
+              "sample_size": 8192,
+              "variance": 76.08933866681373,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.04588352805358994
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.3806076130750441
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": -0.0024022514866256124
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.3264921205726949
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": -0.003068345230300039
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.2936497971855527
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7523989980512428
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.04582118836976452
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.48461384689658826
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.04443190726760478
+                }
+              ]
+            },
+            {
+              "sample_size": 12288,
+              "variance": 75.00879423744333,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.05026253472229856
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.4106644411364259
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": -0.007894495027700111
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.23904979139152224
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.0005240578541960144
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.3103781799530231
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7815033165513721
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.04482187787486831
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.5008890380263122
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.04095399853668059
+                }
+              ]
+            },
+            {
+              "sample_size": 16384,
+              "variance": 76.16434996171219,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.022747684108288774
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.31547981314333434
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": -0.005835652066402084
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.24787248441903179
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": -0.005168534539101103
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.30303810824298305
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7736037185122572
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.04413615400156848
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.48936089225013024
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.03986974255778967
+                }
+              ]
+            }
+          ],
+          "converged": false,
+          "max_relative_change": 10.862526623192077,
+          "note": "启发式诊断：前缀样本的指数变化较大或出现符号翻转；考虑提高 N 或先用 Morris 筛选。"
+        },
+        "bootstrap": {
+          "iterations": 200,
+          "valid_iterations": 200,
+          "seed": 827784,
+          "method": "percentile_bootstrap"
+        },
+        "warnings": [
+          "重复种子数为 2：每个设计点用 2 个模拟种子平均；指数条件于该种子安排。",
+          "Sobol 指数是给定设计下的方差分解，不表示现实因果贡献。"
+        ],
+        "boundary": [
+          "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+          "模拟升级频率不是现实国际危机发生战争的客观概率。",
+          "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+          "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+          "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+          "结构不确定性不能通过加大参数扰动来代表。",
+          "没有经验数据、似然函数和可识别参数时，不引入 MCMC。",
+          "Sobol 一阶/总效应指数是给定输入分布、模型结构和种子安排下的方差分解，不是现实因果贡献。",
+          "指数只在研究者声明的参数分布与独立假设下成立；改变分布或独立性假设会改变指数。",
+          "Saltelli/Jansen 估计器存在有限样本的蒙特卡洛误差；bootstrap 区间只描述该误差，不是现实事件置信区间。",
+          "随机模型的指数条件于所用种子安排；重复种子平均降低但不消除模型内部随机性。",
+          "一阶指数之和小于 1 通常表示存在交互作用；总效应在理想条件下不小于一阶指数。"
+        ]
+      }
+    },
+    {
+      "seed": 50008,
+      "result": {
+        "ok": true,
+        "schema": "crisistrace-sobol/v1",
+        "status": "COMPLETED",
+        "N": 16384,
+        "k": 5,
+        "replications": 2,
+        "seed": 50008,
+        "cost": 393216,
+        "variance": 20.47640518133578,
+        "first_order": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.05130806637496008,
+            "ci95": {
+              "下限": -0.05155847376472268,
+              "上限": 0.14637902841728323
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.7610602700087503,
+            "ci95": {
+              "下限": 0.5424673252391462,
+              "上限": 0.9877997149741019
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.017744174264858224,
+            "ci95": {
+              "下限": -0.021418856555904878,
+              "上限": 0.057295483478796906
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.06047731597203321,
+            "ci95": {
+              "下限": -0.027446224556484298,
+              "上限": 0.1532138264529702
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.013968707090769765,
+            "ci95": {
+              "下限": -0.025789705340470533,
+              "上限": 0.05614669845776748
+            }
+          }
+        ],
+        "total_effect": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.20327014611738653,
+            "ci95": {
+              "下限": 0.19218111054247225,
+              "上限": 0.2156185720766573
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.913522418908401,
+            "ci95": {
+              "下限": 0.8929894075393346,
+              "上限": 0.934868036119063
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03730870366755003,
+            "ci95": {
+              "下限": 0.03266821759563884,
+              "上限": 0.041687859058119905
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.13939831614816978,
+            "ci95": {
+              "下限": 0.1298608640969746,
+              "上限": 0.15049864965553011
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03829192790886224,
+            "ci95": {
+              "下限": 0.03354004655217456,
+              "上限": 0.04205541199498818
+            }
+          }
+        ],
+        "convergence": {
+          "points": [
+            {
+              "sample_size": 4096,
+              "variance": 19.21982863932538,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.0414115274320903
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7401874167686988
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": -0.02454384352999275
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.0041916715034064555
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.052363648714608704
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.20914251332019418
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.8950538609192192
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.038633164565011376
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.137558965635357
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.041194063138142875
+                }
+              ]
+            },
+            {
+              "sample_size": 8192,
+              "variance": 20.064389876172275,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.07479724995149888
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7719221459433441
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.0010867592115699418
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.05898759712050437
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.026996739103348138
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.20559478168334613
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.9050149565722885
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.03952813925696412
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.13320205646212865
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.04095970359273936
+                }
+              ]
+            },
+            {
+              "sample_size": 12288,
+              "variance": 20.30837958954056,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.028434877918552773
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.6878801215894601
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.0017396159036179957
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.05702016335062104
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.010613490396794515
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.2101750879978717
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.9137136710276332
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.038755808218044016
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.1377061601912446
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.0396634987041216
+                }
+              ]
+            },
+            {
+              "sample_size": 16384,
+              "variance": 20.47640518133578,
+              "first_order": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.05130806637496008
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.7610602700087503
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.017744174264858224
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.06047731597203321
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.013968707090769765
+                }
+              ],
+              "total_effect": [
+                {
+                  "key": "actor:alpha:决心",
+                  "name": "决心",
+                  "estimate": 0.20327014611738653
+                },
+                {
+                  "key": "actor:alpha:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.913522418908401
+                },
+                {
+                  "key": "actor:beta:决心",
+                  "name": "决心",
+                  "estimate": 0.03730870366755003
+                },
+                {
+                  "key": "actor:beta:风险容忍",
+                  "name": "风险容忍",
+                  "estimate": 0.13939831614816978
+                },
+                {
+                  "key": "actor:beta:初始信任",
+                  "name": "初始信任",
+                  "estimate": 0.03829192790886224
+                }
+              ]
+            }
+          ],
+          "converged": false,
+          "max_relative_change": 13.072571543969222,
+          "note": "启发式诊断：前缀样本的指数变化较大或出现符号翻转；考虑提高 N 或先用 Morris 筛选。"
+        },
+        "bootstrap": {
+          "iterations": 200,
+          "valid_iterations": 200,
+          "seed": 827785,
+          "method": "percentile_bootstrap"
+        },
+        "warnings": [
+          "重复种子数为 2：每个设计点用 2 个模拟种子平均；指数条件于该种子安排。",
+          "Sobol 指数是给定设计下的方差分解，不表示现实因果贡献。"
+        ],
+        "boundary": [
+          "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+          "模拟升级频率不是现实国际危机发生战争的客观概率。",
+          "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+          "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+          "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+          "结构不确定性不能通过加大参数扰动来代表。",
+          "没有经验数据、似然函数和可识别参数时，不引入 MCMC。",
+          "Sobol 一阶/总效应指数是给定输入分布、模型结构和种子安排下的方差分解，不是现实因果贡献。",
+          "指数只在研究者声明的参数分布与独立假设下成立；改变分布或独立性假设会改变指数。",
+          "Saltelli/Jansen 估计器存在有限样本的蒙特卡洛误差；bootstrap 区间只描述该误差，不是现实事件置信区间。",
+          "随机模型的指数条件于所用种子安排；重复种子平均降低但不消除模型内部随机性。",
+          "一阶指数之和小于 1 通常表示存在交互作用；总效应在理想条件下不小于一阶指数。"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "first_order": [
+      {
+        "key": "actor:alpha:决心",
+        "run_a": 0.022747684108288774,
+        "run_b": 0.05130806637496008,
+        "difference": 0.02856038226667131
+      },
+      {
+        "key": "actor:alpha:风险容忍",
+        "run_a": 0.31547981314333434,
+        "run_b": 0.7610602700087503,
+        "difference": 0.445580456865416
+      },
+      {
+        "key": "actor:beta:决心",
+        "run_a": -0.005835652066402084,
+        "run_b": 0.017744174264858224,
+        "difference": 0.02357982633126031
+      },
+      {
+        "key": "actor:beta:风险容忍",
+        "run_a": 0.24787248441903179,
+        "run_b": 0.06047731597203321,
+        "difference": -0.18739516844699858
+      },
+      {
+        "key": "actor:beta:初始信任",
+        "run_a": -0.005168534539101103,
+        "run_b": 0.013968707090769765,
+        "difference": 0.01913724162987087
+      }
+    ],
+    "total_effect": [
+      {
+        "key": "actor:alpha:决心",
+        "run_a": 0.30303810824298305,
+        "run_b": 0.20327014611738653,
+        "difference": -0.09976796212559652
+      },
+      {
+        "key": "actor:alpha:风险容忍",
+        "run_a": 0.7736037185122572,
+        "run_b": 0.913522418908401,
+        "difference": 0.13991870039614385
+      },
+      {
+        "key": "actor:beta:决心",
+        "run_a": 0.04413615400156848,
+        "run_b": 0.03730870366755003,
+        "difference": -0.006827450334018451
+      },
+      {
+        "key": "actor:beta:风险容忍",
+        "run_a": 0.48936089225013024,
+        "run_b": 0.13939831614816978,
+        "difference": -0.34996257610196047
+      },
+      {
+        "key": "actor:beta:初始信任",
+        "run_a": 0.03986974255778967,
+        "run_b": 0.03829192790886224,
+        "difference": -0.0015778146489274295
+      }
+    ],
+    "note": "Two independent two-seed Sobol runs at N=16384. Differences are seed-arrangement and finite-sample variation, not a formal test."
+  },
+  "boundary": "Sobol indices are variance shares under the declared independent uniform design and seed arrangement. They are not real-world causal contributions; model noise is reduced by two inner seeds but not eliminated."
+}

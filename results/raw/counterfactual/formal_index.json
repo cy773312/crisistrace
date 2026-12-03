@@ -1,0 +1,1291 @@
+{
+  "schema": "crisistrace-counterfactual-formal-index/v1",
+  "phase": "4.6",
+  "version": "1.0.0-phase4.6",
+  "created_at": "2026-12-03T03:50:45.150Z",
+  "model_version": "crisistrace-model/v1",
+  "preregistration_manifest_sha256": "4f1f8eb34ec1f58296944e28287c6358ee0f09e99463bfc72c91ee916ad247c8",
+  "formal_seed_block": {
+    "start": 20001,
+    "end": 20050,
+    "count": 50
+  },
+  "stream_mode": "actor_round",
+  "total_runtime_ms": 2399.954042,
+  "experiment_files": [
+    "results/raw/counterfactual/formal/CF-01.json",
+    "results/raw/counterfactual/formal/CF-02.json",
+    "results/raw/counterfactual/formal/CF-03.json",
+    "results/raw/counterfactual/formal/CF-04.json",
+    "results/raw/counterfactual/formal/CF-05.json"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "CF-01",
+      "intervention_type": "INITIAL_PARAMETER",
+      "scenario_id": "syn-04-low-trust",
+      "n_comparable": 50,
+      "n_blocked": 0,
+      "differences": {
+        "final_tension": {
+          "n": 50,
+          "mean": -5.9498,
+          "median": -1.5400000000000027,
+          "sd": 10.663808044033798,
+          "standard_error": 1.5080901962415905,
+          "min": -61.74999999999999,
+          "max": 0,
+          "q25": -7.342499999999999,
+          "q75": 0,
+          "t_interval": {
+            "lower": -8.981061294445595,
+            "upper": -2.918538705554403,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -3.549999999999999,
+            "upper": -0.3999999999999986,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 15,
+          "negative": 35
+        },
+        "peak_tension": {
+          "n": 50,
+          "mean": -7.5214,
+          "median": -1.2349999999999959,
+          "sd": 10.950987842870331,
+          "standard_error": 1.5487035528770106,
+          "min": -35.269999999999996,
+          "max": 0,
+          "q25": -10.027500000000002,
+          "q75": 0,
+          "t_interval": {
+            "lower": -10.63429414128279,
+            "upper": -4.408505858717209,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -6.439999999999998,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 21,
+          "negative": 29
+        },
+        "round_count": {
+          "n": 50,
+          "mean": 0.1,
+          "median": 0,
+          "sd": 0.7071067811865478,
+          "standard_error": 0.10000000000000003,
+          "min": 0,
+          "max": 5,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.10100000000000003,
+            "upper": 0.30100000000000005,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 49,
+          "negative": 0
+        },
+        "mean_aggression": {
+          "n": 50,
+          "mean": -0.04936666666666666,
+          "median": -0.03250000000000003,
+          "sd": 0.05973499678806254,
+          "standard_error": 0.00844780426059913,
+          "min": -0.3370833333333334,
+          "max": 0,
+          "q25": -0.0696875,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.06634675323047091,
+            "upper": -0.03238658010286241,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.05499999999999999,
+            "upper": -0.02312499999999998,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 14,
+          "negative": 36
+        },
+        "escalation_round_share": {
+          "n": 50,
+          "mean": -0.07,
+          "median": 0,
+          "sd": 0.11338934190276817,
+          "standard_error": 0.01603567451474546,
+          "min": -0.625,
+          "max": 0,
+          "q25": -0.125,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.10223170577463839,
+            "upper": -0.03776829422536163,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.125,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 30,
+          "negative": 20
+        },
+        "action_difference_share": {
+          "n": 50,
+          "mean": 0.09125,
+          "median": 0.0625,
+          "sd": 0.08747063809270329,
+          "standard_error": 0.012370216270012967,
+          "min": 0,
+          "max": 0.3333333333333333,
+          "q25": 0,
+          "q75": 0.125,
+          "t_interval": {
+            "lower": 0.06638586529727394,
+            "upper": 0.11611413470272605,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0.0625,
+            "upper": 0.125,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 36,
+          "zero": 14,
+          "negative": 0
+        },
+        "common_horizon_final_tension": {
+          "n": 50,
+          "mean": -5.454200000000001,
+          "median": -1.5400000000000027,
+          "sd": 8.340254997814602,
+          "standard_error": 1.1794901731559397,
+          "min": -36.96999999999999,
+          "max": 0,
+          "q25": -7.342499999999999,
+          "q75": 0,
+          "t_interval": {
+            "lower": -7.82497524804344,
+            "upper": -3.0834247519565623,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -3.549999999999999,
+            "upper": -0.3999999999999986,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 15,
+          "negative": 35
+        }
+      },
+      "outcome": {
+        "changed": 10,
+        "unchanged": 40,
+        "proportion": 0.2,
+        "wilson_95": {
+          "lower": 0.11243629945973886,
+          "upper": 0.3303737210448524,
+          "method": "wilson_95"
+        },
+        "transitions": {
+          "危机降级 -> 危机降级": 9,
+          "僵持 -> 僵持": 16,
+          "持续对抗 -> 持续对抗": 3,
+          "僵持 -> 危机降级": 4,
+          "不对称妥协 -> 不对称妥协": 4,
+          "危机降级 -> 妥协降级": 1,
+          "妥协降级 -> 妥协降级": 6,
+          "持续对抗 -> 妥协降级": 1,
+          "冲突升级 -> 冲突升级": 2,
+          "持续对抗 -> 危机降级": 1,
+          "冲突升级 -> 僵持": 1,
+          "持续对抗 -> 僵持": 1,
+          "僵持 -> 妥协降级": 1
+        }
+      },
+      "path": {
+        "first_divergence": {
+          "none": 0,
+          "immediate": 50,
+          "delayed": 0,
+          "unknown": 0
+        },
+        "pairs_with_length_difference": 1,
+        "pairs_with_candidate_mechanism_change": 21,
+        "pairs_with_termination_change": 1
+      },
+      "direct_effect": {
+        "intervention_round": 1,
+        "application_check_passed": true,
+        "all_pairs_have_application": true,
+        "no_op_pairs": 0,
+        "no_op_application_count": 0
+      },
+      "cross_check_paired_module": {
+        "schema": "crisistrace-counterfactual-paired/v1",
+        "n_comparable": 50,
+        "n_blocked": 0,
+        "final_tension_mean": -5.9498,
+        "final_tension_median": -1.5400000000000027
+      }
+    },
+    {
+      "experiment_id": "CF-02",
+      "intervention_type": "DYNAMIC_STATE",
+      "scenario_id": "syn-05-threat-feedback",
+      "n_comparable": 50,
+      "n_blocked": 0,
+      "differences": {
+        "final_tension": {
+          "n": 50,
+          "mean": -2.9667999999999997,
+          "median": 0,
+          "sd": 10.11804761355688,
+          "standard_error": 1.4309080159828869,
+          "min": -50.209999999999994,
+          "max": 3.8900000000000006,
+          "q25": -0.24750000000000405,
+          "q75": 0,
+          "t_interval": {
+            "lower": -5.842925112125602,
+            "upper": -0.09067488787439748,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 32,
+          "negative": 17
+        },
+        "peak_tension": {
+          "n": 50,
+          "mean": -1.201,
+          "median": 0,
+          "sd": 3.4218602471492634,
+          "standard_error": 0.4839241170063839,
+          "min": -16.590000000000003,
+          "max": 3.8900000000000006,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -2.1736874751828315,
+            "upper": -0.22831252481716857,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 37,
+          "negative": 12
+        },
+        "round_count": {
+          "n": 50,
+          "mean": 0.28,
+          "median": 0,
+          "sd": 1.0109603435973793,
+          "standard_error": 0.14297138289367778,
+          "min": 0,
+          "max": 6,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.007372479616292282,
+            "upper": 0.5673724796162923,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 5,
+          "zero": 45,
+          "negative": 0
+        },
+        "mean_aggression": {
+          "n": 50,
+          "mean": -0.016404761904761898,
+          "median": 0,
+          "sd": 0.03277152158728818,
+          "standard_error": 0.00463459302883456,
+          "min": -0.15599999999999992,
+          "max": 0,
+          "q25": -0.01774999999999996,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.025720293892719362,
+            "upper": -0.007089229916804433,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.002999999999999975,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 32,
+          "negative": 18
+        },
+        "escalation_round_share": {
+          "n": 50,
+          "mean": -0.025095238095238094,
+          "median": 0,
+          "sd": 0.06980037712349725,
+          "standard_error": 0.009871263998680654,
+          "min": -0.4,
+          "max": 0.08333333333333337,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.0449364787325862,
+            "upper": -0.005253997457889983,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 39,
+          "negative": 10
+        },
+        "action_difference_share": {
+          "n": 50,
+          "mean": 0.03026190476190477,
+          "median": 0,
+          "sd": 0.047157070282363905,
+          "standard_error": 0.006669016835510027,
+          "min": 0,
+          "max": 0.16666666666666666,
+          "q25": 0,
+          "q75": 0.05,
+          "t_interval": {
+            "lower": 0.016857180922529618,
+            "upper": 0.04366662860127993,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0.025,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 18,
+          "zero": 32,
+          "negative": 0
+        },
+        "common_horizon_final_tension": {
+          "n": 50,
+          "mean": -2.2188,
+          "median": 0,
+          "sd": 5.206752930726851,
+          "standard_error": 0.7363460610559772,
+          "min": -24.459999999999994,
+          "max": 0,
+          "q25": -0.5075000000000012,
+          "q75": 0,
+          "t_interval": {
+            "lower": -3.698855582722514,
+            "upper": -0.7387444172774857,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.019999999999999574,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 32,
+          "negative": 18
+        }
+      },
+      "outcome": {
+        "changed": 5,
+        "unchanged": 45,
+        "proportion": 0.1,
+        "wilson_95": {
+          "lower": 0.04347512399157111,
+          "upper": 0.2136049033478839,
+          "method": "wilson_95"
+        },
+        "transitions": {
+          "妥协降级 -> 妥协降级": 2,
+          "冲突升级 -> 冲突升级": 25,
+          "僵持 -> 危机降级": 1,
+          "不对称妥协 -> 不对称妥协": 4,
+          "僵持 -> 僵持": 12,
+          "危机降级 -> 危机降级": 1,
+          "冲突升级 -> 不对称妥协": 1,
+          "冲突升级 -> 僵持": 2,
+          "持续对抗 -> 持续对抗": 1,
+          "持续对抗 -> 僵持": 1
+        }
+      },
+      "path": {
+        "first_divergence": {
+          "none": 0,
+          "immediate": 50,
+          "delayed": 0,
+          "unknown": 0
+        },
+        "pairs_with_length_difference": 5,
+        "pairs_with_candidate_mechanism_change": 14,
+        "pairs_with_termination_change": 2
+      },
+      "direct_effect": {
+        "intervention_round": 3,
+        "application_check_passed": true,
+        "all_pairs_have_application": true,
+        "no_op_pairs": 0,
+        "no_op_application_count": 0
+      },
+      "cross_check_paired_module": {
+        "schema": "crisistrace-counterfactual-paired/v1",
+        "n_comparable": 50,
+        "n_blocked": 0,
+        "final_tension_mean": -2.9667999999999997,
+        "final_tension_median": 0
+      }
+    },
+    {
+      "experiment_id": "CF-03",
+      "intervention_type": "ACTION",
+      "scenario_id": "syn-11-paired-intervention",
+      "n_comparable": 50,
+      "n_blocked": 0,
+      "differences": {
+        "final_tension": {
+          "n": 50,
+          "mean": 5.135400000000001,
+          "median": 1.8350000000000026,
+          "sd": 12.510990304854502,
+          "standard_error": 1.769321216784354,
+          "min": 0,
+          "max": 69.37,
+          "q25": 1.049999999999999,
+          "q75": 2.1875,
+          "t_interval": {
+            "lower": 1.5790643542634495,
+            "upper": 8.691735645736552,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 1.5300000000000011,
+            "upper": 1.8500000000000014,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 44,
+          "zero": 6,
+          "negative": 0
+        },
+        "peak_tension": {
+          "n": 50,
+          "mean": 11.226799999999995,
+          "median": 10.790000000000003,
+          "sd": 8.401093087284805,
+          "standard_error": 1.1880939782797026,
+          "min": 0,
+          "max": 33.71,
+          "q25": 4.692500000000001,
+          "q75": 16.419999999999998,
+          "t_interval": {
+            "lower": 8.838731103657793,
+            "upper": 13.614868896342198,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 6.539999999999999,
+            "upper": 12.235000000000007,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 44,
+          "zero": 6,
+          "negative": 0
+        },
+        "round_count": {
+          "n": 50,
+          "mean": -0.18,
+          "median": 0,
+          "sd": 0.896478370842128,
+          "standard_error": 0.12678118704190744,
+          "min": -5,
+          "max": 0,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.4348301859542339,
+            "upper": 0.07483018595423391,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 48,
+          "negative": 2
+        },
+        "mean_aggression": {
+          "n": 50,
+          "mean": 0.05505,
+          "median": 0.04749999999999999,
+          "sd": 0.05859317975912995,
+          "standard_error": 0.00828632694779263,
+          "min": 0,
+          "max": 0.37000000000000005,
+          "q25": 0.024375000000000063,
+          "q75": 0.062499999999999944,
+          "t_interval": {
+            "lower": 0.03839448283493682,
+            "upper": 0.07170551716506318,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0.04125000000000001,
+            "upper": 0.05124999999999999,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 44,
+          "zero": 6,
+          "negative": 0
+        },
+        "escalation_round_share": {
+          "n": 50,
+          "mean": 0.135,
+          "median": 0.125,
+          "sd": 0.11528580279692124,
+          "standard_error": 0.016303874586447612,
+          "min": 0,
+          "max": 0.75,
+          "q25": 0.125,
+          "q75": 0.125,
+          "t_interval": {
+            "lower": 0.1022292120812403,
+            "upper": 0.1677707879187597,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0.125,
+            "upper": 0.125,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 43,
+          "zero": 7,
+          "negative": 0
+        },
+        "action_difference_share": {
+          "n": 50,
+          "mean": 0.07208333333333333,
+          "median": 0.0625,
+          "sd": 0.04337689137335016,
+          "standard_error": 0.00613441880737763,
+          "min": 0,
+          "max": 0.1875,
+          "q25": 0.0625,
+          "q75": 0.0625,
+          "t_interval": {
+            "lower": 0.0597531515305043,
+            "upper": 0.08441351513616237,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0.0625,
+            "upper": 0.0625,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 44,
+          "zero": 6,
+          "negative": 0
+        },
+        "common_horizon_final_tension": {
+          "n": 50,
+          "mean": 3.323600000000001,
+          "median": 1.8350000000000026,
+          "sd": 5.559996608426508,
+          "standard_error": 0.7863022610385179,
+          "min": 0,
+          "max": 24.450000000000003,
+          "q25": 1.049999999999999,
+          "q75": 2.1875,
+          "t_interval": {
+            "lower": 1.7431324553125804,
+            "upper": 4.904067544687422,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 1.5300000000000011,
+            "upper": 1.8500000000000014,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 44,
+          "zero": 6,
+          "negative": 0
+        }
+      },
+      "outcome": {
+        "changed": 6,
+        "unchanged": 44,
+        "proportion": 0.12,
+        "wilson_95": {
+          "lower": 0.05617523710624646,
+          "upper": 0.23805078886623582,
+          "method": "wilson_95"
+        },
+        "transitions": {
+          "危机降级 -> 危机降级": 10,
+          "僵持 -> 僵持": 17,
+          "持续对抗 -> 持续对抗": 5,
+          "妥协降级 -> 妥协降级": 7,
+          "不对称妥协 -> 不对称妥协": 3,
+          "危机降级 -> 持续对抗": 2,
+          "妥协降级 -> 危机降级": 1,
+          "僵持 -> 冲突升级": 1,
+          "冲突升级 -> 冲突升级": 2,
+          "危机降级 -> 冲突升级": 1,
+          "妥协降级 -> 僵持": 1
+        }
+      },
+      "path": {
+        "first_divergence": {
+          "none": 6,
+          "immediate": 44,
+          "delayed": 0,
+          "unknown": 0
+        },
+        "pairs_with_length_difference": 2,
+        "pairs_with_candidate_mechanism_change": 15,
+        "pairs_with_termination_change": 2
+      },
+      "direct_effect": {
+        "intervention_round": 3,
+        "application_check_passed": true,
+        "all_pairs_have_application": true,
+        "no_op_pairs": 6,
+        "no_op_application_count": 6
+      },
+      "cross_check_paired_module": {
+        "schema": "crisistrace-counterfactual-paired/v1",
+        "n_comparable": 50,
+        "n_blocked": 0,
+        "final_tension_mean": 5.135400000000001,
+        "final_tension_median": 1.8350000000000026
+      }
+    },
+    {
+      "experiment_id": "CF-04",
+      "intervention_type": "INFORMATION",
+      "scenario_id": "syn-02-capability-asymmetry",
+      "n_comparable": 50,
+      "n_blocked": 0,
+      "differences": {
+        "final_tension": {
+          "n": 50,
+          "mean": 1.2886000000000002,
+          "median": 0,
+          "sd": 3.4712945359191334,
+          "standard_error": 0.4909151811688457,
+          "min": -1.6900000000000048,
+          "max": 14.549999999999997,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": 0.3018604858506204,
+            "upper": 2.2753395141493797,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 11,
+          "zero": 30,
+          "negative": 9
+        },
+        "peak_tension": {
+          "n": 50,
+          "mean": 1.3526000000000002,
+          "median": 0,
+          "sd": 7.987756654239475,
+          "standard_error": 1.1296393793361403,
+          "min": -9.61,
+          "max": 43.970000000000006,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.9179751524656417,
+            "upper": 3.623175152465642,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 7,
+          "zero": 33,
+          "negative": 10
+        },
+        "round_count": {
+          "n": 50,
+          "mean": 0,
+          "median": 0,
+          "sd": 0,
+          "standard_error": 0,
+          "min": 0,
+          "max": 0,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": 0,
+            "upper": 0,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 50,
+          "negative": 0
+        },
+        "mean_aggression": {
+          "n": 50,
+          "mean": 0.004850000000000005,
+          "median": 0,
+          "sd": 0.027133033936739267,
+          "standard_error": 0.003837190458166612,
+          "min": -0.04749999999999999,
+          "max": 0.11124999999999996,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.0028627528209148843,
+            "upper": 0.012562752820914895,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 11,
+          "zero": 30,
+          "negative": 9
+        },
+        "escalation_round_share": {
+          "n": 50,
+          "mean": 0.015,
+          "median": 0,
+          "sd": 0.059974484370523815,
+          "standard_error": 0.008481672919312799,
+          "min": -0.125,
+          "max": 0.25,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.0020481625678187253,
+            "upper": 0.03204816256781873,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 7,
+          "zero": 41,
+          "negative": 2
+        },
+        "action_difference_share": {
+          "n": 50,
+          "mean": 0.03,
+          "median": 0,
+          "sd": 0.042333105682606044,
+          "standard_error": 0.0059868052193715006,
+          "min": 0,
+          "max": 0.1875,
+          "q25": 0,
+          "q75": 0.0625,
+          "t_interval": {
+            "lower": 0.017966521509063284,
+            "upper": 0.042033478490936714,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0.0625,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 20,
+          "zero": 30,
+          "negative": 0
+        },
+        "common_horizon_final_tension": {
+          "n": 50,
+          "mean": 1.2886000000000002,
+          "median": 0,
+          "sd": 3.4712945359191334,
+          "standard_error": 0.4909151811688457,
+          "min": -1.6900000000000048,
+          "max": 14.549999999999997,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": 0.3018604858506204,
+            "upper": 2.2753395141493797,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 11,
+          "zero": 30,
+          "negative": 9
+        }
+      },
+      "outcome": {
+        "changed": 2,
+        "unchanged": 48,
+        "proportion": 0.04,
+        "wilson_95": {
+          "lower": 0.011038652660826577,
+          "upper": 0.13460337877954667,
+          "method": "wilson_95"
+        },
+        "transitions": {
+          "危机降级 -> 危机降级": 13,
+          "危机降级 -> 僵持": 1,
+          "持续对抗 -> 持续对抗": 5,
+          "僵持 -> 僵持": 15,
+          "不对称妥协 -> 僵持": 1,
+          "妥协降级 -> 妥协降级": 10,
+          "不对称妥协 -> 不对称妥协": 3,
+          "冲突升级 -> 冲突升级": 2
+        }
+      },
+      "path": {
+        "first_divergence": {
+          "none": 30,
+          "immediate": 4,
+          "delayed": 16,
+          "unknown": 0
+        },
+        "pairs_with_length_difference": 0,
+        "pairs_with_candidate_mechanism_change": 49,
+        "pairs_with_termination_change": 0
+      },
+      "direct_effect": {
+        "intervention_round": 2,
+        "application_check_passed": true,
+        "all_pairs_have_application": true,
+        "no_op_pairs": 0,
+        "no_op_application_count": 0
+      },
+      "cross_check_paired_module": {
+        "schema": "crisistrace-counterfactual-paired/v1",
+        "n_comparable": 50,
+        "n_blocked": 0,
+        "final_tension_mean": 1.2886000000000002,
+        "final_tension_median": 0
+      }
+    },
+    {
+      "experiment_id": "CF-05",
+      "intervention_type": "RULE",
+      "scenario_id": "syn-09a-fast-path",
+      "n_comparable": 50,
+      "n_blocked": 0,
+      "differences": {
+        "final_tension": {
+          "n": 50,
+          "mean": -16.010399999999997,
+          "median": -9.559999999999999,
+          "sd": 18.290551476271087,
+          "standard_error": 2.5866745961025805,
+          "min": -60.46000000000001,
+          "max": 3.1700000000000017,
+          "q25": -27.4925,
+          "q75": -0.09750000000000014,
+          "t_interval": {
+            "lower": -21.209615938166184,
+            "upper": -10.81118406183381,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -14.689999999999998,
+            "upper": -4.621125000000011,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 12,
+          "negative": 37
+        },
+        "peak_tension": {
+          "n": 50,
+          "mean": -4.1160000000000005,
+          "median": 0,
+          "sd": 6.246539940198078,
+          "standard_error": 0.8833941501333343,
+          "min": -27.29,
+          "max": 3.1700000000000017,
+          "q25": -6.837499999999999,
+          "q75": 0,
+          "t_interval": {
+            "lower": -5.891622241768003,
+            "upper": -2.3403777582319987,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -3.8399999999999963,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 1,
+          "zero": 25,
+          "negative": 24
+        },
+        "round_count": {
+          "n": 50,
+          "mean": 0.38,
+          "median": 0,
+          "sd": 0.8780776777502463,
+          "standard_error": 0.12417893606914703,
+          "min": 0,
+          "max": 3,
+          "q25": 0,
+          "q75": 0,
+          "t_interval": {
+            "lower": 0.1304003385010145,
+            "upper": 0.6295996614989855,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 9,
+          "zero": 41,
+          "negative": 0
+        },
+        "mean_aggression": {
+          "n": 50,
+          "mean": -0.08605999999999998,
+          "median": -0.08250000000000002,
+          "sd": 0.08533324537623016,
+          "standard_error": 0.01206794329323759,
+          "min": -0.37499999999999994,
+          "max": 0,
+          "q25": -0.11166666666666673,
+          "q75": -0.009249999999999994,
+          "t_interval": {
+            "lower": -0.11031656601940754,
+            "upper": -0.06180343398059243,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.09866666666666665,
+            "upper": -0.0533333333333334,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 12,
+          "negative": 38
+        },
+        "escalation_round_share": {
+          "n": 50,
+          "mean": -0.13566666666666669,
+          "median": -0.14166666666666672,
+          "sd": 0.15939973853175207,
+          "standard_error": 0.0225425272070329,
+          "min": -0.6666666666666667,
+          "max": 0,
+          "q25": -0.16666666666666669,
+          "q75": 0,
+          "t_interval": {
+            "lower": -0.18097714635280282,
+            "upper": -0.09035618698053055,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -0.16666666666666666,
+            "upper": 0,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 23,
+          "negative": 27
+        },
+        "action_difference_share": {
+          "n": 50,
+          "mean": 0.126,
+          "median": 0.14583333333333331,
+          "sd": 0.10251430960343723,
+          "standard_error": 0.014497712697849535,
+          "min": 0,
+          "max": 0.5,
+          "q25": 0.08333333333333333,
+          "q75": 0.16666666666666666,
+          "t_interval": {
+            "lower": 0.09685959747732244,
+            "upper": 0.15514040252267755,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": 0.08333333333333333,
+            "upper": 0.16666666666666666,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 38,
+          "zero": 12,
+          "negative": 0
+        },
+        "common_horizon_final_tension": {
+          "n": 50,
+          "mean": -13.949399999999994,
+          "median": -9.559999999999999,
+          "sd": 14.795948205712348,
+          "standard_error": 2.092463062068826,
+          "min": -53.879999999999995,
+          "max": 0,
+          "q25": -20.590000000000003,
+          "q75": -0.6225000000000005,
+          "t_interval": {
+            "lower": -18.155250754758335,
+            "upper": -9.743549245241653,
+            "df": 49,
+            "t": 2.01,
+            "method": "t_approximation_descriptive"
+          },
+          "median_bootstrap": {
+            "lower": -14.158624999999999,
+            "upper": -5.649999999999995,
+            "iterations": 1000,
+            "seed": 20261203,
+            "method": "percentile_bootstrap_descriptive"
+          },
+          "positive": 0,
+          "zero": 12,
+          "negative": 38
+        }
+      },
+      "outcome": {
+        "changed": 21,
+        "unchanged": 29,
+        "proportion": 0.42,
+        "wilson_95": {
+          "lower": 0.2937479723456693,
+          "upper": 0.5576680331222217,
+          "method": "wilson_95"
+        },
+        "transitions": {
+          "冲突升级 -> 冲突升级": 15,
+          "僵持 -> 僵持": 7,
+          "僵持 -> 不对称妥协": 1,
+          "持续对抗 -> 持续对抗": 4,
+          "冲突升级 -> 僵持": 10,
+          "僵持 -> 妥协降级": 2,
+          "妥协降级 -> 妥协降级": 1,
+          "冲突升级 -> 持续对抗": 2,
+          "僵持 -> 危机降级": 1,
+          "持续对抗 -> 妥协降级": 1,
+          "冲突升级 -> 不对称妥协": 2,
+          "不对称妥协 -> 不对称妥协": 2,
+          "僵持 -> 持续对抗": 1,
+          "持续对抗 -> 不对称妥协": 1
+        }
+      },
+      "path": {
+        "first_divergence": {
+          "none": 12,
+          "immediate": 11,
+          "delayed": 27,
+          "unknown": 0
+        },
+        "pairs_with_length_difference": 9,
+        "pairs_with_candidate_mechanism_change": 50,
+        "pairs_with_termination_change": 7
+      },
+      "direct_effect": {
+        "intervention_round": 2,
+        "application_check_passed": true,
+        "all_pairs_have_application": true,
+        "no_op_pairs": 0,
+        "no_op_application_count": 0
+      },
+      "cross_check_paired_module": {
+        "schema": "crisistrace-counterfactual-paired/v1",
+        "n_comparable": 50,
+        "n_blocked": 0,
+        "final_tension_mean": -16.010399999999997,
+        "final_tension_median": -9.559999999999999
+      }
+    }
+  ],
+  "boundary": "Descriptive model-internal contrasts; no causal identification and no empirical validation."
+}

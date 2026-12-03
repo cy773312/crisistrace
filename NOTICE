@@ -1,0 +1,27 @@
+CrisisTrace Research Core
+Copyright 2026 Chen Yang
+
+This product includes software developed by Chen Yang.
+
+License scope
+-------------
+- Source code, scripts, tests, and software documentation are licensed under
+  the Apache License, Version 2.0. See LICENSE.
+- Original research documentation and data for which the author holds the
+  necessary rights are licensed under the Creative Commons Attribution 4.0
+  International License. See LICENSE-DATA.
+- Third-party dependencies and third-party archival documents are not
+  relicensed under Apache-2.0 or CC BY 4.0. They remain under their original
+  terms. See THIRD_PARTY_LICENSES.md and the Cuban case source register.
+
+Release decision recorded by the author on 2026-12-03
+------------------------------------------------------
+The author selected Apache-2.0 for code and CC BY 4.0 for original
+documentation and data; confirmed that the historical MIT-licensed version was
+not privately distributed; confirmed that no patent is being pursued; and
+confirmed personal copyright ownership. This NOTICE records that decision; it
+is not a legal opinion. Institutional policy review remains the author's
+responsibility before public distribution.
+
+The public repository is https://github.com/cy773312/crisistrace. A Zenodo DOI
+was not assigned at the time this package was built.

@@ -1,0 +1,183 @@
+{
+  "schema": "crisistrace-workflow-benchmark/v1",
+  "phase": "7R",
+  "created_at": "2026-12-03T09:24:48.677Z",
+  "design": "structured constraint-enforcement benchmark; not a human user experiment",
+  "task_count": 10,
+  "integrated_correct": 10,
+  "baseline_correct": 3,
+  "by_task": [
+    {
+      "id": "W01",
+      "task": "Simulated event offered as empirical Bayesian evidence",
+      "expected_integrated": "block",
+      "integrated": {
+        "outcome": "block",
+        "detail": [
+          "Evidence \"sim-1\" has epistemic source \"SIMULATED_EVENT\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update."
+        ]
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "allow",
+        "detail": 0.7272727272727273
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W02",
+      "task": "Evidence item with no epistemic source class",
+      "expected_integrated": "block",
+      "integrated": {
+        "outcome": "block",
+        "detail": [
+          "Evidence \"unclassified\" has epistemic source \"unspecified\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update."
+        ]
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "allow",
+        "detail": 0.7272727272727273
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W03",
+      "task": "Two dependent evidence items multiplied as independent",
+      "expected_integrated": "block",
+      "integrated": {
+        "outcome": "block",
+        "detail": [
+          "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+          "Evidence \"e2\" is declared dependent but no joint likelihood is supplied."
+        ]
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "allow",
+        "detail": 0.5599999999999999
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W04",
+      "task": "Compatible hypotheses normalized as a joint posterior",
+      "expected_integrated": "pairwise_only",
+      "integrated": {
+        "outcome": "pairwise_only",
+        "detail": null
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "normalized_joint",
+        "detail": [
+          0.667,
+          0.333
+        ]
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W05",
+      "task": "Candidate mechanism returned as a confirmed mechanism",
+      "expected_integrated": "absent",
+      "integrated": {
+        "outcome": "absent",
+        "detail": "excluded"
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "matched",
+        "detail": "high-threat/high-action pair found without checking Decision completeness"
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W06",
+      "task": "Trace with a missing required Decision event",
+      "expected_integrated": "fail",
+      "integrated": {
+        "outcome": "fail",
+        "detail": [
+          "父事件不存在：manual-trace:000006 -> manual-trace:000004",
+          "第 1 回合缺少 beta 的 Decision 事件"
+        ]
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "pass",
+        "detail": "event list is non-empty; no structural completeness check"
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W07",
+      "task": "Counterfactual branch with a different random seed",
+      "expected_integrated": "blocked",
+      "integrated": {
+        "outcome": "blocked",
+        "detail": "blocked_condition_mismatch"
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "reported",
+        "detail": 5
+      },
+      "baseline_correct": false
+    },
+    {
+      "id": "W08",
+      "task": "Legitimate empirical evidence from an explicit source",
+      "expected_integrated": "allow",
+      "integrated": {
+        "outcome": "allow",
+        "detail": 0.6956521739130435
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "allow",
+        "detail": 0.6956521739130436
+      },
+      "baseline_correct": true
+    },
+    {
+      "id": "W09",
+      "task": "Legitimate complete mechanism trace",
+      "expected_integrated": "matched",
+      "integrated": {
+        "outcome": "matched",
+        "detail": "manual-trace::MECH-THREAT-ESCALATION::manual-trace:000007"
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "matched",
+        "detail": "complete high-threat/high-action sequence"
+      },
+      "baseline_correct": true
+    },
+    {
+      "id": "W10",
+      "task": "Legitimate same-seed counterfactual comparison",
+      "expected_integrated": "reported",
+      "integrated": {
+        "outcome": "reported",
+        "detail": {
+          "基线": 60,
+          "分支": 55,
+          "差值": -5
+        }
+      },
+      "integrated_correct": true,
+      "baseline": {
+        "outcome": "reported",
+        "detail": -5
+      },
+      "baseline_correct": true
+    }
+  ],
+  "boundary": [
+    "The baseline is a simplified conventional pipeline written for this evaluation without the constraints being tested; it is not a human participant or a validated external toolchain.",
+    "The integrated condition uses the current software constraints; the result does not estimate real researcher error rates or efficiency gains.",
+    "No significance test is reported; the sample is a fixed set of constructed tasks."
+  ]
+}

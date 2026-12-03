@@ -1,0 +1,54 @@
+{
+  "schema": "crisistrace-counterfactual-preregistration-manifest/v1",
+  "version": "2.0.0-prng",
+  "frozen_at": "2026-12-03",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "artifacts": [
+    {
+      "path": "experiments/counterfactual/PREREGISTRATION.md",
+      "role": "pre-registration text",
+      "sha256": "7c422623932e7c6325e1e6dbc8cbb2ad0926fa502fd84df4c88288ba676205a7"
+    },
+    {
+      "path": "experiments/counterfactual/interventions.json",
+      "role": "frozen intervention definitions",
+      "sha256": "03cab107bcdb5de009e8e88a78cb9c8362dcf418a0c8e3ae3b023dedd3f3f0cc"
+    },
+    {
+      "path": "benchmarks/BENCHMARK_MANIFEST.json",
+      "role": "Phase 4.3 frozen benchmark manifest",
+      "sha256": "b1404361a86fdfcf737d04418890ec75e63b27294f34f573130c691514f00cd8"
+    },
+    {
+      "path": "src/counterfactual/constants.js",
+      "role": "counterfactual interpretation constants",
+      "sha256": "39f5e025144457279dd9fa09ba313ec3f21c9dba1cd605b583c9240811c8448d"
+    },
+    {
+      "path": "src/counterfactual/baseline.js",
+      "role": "baseline implementation",
+      "sha256": "708119f5bc9dd5781d9cf47b1b722f16d09e931fcb7e98551a84116f6180c961"
+    },
+    {
+      "path": "src/counterfactual/branch.js",
+      "role": "branch implementation",
+      "sha256": "0d8f8fe93dcbf69261082eb63ed937b1992a3ef209ec612d75ef4995e5f0990c"
+    },
+    {
+      "path": "src/counterfactual/compare.js",
+      "role": "comparison implementation",
+      "sha256": "cf4a1774550f0f804e40a24604e9441e9ef92d982c2ef9378ca3b983d9f75d8e"
+    },
+    {
+      "path": "src/counterfactual/paired.js",
+      "role": "paired implementation",
+      "sha256": "7d50516ddc06c635af62a73c756f19ce66a6cb52ee2f986e28e9b91046963e84"
+    },
+    {
+      "path": "src/logic/randomStreams.js",
+      "role": "random-stream design",
+      "sha256": "e931f94d4dfee49ae6e0df66b47e5f1949f8143fee16635fb5c24203b4b3a291"
+    }
+  ],
+  "manifest_sha256": "710a291083db94dc1a21c2613d9991d84bebc9e6bae275ca7d67550d8ba1166f"
+}

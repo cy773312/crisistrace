@@ -1,0 +1,43 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-02",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN02-P1",
+      "property": "Capability enters only through specified score terms.",
+      "assertion": "The difference is limited to security benefit scaling and opponent-capability cost scaling; no separate coercion-success term exists.",
+      "basis": "docs/MATHEMATICAL_MODEL.md and decision/scoring.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN02-P2",
+      "property": "Capability does not determine the outcome label.",
+      "assertion": "The label is computed from actions and tension, not directly from capability.",
+      "basis": "Outcome partition code.",
+      "guaranteed": true
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-02-BASE-O1",
+      "hypothesis": "The high-capability actor may still choose low-aggression actions because score weights and sampling matter.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-02-BASE-O2",
+      "hypothesis": "The low-capability actor may escalate because resolve and risk tolerance are unchanged.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

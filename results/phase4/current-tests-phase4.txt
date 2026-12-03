@@ -1,0 +1,107 @@
+
+ RUN  v2.1.9 <repo-root>/pro
+
+ ✓ tests/evidence.protest.js (31 tests) 5ms
+ ✓ tests/agents/decision.protest.js (14 tests) 7ms
+ ✓ tests/uncertainty/design.protest.js (24 tests) 31ms
+ ✓ tests/agents/interaction.protest.js (21 tests) 5ms
+ ✓ tests/mechanisms/matching.protest.js (15 tests) 15ms
+ ✓ tests/bayesian/multievidence.protest.js (14 tests) 6ms
+ ✓ tests/uncertainty/mcmc.protest.js (18 tests) 187ms
+ ✓ tests/uncertainty/sobol.protest.js (14 tests) 322ms
+ ✓ tests/counterfactual/branch.protest.js (14 tests) 55ms
+ ✓ tests/uncertainty/morris.protest.js (18 tests) 108ms
+ ✓ tests/validation.protest.js (23 tests) 48ms
+ ✓ tests/simulation.protest.js (20 tests) 224ms
+ ✓ tests/agents/engine.protest.js (10 tests) 25ms
+ ✓ tests/uncertainty/calibration.protest.js (12 tests) 15ms
+ ✓ tests/exportRecord.protest.js (17 tests) 411ms
+ ✓ tests/counterfactual/intervention.protest.js (13 tests) 25ms
+ ✓ tests/dynamics/dynamics.protest.js (13 tests) 110ms
+ ✓ tests/bayesian/hypothesis.protest.js (12 tests) 16ms
+ ✓ tests/bayesian/update.protest.js (14 tests) 7ms
+ ✓ tests/dynamics/belief.protest.js (12 tests) 7ms
+ ✓ tests/bayesian/adapters.protest.js (10 tests) 6ms
+ ✓ tests/engineInput.protest.js (13 tests) 28ms
+ ✓ tests/agents/actorState.protest.js (11 tests) 4ms
+ ✓ tests/uncertainty/monteCarlo.protest.js (15 tests) 920ms
+   ✓ 蒙特卡洛 · 参数不确定性与联合情景 > 高斯 Copula 相关设计在运行器中保持相关结构 341ms
+ ✓ tests/counterfactual/extreme.protest.js (8 tests) 69ms
+ ✓ tests/dynamics/information.protest.js (7 tests) 21ms
+ ✓ tests/agentModel.protest.js (11 tests) 5ms
+ ✓ tests/bayesian/evidence.protest.js (12 tests) 3ms
+ ✓ tests/bayesian/core.protest.js (14 tests) 7ms
+ ✓ tests/integration/provenance.protest.js (9 tests) 83ms
+ ✓ tests/validation/jsonSchema.protest.js (8 tests) 253ms
+ ✓ tests/uncertainty/statistics.protest.js (11 tests) 20ms
+ ✓ tests/counterfactual/compare.protest.js (9 tests) 101ms
+ ✓ tests/integration/replay.protest.js (12 tests) 485ms
+ ✓ tests/importRecord.protest.js (9 tests) 347ms
+ ✓ tests/agents/scheduler.protest.js (7 tests) 13ms
+ ✓ tests/mechanisms/integration.protest.js (6 tests) 96ms
+ ✓ tests/uncertainty/copula.protest.js (9 tests) 1225ms
+   ✓ Copula · 抽样 > 单位相关矩阵产生近似独立的抽样 564ms
+   ✓ Copula · 抽样 > 各边缘分布的 ppf 被正确应用 421ms
+ ✓ tests/integration/bundle.protest.js (11 tests) 1269ms
+ ✓ tests/counterfactual/randomness.protest.js (8 tests) 256ms
+ ✓ tests/tracing/tracing.protest.js (6 tests) 51ms
+ ✓ tests/llmClient.protest.js (8 tests) 3ms
+ ✓ tests/sessionStore.protest.js (8 tests) 34ms
+ ✓ tests/uncertainty/beta.protest.js (9 tests) 703ms
+   ✓ Beta · 分位数与逆变换抽样 > 逆变换抽样大样本均值/方差接近解析值 688ms
+ ✓ tests/bayesian/schema.protest.js (4 tests) 5ms
+ ✓ tests/tracing/integrity.protest.js (9 tests) 65ms
+ ✓ tests/mechanisms/template.protest.js (7 tests) 10ms
+ ✓ tests/vanEvera.protest.js (13 tests) 4ms
+ ✓ tests/end_to_end/workflow.protest.js (6 tests) 1608ms
+   ✓ 端到端研究工作流 > 场景 → 推演 → 事件 → 候选机制 → 证据 → 贝叶斯 → 反事实 → 不确定性 → 研究包 491ms
+   ✓ 端到端研究工作流 > 导出为 JSON 后可由导入器完整恢复，并重跑复现 367ms
+   ✓ 端到端研究工作流 > 模拟事件作为证据时研究包校验失败，不能被导入 336ms
+ ✓ tests/mechanism.protest.js (10 tests) 31ms
+ ✓ tests/bayes.protest.js (10 tests) 6ms
+ ✓ tests/tracing/query.protest.js (5 tests) 82ms
+ ✓ tests/mechanisms/review.protest.js (8 tests) 2ms
+ ✓ tests/uncertainty/uncertainty.protest.js (6 tests) 456ms
+ ✓ tests/tracing/eventSchema.protest.js (4 tests) 70ms
+ ✓ tests/bayesian/sensitivity.protest.js (5 tests) 5ms
+ ✓ tests/bayesSensitivity.protest.js (7 tests) 4ms
+ ✓ tests/counterfactual/baseline.protest.js (7 tests) 206ms
+ ✓ tests/diagnostics.protest.js (7 tests) 63ms
+ ✓ tests/bayesian/vanEvera.protest.js (9 tests) 4ms
+ ✓ tests/integration/boundary.protest.js (9 tests) 6ms
+ ✓ tests/counterfactual/schema.protest.js (4 tests) 39ms
+ ✓ tests/uncertainty/distributions.protest.js (7 tests) 191ms
+ ✓ tests/exportRecordEnglish.protest.js (7 tests) 346ms
+ ✓ tests/monteCarlo.protest.js (11 tests) 995ms
+ ✓ tests/mechanisms/compare.protest.js (6 tests) 6ms
+ ✓ tests/counterfactual/paired.protest.js (5 tests) 628ms
+ ✓ tests/dynamics/signals.protest.js (4 tests) 2ms
+ ✓ tests/reproducibility.protest.js (6 tests) 306ms
+ ✓ tests/tracing/performance.protest.js (2 tests) 33ms
+ ✓ tests/counterfactual/serialization.protest.js (3 tests) 24ms
+ ✓ tests/uncertainty/localSensitivity.protest.js (5 tests) 442ms
+ ✓ tests/experimentRunner.protest.js (2 tests) 479ms
+   ✓ 文件系统实验运行器 > 写入 run、bundle、manifest 和可校验的 SHA256SUMS 350ms
+ ✓ tests/integration/schema.protest.js (3 tests) 140ms
+ ✓ tests/bayesPanel.protest.jsx (1 test) 64ms
+ ✓ tests/evidencePanel.protest.jsx (2 tests) 134ms
+ ✓ tests/counterfactualPanel.protest.jsx (3 tests) 149ms
+ ✓ tests/mechanisms/ui.protest.jsx (2 tests) 286ms
+ ✓ tests/integration/exportPanel.protest.jsx (3 tests) 441ms
+stderr | tests/uiResilience.protest.jsx > 自动保存落盘 > pagehide 时立即写入，不等 600ms 防抖
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+ ✓ tests/uiResilience.protest.jsx (13 tests) 397ms
+ ✓ tests/randomness/protocol.protest.js (7 tests) 3919ms
+   ✓ 蒙特卡洛种子协议 > 5000 次重复报告种子域碰撞，而不是宣称完全不相交 3613ms
+ ✓ tests/uncertaintyPanel.protest.jsx (10 tests) 3229ms
+   ✓ 不确定性面板 > 切换到均匀设计后可运行分解 347ms
+   ✓ 不确定性面板 > 可运行校准（研究者输入目标） 782ms
+   ✓ 不确定性面板 > 可运行局部敏感性 1276ms
+
+ Test Files  82 passed (82)
+      Tests  792 passed (792)
+   Start at  23:54:16
+   Duration  7.94s (transform 1.82s, setup 0ms, collect 10.17s, tests 22.51s, environment 4.15s, prepare 3.16s)
+

@@ -1,0 +1,202 @@
+{
+  "schema": "crisistrace-counterfactual-preregistration/v1",
+  "version": "1.0.0-phase4.6",
+  "frozen_at": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "formal_seed_block": {
+    "start": 20001,
+    "end": 20050,
+    "count": 50,
+    "stream_mode": "actor_round"
+  },
+  "experiments": [
+    {
+      "experiment_id": "CF-01",
+      "scenario_file": "benchmarks/scenarios/SYN-04-low.json",
+      "scenario_id": "syn-04-low-trust",
+      "intervention_type": "INITIAL_PARAMETER",
+      "intervention_round": 1,
+      "intervention_duration": null,
+      "intervention_mode": "one_shot",
+      "changes": [
+        {
+          "target": {
+            "actor_id": "alpha",
+            "variable": "初始信任",
+            "opponent_id": null,
+            "path": "初始信任"
+          },
+          "original_value": 0.15,
+          "modified_value": 0.8
+        }
+      ],
+      "preserved_conditions": [
+        "SYN-04-low scenario content except alpha.初始信任",
+        "beta.初始信任 remains 0.15",
+        "action set, rules, belief and trust update modes",
+        "seed and actor_round stream"
+      ],
+      "theoretical_justification": "In this model, initial trust initializes the trust state and Beta priors. Raising only alpha's prior tests whether a model-internal trust prior propagates to cooperation and tension. It is not a trust-building intervention or an empirical relationship measure.",
+      "primary_outcome": "final_tension",
+      "secondary_outcomes": [
+        "peak_tension",
+        "action_difference_share",
+        "outcome_change",
+        "first_divergence"
+      ],
+      "scope_limit": "Model-conditional prior variation; no real-world trust effect."
+    },
+    {
+      "experiment_id": "CF-02",
+      "scenario_file": "benchmarks/scenarios/SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "intervention_type": "DYNAMIC_STATE",
+      "intervention_round": 3,
+      "intervention_duration": null,
+      "intervention_mode": "one_shot",
+      "changes": [
+        {
+          "target": {
+            "actor_id": "alpha",
+            "variable": "信任",
+            "opponent_id": null,
+            "path": "信任"
+          },
+          "original_value": null,
+          "modified_value": 0.7
+        }
+      ],
+      "preserved_conditions": [
+        "SYN-05 scenario content",
+        "beta trust and beliefs remain on their baseline path until affected downstream",
+        "action set, rules, belief and trust update modes",
+        "seed and actor_round stream"
+      ],
+      "theoretical_justification": "A one-shot trust-state shock at round 3 tests whether a transient model state propagates through perceived threat and action selection. The original value is read from the paired baseline. It is not a diplomatic gesture or a measured trust change.",
+      "primary_outcome": "final_tension",
+      "secondary_outcomes": [
+        "peak_tension",
+        "action_difference_share",
+        "outcome_change",
+        "first_divergence"
+      ],
+      "scope_limit": "Transient model-state shock; no real-world trust or diplomacy effect."
+    },
+    {
+      "experiment_id": "CF-03",
+      "scenario_file": "benchmarks/scenarios/SYN-11.json",
+      "scenario_id": "syn-11-paired-intervention",
+      "intervention_type": "ACTION",
+      "intervention_round": 3,
+      "intervention_duration": null,
+      "intervention_mode": "one_shot",
+      "changes": [
+        {
+          "target": {
+            "actor_id": "alpha",
+            "variable": "行动",
+            "opponent_id": null,
+            "path": "行动"
+          },
+          "original_value": null,
+          "modified_value": "full"
+        }
+      ],
+      "preserved_conditions": [
+        "SYN-11 scenario content",
+        "all non-forced actions remain model-selected",
+        "action set, rules, belief and trust update modes",
+        "seed and actor_round stream"
+      ],
+      "theoretical_justification": "Forcing one full-escalation action at round 3 tests action path dependence and threat feedback after the model resumes free selection. The original value is read from the paired baseline. It is not a real decision-maker's choice.",
+      "primary_outcome": "final_tension",
+      "secondary_outcomes": [
+        "peak_tension",
+        "action_difference_share",
+        "outcome_change",
+        "first_divergence"
+      ],
+      "scope_limit": "Forced model action; no real-world decision or causal effect."
+    },
+    {
+      "experiment_id": "CF-04",
+      "scenario_file": "benchmarks/scenarios/SYN-02.json",
+      "scenario_id": "syn-02-capability-asymmetry",
+      "intervention_type": "INFORMATION",
+      "intervention_round": 2,
+      "intervention_duration": null,
+      "intervention_mode": "sustained",
+      "changes": [
+        {
+          "target": {
+            "actor_id": null,
+            "variable": "信息模式",
+            "opponent_id": null,
+            "path": "信息模式"
+          },
+          "original_value": "完全信息",
+          "modified_value": "能力不完全信息"
+        }
+      ],
+      "preserved_conditions": [
+        "SYN-02 scenario content and capability values",
+        "action set, temperature, learning rate, belief and trust update modes",
+        "seed and actor_round stream"
+      ],
+      "theoretical_justification": "Switching from full information to capability-incomplete information at round 2 changes only the stylized capability observation for subsequent decisions. It tests whether this information structure changes perceived threat and actions. It is not an intelligence change or a Bayesian game.",
+      "primary_outcome": "final_tension",
+      "secondary_outcomes": [
+        "peak_tension",
+        "action_difference_share",
+        "outcome_change",
+        "first_divergence"
+      ],
+      "scope_limit": "Stylized information structure; no real intelligence or signaling effect."
+    },
+    {
+      "experiment_id": "CF-05",
+      "scenario_file": "benchmarks/scenarios/SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "intervention_type": "RULE",
+      "intervention_round": 2,
+      "intervention_duration": null,
+      "intervention_mode": "sustained",
+      "changes": [
+        {
+          "target": {
+            "actor_id": null,
+            "variable": "温度",
+            "opponent_id": null,
+            "path": "温度"
+          },
+          "original_value": 0.5,
+          "modified_value": 1.2
+        }
+      ],
+      "preserved_conditions": [
+        "SYN-09-fast scenario content",
+        "action set, learning rate, information mode, belief and trust update modes",
+        "seed and actor_round stream"
+      ],
+      "theoretical_justification": "Raising softmax temperature from 0.50 to 1.20 at round 2 increases stochastic exploration in action selection. It tests whether decision noise changes the path and outcome. It is not a leadership trait, emotion, or empirical uncertainty manipulation.",
+      "primary_outcome": "final_tension",
+      "secondary_outcomes": [
+        "peak_tension",
+        "action_difference_share",
+        "outcome_change",
+        "first_divergence"
+      ],
+      "scope_limit": "Model decision-noise parameter; no real-world trait or policy effect."
+    }
+  ],
+  "analysis_rules": {
+    "paired_difference": "Y_branch(s) - Y_baseline(s) at the same seed s",
+    "mean_interval": "t approximation, mean +/- t(0.975, n-1) * sd / sqrt(n); descriptive only",
+    "median_interval": "percentile bootstrap, 1000 resamples, seed 20261203",
+    "binary_interval": "Wilson 95% interval for outcome-change proportion",
+    "categorical": "outcome transition table; no t interval",
+    "blocked_pairs": "reported, never silently dropped",
+    "pooling": "no pooling across experiments",
+    "multiplicity": "no confirmatory multiplicity adjustment claimed"
+  }
+}

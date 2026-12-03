@@ -1,0 +1,370 @@
+{
+  "schema": "crisistrace-phase47-design/v1",
+  "version": "1.0.0-phase4.7",
+  "frozen_at": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "scenarios": {
+    "primary": {
+      "id": "SYN-05",
+      "file": "benchmarks/scenarios/SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback"
+    },
+    "secondary": {
+      "id": "SYN-07",
+      "file": "benchmarks/scenarios/SYN-07.json",
+      "scenario_id": "syn-07-repeated-escalation"
+    }
+  },
+  "fixed_parameters": {
+    "note": "The scenario values are fixed; only the model's internal random stream changes.",
+    "actor_parameters": "Use the scenario values without perturbation."
+  },
+  "randomness": {
+    "primary_stream": "actor_round",
+    "diagnostic_stream": "single_shared",
+    "base_seed": 50001,
+    "replications": 5000,
+    "split_half": {
+      "first": [
+        0,
+        2499
+      ],
+      "second": [
+        2500,
+        4999
+      ]
+    },
+    "metrics": [
+      "outcome frequencies with Wilson intervals",
+      "final tension distribution",
+      "peak tension distribution",
+      "round-count distribution",
+      "candidate-mechanism frequency"
+    ],
+    "stability_base_seed": 60001,
+    "stability_note": "Diagnostic base seed outside the primary MC-BASE block; not pooled into formal estimates."
+  },
+  "parameter_designs": {
+    "uniform": {
+      "label": "Exploratory uniform ranges; not empirical distributions.",
+      "sampling_strategy": "random",
+      "independence_assumption": "assumed_independent",
+      "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+      "parameters": [
+        {
+          "scope": "actor",
+          "actor_id": "alpha",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.55,
+          "upper": 0.95
+        },
+        {
+          "scope": "actor",
+          "actor_id": "alpha",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.3,
+          "upper": 0.8
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.5,
+          "upper": 0.9
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.25,
+          "upper": 0.75
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "初始信任",
+          "distribution": "uniform",
+          "lower": 0.05,
+          "upper": 0.3
+        }
+      ]
+    },
+    "beta": {
+      "label": "Subjective Beta shapes; not empirical posteriors.",
+      "sampling_strategy": "random",
+      "independence_assumption": "assumed_independent",
+      "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+      "parameters": [
+        {
+          "scope": "actor",
+          "actor_id": "alpha",
+          "name": "决心",
+          "distribution": "beta",
+          "lower": 0.55,
+          "upper": 0.95,
+          "alpha": 6,
+          "beta": 4
+        },
+        {
+          "scope": "actor",
+          "actor_id": "alpha",
+          "name": "风险容忍",
+          "distribution": "beta",
+          "lower": 0.3,
+          "upper": 0.8,
+          "alpha": 4,
+          "beta": 4
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "决心",
+          "distribution": "beta",
+          "lower": 0.5,
+          "upper": 0.9,
+          "alpha": 5,
+          "beta": 4
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "风险容忍",
+          "distribution": "beta",
+          "lower": 0.25,
+          "upper": 0.75,
+          "alpha": 3,
+          "beta": 4
+        },
+        {
+          "scope": "actor",
+          "actor_id": "beta",
+          "name": "初始信任",
+          "distribution": "beta",
+          "lower": 0.05,
+          "upper": 0.3,
+          "alpha": 2,
+          "beta": 5
+        }
+      ]
+    },
+    "discrete": {
+      "label": "Three discrete profiles; weights are exploratory, not empirical.",
+      "sampling_strategy": "random",
+      "independence_assumption": "joint_distribution",
+      "independence_rationale": "The profiles are joint configurations, not independent margins.",
+      "joint_distribution": {
+        "type": "discrete",
+        "scenarios": [
+          {
+            "scenario_id": "low",
+            "label": "Low resolve / low trust",
+            "weight": 0.25,
+            "values": [
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "决心",
+                "value": 0.58
+              },
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "风险容忍",
+                "value": 0.35
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "决心",
+                "value": 0.55
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "风险容忍",
+                "value": 0.3
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "初始信任",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "scenario_id": "central",
+            "label": "Scenario central values",
+            "weight": 0.5,
+            "values": [
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "决心",
+                "value": 0.78
+              },
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "风险容忍",
+                "value": 0.55
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "决心",
+                "value": 0.72
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "风险容忍",
+                "value": 0.5
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "初始信任",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "scenario_id": "high",
+            "label": "High resolve / high risk tolerance",
+            "weight": 0.25,
+            "values": [
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "决心",
+                "value": 0.92
+              },
+              {
+                "scope": "actor",
+                "actor_id": "alpha",
+                "name": "风险容忍",
+                "value": 0.75
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "决心",
+                "value": 0.88
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "风险容忍",
+                "value": 0.7
+              },
+              {
+                "scope": "actor",
+                "actor_id": "beta",
+                "name": "初始信任",
+                "value": 0.25
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sample_size": {
+    "pilot_n": [
+      200,
+      500,
+      1000,
+      2000
+    ],
+    "formal_n": 5000,
+    "base_seed": 50004,
+    "target": {
+      "escalation_absolute_mcse": 0.02,
+      "final_tension_relative_mcse": 0.05
+    },
+    "rule": "Formal n is 5000 (the module maximum) because low-frequency outcomes may occur; the pilot is not merged into formal estimates. If the observed count is zero, report the Wilson upper bound, not a zero probability."
+  },
+  "nested_decomposition": {
+    "outer_parameter_samples": 300,
+    "inner_random_replications": 10,
+    "base_seed": 50004,
+    "inner_seed_rule": "模拟种子(base, k) for k=0..9, shared across outer samples as common random numbers",
+    "metrics": [
+      "final_tension",
+      "peak_tension",
+      "round_count"
+    ],
+    "estimator": "balanced one-way random-effects ANOVA: MS_between, MS_within, sigma2_within=MS_within, sigma2_between=(MS_between-MS_within)/r; report raw negative components; cluster bootstrap over outer samples."
+  },
+  "local_sensitivity": {
+    "base_seed": 50004,
+    "replications": 1000,
+    "magnitudes": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "mode": "range_fraction",
+    "metric": "mean_final_tension"
+  },
+  "morris": {
+    "base_seed": 50009,
+    "stability_seeds": [
+      50009,
+      50008,
+      50007
+    ],
+    "trajectories": 20,
+    "levels": 4,
+    "metric": "final_tension"
+  },
+  "sobol": {
+    "base_seed": 50007,
+    "stability_seed": 50008,
+    "N": 16384,
+    "replications": 2,
+    "bootstrap": 200,
+    "output": "mean final tension over the two inner seeds (conditional mean, not fully marginalized model noise)"
+  },
+  "structural": {
+    "base_seed": 50004,
+    "replications": 5000,
+    "settings": [
+      {
+        "id": "base",
+        "label": "Full information / fractional pseudo-count / scalar trust",
+        "options": {}
+      },
+      {
+        "id": "capability-incomplete",
+        "label": "Capability-incomplete information",
+        "options": {
+          "信息模式": "能力不完全信息"
+        }
+      },
+      {
+        "id": "strict-bernoulli",
+        "label": "Strict Bernoulli belief update",
+        "options": {
+          "信念更新模式": "严格伯努利"
+        }
+      },
+      {
+        "id": "dyad-trust",
+        "label": "Dyad trust state",
+        "options": {
+          "信任模式": "dyad"
+        }
+      }
+    ]
+  },
+  "mcmc": {
+    "use": "not used",
+    "reason": "No empirical data, likelihood, or identified parameter; no MCMC introduced for complexity."
+  }
+}

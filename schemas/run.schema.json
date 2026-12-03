@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/run.schema.json",
+  "title": "CrisisTrace Run Trace",
+  "description": "Run-level provenance envelope: one model version, seed, parameter set, information structure, and ordered event list.",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "scenario_id",
+    "model_version",
+    "seed",
+    "parameters",
+    "information_structure",
+    "event_count",
+    "events"
+  ],
+  "properties": {
+    "schema": { "const": "crisistrace-trace/v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "scenario_name": { "type": "string" },
+    "model_version": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "parameters": { "type": "object" },
+    "information_structure": { "type": "object" },
+    "scheduler": { "type": ["object", "null"] },
+    "outcome": {
+      "type": ["object", "null"],
+      "properties": {
+        "label": { "type": "string" },
+        "final_tension": { "type": "number" },
+        "peak_tension": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "event_count": { "type": "integer", "minimum": 0 },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "event.schema.json" }
+    }
+  },
+  "additionalProperties": true
+}

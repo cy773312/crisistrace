@@ -1,0 +1,755 @@
+{
+  "schema": "crisistrace-manual-trace/v1",
+  "trace_id": "T5-wrong-order",
+  "version": "1.0.0-phase4.4",
+  "manual_test_data": true,
+  "warning": "This is manually constructed test data, not a simulation run, historical record, or empirical evidence.",
+  "description": "Mutual low actions and falling tension, but the first Action sequence is placed after the Environmental event.",
+  "defect_class": "mechanism_case",
+  "record": {
+    "记录id": "mechanism-case",
+    "场景id": "SYN-MECHANISM-CASE",
+    "场景名称": "Manually constructed mechanism case",
+    "种子": 20001,
+    "参数": {
+      "最大回合": 2,
+      "信息模式": "完全信息",
+      "温度": 0.3,
+      "学习率": 0.12
+    },
+    "初始状态": [
+      {
+        "id": "alpha",
+        "名称": "Actor alpha",
+        "初始信任": 0.5
+      },
+      {
+        "id": "beta",
+        "名称": "Actor beta",
+        "初始信任": 0.5
+      }
+    ],
+    "结局": {
+      "标签": "僵持",
+      "最终紧张度": 50,
+      "峰值紧张度": 50
+    },
+    "事件": [
+      {
+        "event_id": "mechanism-case:000001",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 1,
+        "round": 1,
+        "event_type": "Observation",
+        "actor_id": "alpha",
+        "observations": {
+          "威胁": 0.5,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "beta": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "mechanism-case:000002",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 2,
+        "round": 1,
+        "event_type": "Observation",
+        "actor_id": "beta",
+        "observations": {
+          "威胁": 0.5,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "alpha": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "mechanism-case:000003",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 3,
+        "round": 1,
+        "event_type": "Decision",
+        "actor_id": "alpha",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.5,
+            "上轮合作度": 0.5,
+            "对手信任": {
+              "beta": 0.6
+            },
+            "对手能力": {
+              "beta": 0.6
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "signal",
+            "label": "signal",
+            "utility": 1,
+            "probability": 0.7
+          },
+          {
+            "action": "concede",
+            "label": "concede",
+            "utility": 0.2,
+            "probability": 0.3
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000001"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000004",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 4,
+        "round": 1,
+        "event_type": "Decision",
+        "actor_id": "beta",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.5,
+            "上轮合作度": 0.5,
+            "对手信任": {
+              "alpha": 0.6
+            },
+            "对手能力": {
+              "alpha": 0.6
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "full",
+            "label": "full",
+            "utility": 1,
+            "probability": 0.7
+          },
+          {
+            "action": "concede",
+            "label": "concede",
+            "utility": 0.2,
+            "probability": 0.3
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000002"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000005",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 5,
+        "round": 1,
+        "event_type": "Action",
+        "actor_id": "alpha",
+        "action": "signal",
+        "target_id": null,
+        "observations": {
+          "攻击性": 0.34,
+          "选择概率": 0.7,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000003"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000006",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 6,
+        "round": 1,
+        "event_type": "Action",
+        "actor_id": "beta",
+        "action": "full",
+        "target_id": null,
+        "observations": {
+          "攻击性": 1,
+          "选择概率": 0.7,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000004"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000007",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 7,
+        "round": 1,
+        "event_type": "Environmental",
+        "actor_id": null,
+        "observations": {
+          "攻击性统计": {
+            "平均": 0.67,
+            "最高": 1
+          }
+        },
+        "pre_state": {
+          "紧张度": 60
+        },
+        "post_state": {
+          "紧张度": 75
+        },
+        "state_delta": {
+          "紧张度": 15
+        },
+        "triggering_conditions": {
+          "惯性": 0.55
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000008",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 8,
+        "round": 1,
+        "event_type": "Interaction",
+        "actor_id": null,
+        "observations": {
+          "互动": [
+            {
+              "类型": "不对称施压",
+              "描述": "不对称施压"
+            }
+          ]
+        },
+        "triggering_conditions": {
+          "规则": "互动事件识别"
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000009",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 9,
+        "round": 1,
+        "event_type": "BeliefUpdate",
+        "actor_id": "alpha",
+        "pre_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "post_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "state_delta": {
+          "信任": 0,
+          "敌意": {
+            "opponent": 0
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000010",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 10,
+        "round": 1,
+        "event_type": "BeliefUpdate",
+        "actor_id": "beta",
+        "pre_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "post_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "state_delta": {
+          "信任": 0,
+          "敌意": {
+            "opponent": 0
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000011",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 11,
+        "round": 1,
+        "event_type": "StateTransition",
+        "actor_id": null,
+        "pre_state": {
+          "紧张度": 60
+        },
+        "post_state": {
+          "紧张度": 75
+        },
+        "state_delta": {
+          "紧张度": 15
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000007"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000005",
+          "mechanism-case:000006"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000012",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 12,
+        "round": 2,
+        "event_type": "Observation",
+        "actor_id": "alpha",
+        "observations": {
+          "威胁": 0.3,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "beta": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "mechanism-case:000013",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 13,
+        "round": 2,
+        "event_type": "Observation",
+        "actor_id": "beta",
+        "observations": {
+          "威胁": 0.3,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "alpha": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "mechanism-case:000014",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 14,
+        "round": 2,
+        "event_type": "Decision",
+        "actor_id": "alpha",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.3,
+            "上轮合作度": 0.5,
+            "对手信任": {
+              "beta": 0.6
+            },
+            "对手能力": {
+              "beta": 0.6
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "concede",
+            "label": "concede",
+            "utility": 1,
+            "probability": 0.7
+          },
+          {
+            "action": "concede",
+            "label": "concede",
+            "utility": 0.2,
+            "probability": 0.3
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000012"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000015",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 15,
+        "round": 2,
+        "event_type": "Decision",
+        "actor_id": "beta",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.3,
+            "上轮合作度": 0.5,
+            "对手信任": {
+              "alpha": 0.6
+            },
+            "对手能力": {
+              "alpha": 0.6
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "negotiate",
+            "label": "negotiate",
+            "utility": 1,
+            "probability": 0.7
+          },
+          {
+            "action": "concede",
+            "label": "concede",
+            "utility": 0.2,
+            "probability": 0.3
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000013"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000018",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 16,
+        "round": 2,
+        "event_type": "Environmental",
+        "actor_id": null,
+        "observations": {
+          "攻击性统计": {
+            "平均": 0.06,
+            "最高": 0.12
+          }
+        },
+        "pre_state": {
+          "紧张度": 75
+        },
+        "post_state": {
+          "紧张度": 45
+        },
+        "state_delta": {
+          "紧张度": -30
+        },
+        "triggering_conditions": {
+          "惯性": 0.55
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000017",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 17,
+        "round": 2,
+        "event_type": "Action",
+        "actor_id": "beta",
+        "action": "negotiate",
+        "target_id": null,
+        "observations": {
+          "攻击性": 0.12,
+          "选择概率": 0.7,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000015"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000016",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 18,
+        "round": 2,
+        "event_type": "Action",
+        "actor_id": "alpha",
+        "action": "concede",
+        "target_id": null,
+        "observations": {
+          "攻击性": 0,
+          "选择概率": 0.7,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000014"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000019",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 19,
+        "round": 2,
+        "event_type": "Interaction",
+        "actor_id": null,
+        "observations": {
+          "互动": [
+            {
+              "类型": "共同克制",
+              "描述": "共同克制"
+            }
+          ]
+        },
+        "triggering_conditions": {
+          "规则": "互动事件识别"
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000020",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 20,
+        "round": 2,
+        "event_type": "BeliefUpdate",
+        "actor_id": "alpha",
+        "pre_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "post_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "state_delta": {
+          "信任": 0,
+          "敌意": {
+            "opponent": 0
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000021",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 21,
+        "round": 2,
+        "event_type": "BeliefUpdate",
+        "actor_id": "beta",
+        "pre_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "post_state": {
+          "信任": 0.5,
+          "敌意": {
+            "opponent": 0.5
+          }
+        },
+        "state_delta": {
+          "信任": 0,
+          "敌意": {
+            "opponent": 0
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000022",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 22,
+        "round": 2,
+        "event_type": "StateTransition",
+        "actor_id": null,
+        "pre_state": {
+          "紧张度": 75
+        },
+        "post_state": {
+          "紧张度": 45
+        },
+        "state_delta": {
+          "紧张度": -30
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "mechanism-case:000018"
+        ],
+        "related_event_ids": [
+          "mechanism-case:000016",
+          "mechanism-case:000017"
+        ]
+      },
+      {
+        "event_id": "mechanism-case:000023",
+        "run_id": "mechanism-case",
+        "scenario_id": "SYN-MECHANISM-CASE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 23,
+        "round": 2,
+        "event_type": "Termination",
+        "actor_id": null,
+        "observations": {
+          "原因": "达到最大回合（2）",
+          "回合数": 2
+        },
+        "pre_state": {
+          "紧张度": 50
+        },
+        "post_state": {
+          "结局": "僵持",
+          "最终紧张度": 50
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": []
+      }
+    ]
+  }
+}

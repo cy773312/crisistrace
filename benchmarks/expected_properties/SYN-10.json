@@ -1,0 +1,49 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-10",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN10-P1",
+      "property": "Alternative explanations remain attached to candidates.",
+      "assertion": "Each candidate carries its template alternative_explanations; the software does not select a true explanation.",
+      "basis": "mechanisms/templates.js and matcher output.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN10-P2",
+      "property": "The same trace may support more than one template.",
+      "assertion": "No uniqueness constraint is imposed across mechanism candidates.",
+      "basis": "matcher design.",
+      "guaranteed": false
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-10-BASE-O1",
+      "hypothesis": "Only a threat-feedback candidate may appear.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-10-BASE-O2",
+      "hypothesis": "Only a restraint or negotiation candidate may appear.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-10-BASE-O3",
+      "hypothesis": "No candidate may clear the partial threshold.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

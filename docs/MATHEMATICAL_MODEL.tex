@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\title{CrisisTrace: Mathematical Model of the Current Implementation}
+\author{Chen Yang}
+\date{2026-12-02}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document formalizes the current implementation of CrisisTrace. It is a
+descriptive specification, not a claim that the model is derived from any
+single international relations theory. The scoring function is a weighted
+heuristic, not an axiomatic expected-utility function.
+\end{abstract}
+
+\section{Modeling decisions}
+The current model is positioned as a stylized, bounded-rationality-style
+simulation (Mode B). It does not claim to implement deterrence theory, a
+bargaining model of war, prospect theory, or a formal signaling game. Threat
+is intentions-only perceived hostility; trust is scalar and generalized;
+position is a strength parameter without direction; risk tolerance is a
+stable linear parameter. The scope is a single, short crisis among unitary
+state actors, without domestic politics, formal alliances, or third-party
+mechanisms.
+
+\section{Notation}
+Let $A=\{1,\dots,N\}$ be the set of actors and $t=1,\dots,T$ discrete
+rounds. Actor $i$ has static attributes
+\[
+\chi_i=(\kappa_i,\rho_i,r_i,p_i,T_i(0),\{w_{ik}\}_{k=1}^{K_i}),
+\]
+where $\kappa_i\in[0,1]$ is capability, $\rho_i\in[0,1]$ resolve,
+$r_i\in[0,1]$ risk tolerance, $p_i\in[0,100]$ position strength, $T_i(0)$
+initial trust, and $w_{ik}$ interest weights. The dynamic state is
+\[
+s_i(t)=\bigl(T_i(t),\{\alpha_{ij}(t),\beta_{ij}(t)\}_{j\ne i},U_i^{\mathrm{cum}}(t)\bigr).
+\]
+The global state is
+\[
+S(t)=\bigl(\{s_i(t)\}_{i\in A},x_t,\{a_i(t-1)\}_{i\in A}\bigr).
+\]
+Actor $i$ observes only the previous public actions,
+\[
+o_i(t)=\{a_j(t-1)\}_{j\ne i},
+\]
+and the transition is
+\[
+S(t+1)=F\bigl(S(t),\{a_i(t)\}_{i\in A},\{G_{ia}(t)\}\bigr),
+\]
+with components specified below.
+Let $A_i$ be the scenario-specific action set, and let each action
+$a\in A_i$ have aggression $h_a\in[0,1]$, gain $g_a\in[0,1]$, and cost
+$c_a\in[0,1]$.
+
+\section{Decision model}
+\subsection{Context}
+For actor $i$,
+\begin{align}
+\theta_i(t) &= \max_{j\ne i}\frac{\beta_{ij}(t)}{\alpha_{ij}(t)+\beta_{ij}(t)},\\
+\bar{\kappa}_{-i} &= \frac{1}{N-1}\sum_{j\ne i}\kappa_j,\\
+\bar{c}_i(t) &=
+\begin{cases}
+c_0, & t=1 \text{ or no previous actions},\\
+\frac{1}{N-1}\sum_{j\ne i}(1-h_{a_j(t-1)}), & \text{otherwise}.
+\end{cases}
+\end{align}
+Here $\theta_i(t)$ is \emph{perceived hostility}, not a composite threat
+that includes capability, geography, or offense-defense balance.
+
+\subsection{Weighted scoring function}
+For action $a$,
+\begin{align}
+I_i(a) &= g_a(0.35+0.65p_i/100)(1+0.15(1-T_i))(0.7+0.3s_i),\\
+S_i(a) &= h_a\theta_i(0.45+0.55\kappa_i),\\
+R_i(a) &= h_a\rho_i\cdot 0.7,\\
+C_i(a) &= (1-h_a)(0.35+0.65\bar{c}_i)(0.3+0.7T_i),\\
+K_i(a) &= c_a(1-r_i)(0.5+0.5\bar{\kappa}_{-i})(1+0.25\theta_i),\\
+E_i(a) &= h_a^2(1-r_i)\cdot 0.9,
+\end{align}
+with
+\[
+s_i=\operatorname{clamp}\Bigl(\sum_{k=1}^{K_i}w_{ik},0.2,1.5\Bigr)
+\]
+and
+\begin{equation}
+U_i(a)=w_{\mathrm{int}}I_i(a)+w_{\mathrm{sec}}S_i(a)+w_{\mathrm{rep}}R_i(a)
++w_{\mathrm{coop}}C_i(a)-w_{\mathrm{cost}}K_i(a)-w_{\mathrm{esc}}E_i(a).
+\end{equation}
+The baseline weights are
+\[
+(w_{\mathrm{int}},w_{\mathrm{sec}},w_{\mathrm{rep}},w_{\mathrm{coop}},
+w_{\mathrm{cost}},w_{\mathrm{esc}})=(1.0,0.9,0.55,0.75,1.05,0.9).
+\]
+A mediator overrides $(w_{\mathrm{sec}},w_{\mathrm{rep}},w_{\mathrm{coop}},
+w_{\mathrm{esc}})=(0.25,0.3,1.9,1.7)$; an ally overrides
+$w_{\mathrm{rep}}=0.7$. Other roles do not affect weights.
+
+\subsection{Choice}
+The softmax choice probability is
+\begin{equation}
+\pi_i(a\mid S(t))=\frac{\exp(U_i(a)/\tau)}
+{\sum_{b\in A_i}\exp(U_i(b)/\tau)}.
+\end{equation}
+Sampling uses Gumbel-max:
+\begin{equation}
+a_i(t)=\arg\max_{a\in A_i}\bigl[U_i(a)+\tau G_{ia}(t)\bigr],
+\qquad G_{ia}(t)\sim\mathrm{Gumbel}(0,1).
+\end{equation}
+The Gumbel draw is $G=-\log(-\log U)$ with $U\sim\mathrm{Uniform}(0,1)$
+clamped to $[10^{-9},1-10^{-9}]$.
+
+\section{Belief and trust updates}
+Beliefs are Beta distributions initialized as
+\[
+\alpha_{ij}(0)=2+4T_i(0),\qquad \beta_{ij}(0)=2+4(1-T_i(0)).
+\]
+After all actions in round $t$ are chosen,
+\begin{align}
+\alpha_{ij}(t+1)&=\alpha_{ij}(t)+(1-h_{a_j(t)})\cdot 4\lambda,\\
+\beta_{ij}(t+1)&=\beta_{ij}(t)+h_{a_j(t)}\cdot 4\lambda.
+\end{align}
+Trust is scalar and updated by Rescorla--Wagner:
+\begin{equation}
+T_i(t+1)=\operatorname{clamp}\bigl(T_i(t)+\lambda(\bar{c}_i(t)-T_i(t)),0,1\bigr).
+\end{equation}
+This is not dyadic trust.
+
+\section{Tension and state transition}
+For each round, all actors choose actions using the pre-round state; then
+aggression is summarized as
+\[
+\bar{h}_t=\frac{1}{N}\sum_i h_{a_i(t)},\qquad
+h_t^{\max}=\max_i h_{a_i(t)}.
+\]
+Tension evolves as
+\begin{equation}
+x_{t+1}=\operatorname{clamp}\Bigl(0.55x_t+0.45\cdot100(0.55\bar{h}_t+0.45h_t^{\max})+r_t,0,100\Bigr),
+\end{equation}
+where
+\[
+r_t=
+\begin{cases}
++9, & h_t^{\max}\ge0.62 \text{ and } \bar{h}_t\ge0.5,\\
+-7, & h_t^{\max}\le0.2,\\
+-3, & \bar{h}_t\le0.25,\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+Tension does not enter $U_i$; it is a diagnostic index, not a feedback
+variable. The process terminates at $T$ or when $x_t\ge96$ and $t\ge3$.
+
+\section{Outcome classification}
+Let $A_{\mathrm{end}}$ be the mean aggression over the last two rounds,
+$A_{\mathrm{start}}$ the mean over the first two, $\Delta A=A_{\mathrm{end}}-A_{\mathrm{start}}$,
+$x_T$ the final tension, and $x^{\max}$ the peak tension. Let
+\texttt{hasNegotiation} be true if any round contains
+$\{\text{negotiate},\text{concede},\text{coalition},\text{delay},\text{legal}\}$.
+Apply the following ordered rules:
+\begin{enumerate}
+\item conflict escalation if $x_T\ge82$, or
+$A_{\mathrm{end}}\ge0.62$ and $\Delta A>0.08$, or
+$x^{\max}\ge90$ and $x_T\ge70$;
+\item compromise de-escalation if $A_{\mathrm{end}}\le0.22$ and
+\texttt{hasNegotiation};
+\item crisis de-escalation if $x_T\le32$;
+\item sustained confrontation if $\Delta A>0.12$;
+\item asymmetric compromise if the last round has both $h\ge0.6$ and
+$h\le0.12$;
+\item stalemate otherwise.
+\end{enumerate}
+These thresholds are descriptive modeling choices, not predictions.
+
+\section{Counterfactual replay}
+For a baseline seed $s$ and intervention $(t^*,i^*,a^*)$, the model still
+draws all Gumbel variables and computes baseline choices, but overrides the
+choice of actor $i^*$ at round $t^*$ with $a^*$. Therefore the
+pre-intervention trajectory is identical to the baseline; the post-intervention
+trajectory may diverge. This is a conditional replay, not causal identification.
+
+\section{Bayesian evidence layer}
+For evidence $E$ and hypothesis $H$,
+\[
+LR=\frac{P(E\mid H)}{P(E\mid\neg H)},\qquad
+O(H\mid E)=O(H)\,LR,\qquad
+P(H\mid E)=\frac{O(H\mid E)}{1+O(H\mid E)}.
+\]
+Sequential updating applies this map repeatedly and assumes conditional
+independence. Each evidence item may carry a researcher-set dependence weight
+$w_k\in[0,1]$, and the effective likelihood ratio is
+\[
+LR_k^{\mathrm{eff}}=(LR_k)^{w_k},
+\]
+with $w_k=1$ undiscounted and $w_k=0$ neutral. Multi-hypothesis updating uses
+\[
+P(H_k\mid E)=\frac{P(H_k)P(E\mid H_k)}{\sum_j P(H_j)P(E\mid H_j)},
+\]
+and the implementation validates $|\sum_k P(H_k)-1|\le10^{-6}$; invalid
+priors return an error instead of being silently renormalized. A reconciliation
+table reports multi-hypothesis and evidence-layer posteriors side by side; the
+two answer different questions, so a difference is not automatically an error.
+The Van Evera mapping is a $2\times2$ lookup:
+weak/weak $\to$ straw-in-the-wind, strong/weak $\to$ hoop,
+weak/strong $\to$ smoking gun, strong/strong $\to$ doubly decisive.
+
+\section{Monte Carlo and sensitivity}
+For run $m=1,\dots,M$, parameters are perturbed as
+\begin{align}
+\rho_i^{(m)}&=\operatorname{clamp}(\rho_i+\sigma Z_{i\rho}^{(m)},0,1),\\
+r_i^{(m)}&=\operatorname{clamp}(r_i+\sigma Z_{ir}^{(m)},0,1),\\
+T_i^{(m)}(0)&=\operatorname{clamp}(T_i(0)+\sigma Z_{iT}^{(m)},0,1),\\
+\kappa_i^{(m)}&=\operatorname{clamp}(\kappa_i+0.5\sigma Z_{i\kappa}^{(m)},0,1),\\
+p_i^{(m)}&=\operatorname{clamp}(p_i+30\sigma Z_{ip}^{(m)},0,100),
+\end{align}
+with $Z\sim N(0,1)$ and default $\sigma=0.1$. The reported frequency is
+$\hat p=k/M$, with a Wilson 95\% interval
+\[
+\frac{\hat p+\frac{z^2}{2M}\pm z\sqrt{\frac{\hat p(1-\hat p)}{M}+\frac{z^2}{4M^2}}}{1+\frac{z^2}{M}},
+\qquad z=1.96.
+\]
+The ``escalation probability'' counts only the conflict-escalation label;
+the ``non-de-escalation probability'' additionally counts sustained
+confrontation. Single-factor sensitivity changes resolve, risk tolerance, or
+initial trust by $\pm0.1$ with $\sigma=0$ and reports the change in the
+escalation frequency.
+
+\section{Consistency and limitations}
+The softmax probabilities are positive and sum to one; Beta means are in
+$(0,1)$; tension and trust are clamped; the likelihood ratio handles zero
+denominators; and the update order is synchronous with respect to action
+selection. The scoring function is a heuristic, not an axiomatic utility
+function. The model omits credibility, commitment, audience costs, private
+types, dyadic trust, domestic politics, formal alliances, and long-term
+reputation. It is not calibrated and does not predict real-world crises.
+
+\end{document}

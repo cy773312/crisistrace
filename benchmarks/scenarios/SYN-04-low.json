@@ -1,0 +1,190 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-04",
+  "condition_id": "LOW",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Low-trust condition",
+  "research_purpose": "Provide the low-trust half of a controlled synthetic contrast.",
+  "theoretical_motivation": "Low trust is associated in the model with higher prior hostility and lower cooperation benefit.",
+  "initial_conditions": [
+    "Both actors begin with initial trust 0.15.",
+    "Capability, resolve, risk tolerance, stance, interests, and the action set are equal.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "角色": "现状维护者",
+        "能力": 0.55,
+        "决心": 0.55,
+        "风险容忍": 0.4,
+        "初始信任": 0.15,
+        "立场": 58
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "角色": "现状维护者",
+        "能力": 0.55,
+        "决心": 0.55,
+        "风险容忍": 0.4,
+        "初始信任": 0.15,
+        "立场": 58
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN04L-P1",
+    "SYN04L-P2",
+    "SYN04L-P3"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN04L-P1",
+      "property": "Initial trust initializes both trust and Beta priors.",
+      "assertion": "Alpha and beta start at trust 0.15; alpha0 = 2 + 4×trust and beta0 = 2 + 4×(1−trust).",
+      "basis": "agents/actorState.js and beliefs/betaBelief.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN04L-P2",
+      "property": "Trust is not an empirical relationship measure.",
+      "assertion": "The parameter is a modeling assumption and may be revised only as a new scenario version.",
+      "basis": "Scenario metadata and model documentation.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN04L-P3",
+      "property": "The high/low contrast is a paired design at the scenario level, not a causal experiment.",
+      "assertion": "Any difference is model-internal and conditional on the frozen model.",
+      "basis": "Phase 4.1 design rules.",
+      "guaranteed": true
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "Low trust may still produce cooperation if expected costs dominate.",
+    "The outcome label may not differ from the high-trust condition."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "Trust is not a measured relationship; it is a fixed scenario input."
+  ],
+  "scenario": {
+    "id": "syn-04-low-trust",
+    "name": "SYN-04 Low-Trust Condition",
+    "shortName": "SYN-04 Low Trust",
+    "era": "Synthetic benchmark",
+    "tag": "Trust contrast",
+    "background": "Two actors share a structural setting but differ in initial trust. Initial trust initializes Beta hostility priors and the trust state; it is not a measured relationship.",
+    "question": "How does the initial trust parameter change model-internal cooperation and hostility under otherwise equal conditions?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–8",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Both actors begin with initial trust 0.15.",
+      "Capability, resolve, risk tolerance, stance, interests, and the action set are equal.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "简称": "AL",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.55,
+        "决心": 0.55,
+        "风险容忍": 0.4,
+        "初始信任": 0.15,
+        "立场": 58,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Welfare",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "简称": "BE",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.55,
+        "决心": 0.55,
+        "风险容忍": 0.4,
+        "初始信任": 0.15,
+        "立场": 58,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Welfare",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 8,
+      "温度": 0.3,
+      "学习率": 0.12,
+      "初始紧张度": 48,
+      "初始合作度": 0.15,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

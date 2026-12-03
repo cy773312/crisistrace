@@ -1,0 +1,66 @@
+{
+  "schema": "crisistrace-manual-trace/v1",
+  "trace_id": "outcome-only",
+  "version": "1.0.0-phase4.3",
+  "manual_test_data": true,
+  "warning": "This is manually constructed test data, not a simulation run, historical record, or empirical evidence.",
+  "description": "A Termination event with an outcome label but no intermediate mechanism events.",
+  "defect_class": "insufficient_process_information",
+  "record": {
+    "记录id": "manual-trace",
+    "场景id": "SYN-MANUAL-TRACE",
+    "场景名称": "Manually constructed trace benchmark",
+    "种子": 20001,
+    "参数": {
+      "最大回合": 3,
+      "信息模式": "完全信息"
+    },
+    "初始状态": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "初始信任": 0.4
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "初始信任": 0.4
+      }
+    ],
+    "结局": {
+      "标签": "冲突升级",
+      "最终紧张度": 88.38,
+      "峰值紧张度": 88.38
+    },
+    "事件": [
+      {
+        "event_id": "manual-trace:000001",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 1,
+        "round": 3,
+        "event_type": "Termination",
+        "actor_id": null,
+        "observations": {
+          "原因": "达到最大回合（3）",
+          "回合数": 3,
+          "最大回合": 3
+        },
+        "pre_state": {
+          "紧张度": 88.38
+        },
+        "post_state": {
+          "结局": "冲突升级",
+          "最终紧张度": 88.38
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": []
+      }
+    ]
+  },
+  "independent_labels": {
+    "expected_integrity_errors": [],
+    "expected_candidates": []
+  }
+}

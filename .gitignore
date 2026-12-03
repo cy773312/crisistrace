@@ -1,0 +1,7 @@
+node_modules/
+dist-standalone/
+CrisisTrace.html
+.DS_Store
+coverage/
+playwright-report/
+test-results/

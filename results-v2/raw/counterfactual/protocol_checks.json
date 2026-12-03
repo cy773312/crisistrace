@@ -1,0 +1,1057 @@
+{
+  "schema": "crisistrace-counterfactual-protocol-checks/v1",
+  "phase": "4.6",
+  "version": "1.0.0-phase4.6",
+  "created_at": "2026-12-03T13:08:26.725Z",
+  "model_version": "crisistrace-model/v1",
+  "protocol_seed": 20001,
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "all_passed": true
+  },
+  "checks": [
+    {
+      "id": "WIRE-CF-01",
+      "description": "INITIAL_PARAMETER is applied in the run loop and recorded",
+      "passed": true,
+      "details": {
+        "intervention_type": "INITIAL_PARAMETER",
+        "comparable": true,
+        "status": "comparable",
+        "prefix_consistent": true,
+        "prefix_rounds": 0,
+        "application_passed": true,
+        "application_count": 1,
+        "engine_type": "INITIAL_PARAMETER",
+        "errors": []
+      }
+    },
+    {
+      "id": "WIRE-CF-02",
+      "description": "DYNAMIC_STATE is applied in the run loop and recorded",
+      "passed": true,
+      "details": {
+        "intervention_type": "DYNAMIC_STATE",
+        "comparable": true,
+        "status": "comparable",
+        "prefix_consistent": true,
+        "prefix_rounds": 2,
+        "application_passed": true,
+        "application_count": 1,
+        "engine_type": "DYNAMIC_STATE",
+        "errors": []
+      }
+    },
+    {
+      "id": "WIRE-CF-03",
+      "description": "ACTION is applied in the run loop and recorded",
+      "passed": true,
+      "details": {
+        "intervention_type": "ACTION",
+        "comparable": true,
+        "status": "comparable",
+        "prefix_consistent": true,
+        "prefix_rounds": 2,
+        "application_passed": true,
+        "application_count": 1,
+        "engine_type": "ACTION",
+        "errors": []
+      }
+    },
+    {
+      "id": "WIRE-CF-04",
+      "description": "INFORMATION is applied in the run loop and recorded",
+      "passed": true,
+      "details": {
+        "intervention_type": "INFORMATION",
+        "comparable": true,
+        "status": "comparable",
+        "prefix_consistent": true,
+        "prefix_rounds": 1,
+        "application_passed": true,
+        "application_count": 7,
+        "engine_type": "INFORMATION",
+        "errors": []
+      }
+    },
+    {
+      "id": "WIRE-CF-05",
+      "description": "RULE is applied in the run loop and recorded",
+      "passed": true,
+      "details": {
+        "intervention_type": "RULE",
+        "comparable": true,
+        "status": "comparable",
+        "prefix_consistent": true,
+        "prefix_rounds": 1,
+        "application_passed": true,
+        "application_count": 5,
+        "engine_type": "RULE",
+        "errors": []
+      }
+    },
+    {
+      "id": "ONESHOT-ACTION",
+      "description": "One-shot ACTION forces exactly one action and does not persist",
+      "passed": true,
+      "details": {
+        "applications": [
+          {
+            "回合": 3,
+            "类型": "ACTION",
+            "行为体id": "alpha",
+            "路径": "行动",
+            "原值": "coalition",
+            "新值": "full",
+            "原选择概率": 0.24,
+            "模式": "one_shot",
+            "持续": 1
+          }
+        ],
+        "round3_intervened": true
+      }
+    },
+    {
+      "id": "SUSTAINED-ACTION",
+      "description": "Sustained ACTION with duration 2 applies in rounds 3 and 4 only",
+      "passed": true,
+      "details": {
+        "application_rounds": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "MISSING-DURATION-STATE",
+      "description": "DYNAMIC_STATE without duration applies once, not for the whole run",
+      "passed": true,
+      "details": {
+        "engine_duration": 1,
+        "application_rounds": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "MISSING-DURATION-INFORMATION",
+      "description": "INFORMATION without duration defaults to the remaining run",
+      "passed": true,
+      "details": {
+        "engine_duration": 7,
+        "timeline": [
+          {
+            "回合": 1,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 2,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 3,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 4,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 5,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 6,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 7,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          },
+          {
+            "回合": 8,
+            "温度": 0.3,
+            "学习率": 0.12,
+            "信息模式": "能力不完全信息"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MISSING-DURATION-RULE",
+      "description": "RULE without duration defaults to the remaining run",
+      "passed": true,
+      "details": {
+        "engine_duration": 5,
+        "timeline": [
+          {
+            "回合": 1,
+            "温度": 0.5,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 2,
+            "温度": 1.2,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 3,
+            "温度": 1.2,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 4,
+            "温度": 1.2,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 5,
+            "温度": 1.2,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          },
+          {
+            "回合": 6,
+            "温度": 1.2,
+            "学习率": 0.12,
+            "信息模式": "完全信息"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SNAPSHOT-CF-01",
+      "description": "Initial-parameter branch changes only the declared scenario field",
+      "passed": true,
+      "details": {
+        "differences": [
+          {
+            "路径": "行为体[0].初始信任",
+            "基线": 0.15,
+            "分支": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "SNAPSHOT-CF-02",
+      "description": "Runtime intervention keeps the baseline scenario snapshot unchanged",
+      "passed": true,
+      "details": {
+        "baseline_hash": "8e1975b90c9e2a3cd83ef85b09e8fbdaf15cb674b8842c79883e3e2dad19e2eb",
+        "branch_hash": "8e1975b90c9e2a3cd83ef85b09e8fbdaf15cb674b8842c79883e3e2dad19e2eb"
+      }
+    },
+    {
+      "id": "SNAPSHOT-CF-03",
+      "description": "Runtime intervention keeps the baseline scenario snapshot unchanged",
+      "passed": true,
+      "details": {
+        "baseline_hash": "d8d8dc78fc8713d7a7ff9e0f2faff965f3e16c749357922e5004e0c092efae8d",
+        "branch_hash": "d8d8dc78fc8713d7a7ff9e0f2faff965f3e16c749357922e5004e0c092efae8d"
+      }
+    },
+    {
+      "id": "SNAPSHOT-CF-04",
+      "description": "Runtime intervention keeps the baseline scenario snapshot unchanged",
+      "passed": true,
+      "details": {
+        "baseline_hash": "1137b8c109706df8bda21fdd2a341e05c07d4d04ad2616d1b4acaad801443811",
+        "branch_hash": "1137b8c109706df8bda21fdd2a341e05c07d4d04ad2616d1b4acaad801443811"
+      }
+    },
+    {
+      "id": "SNAPSHOT-CF-05",
+      "description": "Runtime intervention keeps the baseline scenario snapshot unchanged",
+      "passed": true,
+      "details": {
+        "baseline_hash": "ac3457b0533879811640e94ef274aa5cb23265bc79168d9929a3f7a1d939ee61",
+        "branch_hash": "ac3457b0533879811640e94ef274aa5cb23265bc79168d9929a3f7a1d939ee61"
+      }
+    },
+    {
+      "id": "PREFIX-CF-01",
+      "description": "Initial-parameter intervention makes no pre-intervention prefix claim",
+      "passed": true,
+      "details": {
+        "prefix_check": {
+          "比较回合数": 0,
+          "一致": true,
+          "首个不一致回合": null,
+          "说明": "初始参数干预在推演开始前应用；第 1 回合起就可能不同，因此不比较前缀。"
+        }
+      }
+    },
+    {
+      "id": "PREFIX-CF-02",
+      "description": "Pre-intervention state snapshots are identical to the baseline",
+      "passed": true,
+      "details": {
+        "expected_rounds": 2,
+        "prefix_check": {
+          "比较回合数": 2,
+          "一致": true,
+          "首个不一致回合": null,
+          "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+        },
+        "fingerprint_matches": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "PREFIX-CF-03",
+      "description": "Pre-intervention state snapshots are identical to the baseline",
+      "passed": true,
+      "details": {
+        "expected_rounds": 2,
+        "prefix_check": {
+          "比较回合数": 2,
+          "一致": true,
+          "首个不一致回合": null,
+          "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+        },
+        "fingerprint_matches": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "PREFIX-CF-04",
+      "description": "Pre-intervention state snapshots are identical to the baseline",
+      "passed": true,
+      "details": {
+        "expected_rounds": 1,
+        "prefix_check": {
+          "比较回合数": 1,
+          "一致": true,
+          "首个不一致回合": null,
+          "说明": "第 1–1 回合的状态快照与基线逐位一致。"
+        },
+        "fingerprint_matches": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "PREFIX-CF-05",
+      "description": "Pre-intervention state snapshots are identical to the baseline",
+      "passed": true,
+      "details": {
+        "expected_rounds": 1,
+        "prefix_check": {
+          "比较回合数": 1,
+          "一致": true,
+          "首个不一致回合": null,
+          "说明": "第 1–1 回合的状态快照与基线逐位一致。"
+        },
+        "fingerprint_matches": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "ORIGINAL-VALUE-MISMATCH",
+      "description": "A declared original value that differs from the baseline is blocked",
+      "passed": true,
+      "details": {
+        "errors": [
+          "行动 的 original_value=concede 与基线值 coalition 不一致"
+        ]
+      }
+    },
+    {
+      "id": "BRANCH-NOT-RUN",
+      "description": "A blocked branch is treated as a missing record, not as an exact match",
+      "passed": true,
+      "details": {
+        "branch_comparable": false,
+        "status": "blocked_missing_record",
+        "metrics": null,
+        "errors": [
+          "intervention_round 超出基线长度：99 > 8",
+          "基线第 99 回合缺少 alpha 的行动"
+        ]
+      }
+    },
+    {
+      "id": "MISSING-BASELINE",
+      "description": "A branch without a baseline record is blocked",
+      "passed": true,
+      "details": {
+        "errors": [
+          "缺少基准运行记录"
+        ],
+        "status": "blocked_missing_record"
+      }
+    },
+    {
+      "id": "MISSING-BRANCH-RECORD",
+      "description": "A comparison with no branch record is blocked",
+      "passed": true,
+      "details": {
+        "status": "blocked_missing_record"
+      }
+    },
+    {
+      "id": "MISMATCH-SCENARIO",
+      "description": "Different scenario content blocks the comparison",
+      "passed": true,
+      "details": {
+        "status": "blocked_condition_mismatch",
+        "conditions": {
+          "场景一致": false,
+          "场景id一致": true,
+          "场景内容一致": false,
+          "种子一致": true,
+          "模型版本一致": true,
+          "基线标识一致": true,
+          "随机流一致": true,
+          "基础参数一致": true,
+          "全部一致": false
+        }
+      }
+    },
+    {
+      "id": "MISMATCH-SEED",
+      "description": "Different seeds block the comparison",
+      "passed": true,
+      "details": {
+        "status": "blocked_condition_mismatch",
+        "conditions": {
+          "场景一致": true,
+          "场景id一致": true,
+          "场景内容一致": true,
+          "种子一致": false,
+          "模型版本一致": true,
+          "基线标识一致": false,
+          "随机流一致": true,
+          "基础参数一致": true,
+          "全部一致": false
+        }
+      }
+    },
+    {
+      "id": "PREFIX-MISMATCH",
+      "description": "A failed prefix check blocks the comparison",
+      "passed": true,
+      "details": {
+        "status": "blocked_prefix_mismatch"
+      }
+    },
+    {
+      "id": "NULL-CONTROL",
+      "description": "No-intervention branches reproduce the baseline under both stream modes",
+      "passed": true,
+      "details": {
+        "total": 50,
+        "passed": 50,
+        "failures": []
+      }
+    },
+    {
+      "id": "T-CRITICAL-INTERVAL",
+      "description": "t critical values and the mean interval match independent arithmetic",
+      "passed": true,
+      "details": {
+        "t_expected": {
+          "1": 12.706,
+          "2": 4.303,
+          "5": 2.571,
+          "10": 2.228,
+          "20": 2.086,
+          "30": 2.042,
+          "40": 2.021,
+          "49": 2.01,
+          "60": 2,
+          "61": 1.96,
+          "100": 1.96
+        },
+        "t_actual": {
+          "1": 12.706,
+          "2": 4.303,
+          "5": 2.571,
+          "10": 2.228,
+          "20": 2.086,
+          "30": 2.042,
+          "40": 2.021,
+          "49": 2.01,
+          "60": 2,
+          "61": 1.96,
+          "100": 1.96
+        },
+        "interval": {
+          "下限": 1.0370715754261441,
+          "上限": 4.962928424573856,
+          "方法": "t_interval"
+        },
+        "expected_interval": {
+          "下限": 1.0370715754261441,
+          "上限": 4.962928424573856
+        }
+      }
+    },
+    {
+      "id": "NO-FALSE-EXACT",
+      "description": "No blocked comparison is reported as exact or carries a metric",
+      "passed": true,
+      "details": {
+        "blocked_statuses": [
+          {
+            "id": "BRANCH-NOT-RUN",
+            "status": "blocked_missing_record"
+          },
+          {
+            "id": "MISSING-BASELINE",
+            "status": "blocked_missing_record"
+          },
+          {
+            "id": "MISSING-BRANCH-RECORD",
+            "status": "blocked_missing_record"
+          },
+          {
+            "id": "MISMATCH-SCENARIO",
+            "status": "blocked_condition_mismatch"
+          },
+          {
+            "id": "MISMATCH-SEED",
+            "status": "blocked_condition_mismatch"
+          },
+          {
+            "id": "PREFIX-MISMATCH",
+            "status": "blocked_prefix_mismatch"
+          }
+        ]
+      }
+    }
+  ],
+  "null_control": {
+    "total": 50,
+    "passed": 50,
+    "results": [
+      {
+        "experiment_id": "CF-01",
+        "mode": "actor_round",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "actor_round",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "actor_round",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "actor_round",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "actor_round",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "single_shared",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "single_shared",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "single_shared",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "single_shared",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-01",
+        "mode": "single_shared",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "actor_round",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "actor_round",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "actor_round",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "actor_round",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "actor_round",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "single_shared",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "single_shared",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "single_shared",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "single_shared",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-02",
+        "mode": "single_shared",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "actor_round",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "actor_round",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "actor_round",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "actor_round",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "actor_round",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "single_shared",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "single_shared",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "single_shared",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "single_shared",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-03",
+        "mode": "single_shared",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "actor_round",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "actor_round",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "actor_round",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "actor_round",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "actor_round",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "single_shared",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "single_shared",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "single_shared",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "single_shared",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-04",
+        "mode": "single_shared",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "actor_round",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "actor_round",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "actor_round",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "actor_round",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "actor_round",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "single_shared",
+        "seed": 20001,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "single_shared",
+        "seed": 20002,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "single_shared",
+        "seed": 20003,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "single_shared",
+        "seed": 20004,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      },
+      {
+        "experiment_id": "CF-05",
+        "mode": "single_shared",
+        "seed": 20005,
+        "comparable": true,
+        "prefix_consistent": true,
+        "equal_tension": true,
+        "equal_outcome": true,
+        "zero_difference": true
+      }
+    ]
+  },
+  "boundary": "Protocol correctness only. These checks do not estimate a causal effect and do not validate the model against the world."
+}

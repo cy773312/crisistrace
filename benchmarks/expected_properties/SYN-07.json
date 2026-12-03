@@ -1,0 +1,50 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-07",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN07-P1",
+      "property": "Early termination is a rule, not a finding.",
+      "assertion": "If tension ≥ 96 at round ≥ 3, the run stops with a Termination event.",
+      "basis": "dynamics/termination.js.",
+      "guaranteed": false
+    },
+    {
+      "id": "SYN07-P2",
+      "property": "High-aggression actions are available.",
+      "assertion": "The action set includes limited and full escalation.",
+      "basis": "Scenario action set.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN07-P3",
+      "property": "Repeated escalation is not guaranteed across seeds.",
+      "assertion": "Softmax sampling can produce restraint even under escalation-favoring parameters.",
+      "basis": "Frozen decision rule.",
+      "guaranteed": false
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-07-BASE-O1",
+      "hypothesis": "Early termination may not occur.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-07-BASE-O2",
+      "hypothesis": "The run may end at maximum rounds in sustained confrontation.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

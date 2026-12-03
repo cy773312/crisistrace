@@ -1,0 +1,94 @@
+{
+  "schema": "crisistrace-manual-trace-labels/v1",
+  "version": "1.0.0-phase4.3",
+  "created_at": "2026-12-03",
+  "labeling_basis": "Labels are derived from the explicit construction requirements of each trace, not from the matcher output. They are benchmark-author labels, not independent human inter-coder labels and not empirical ground truth.",
+  "not_a_gold_standard": true,
+  "traces": {
+    "complete": {
+      "expected_integrity_errors": [],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ]
+    },
+    "missing-decision": {
+      "expected_integrity_errors": [
+        "missing Decision beta round 1"
+      ],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "matcher_note": "By independent rule reading, T1.order filters missing events out of the sequence list, so removing a Decision does not change the order result; the integrity check, not the template, detects the missing event."
+    },
+    "wrong-order": {
+      "expected_integrity_errors": [],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "partial"
+        }
+      ]
+    },
+    "duplicate-event": {
+      "expected_integrity_errors": [
+        "duplicate event_id"
+      ],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ]
+    },
+    "invalid-reference": {
+      "expected_integrity_errors": [
+        "parent event does not exist"
+      ],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ]
+    },
+    "state-inconsistent": {
+      "expected_integrity_errors": [
+        "state delta mismatch"
+      ],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ]
+    },
+    "overlapping-mechanisms": {
+      "expected_integrity_errors": [],
+      "expected_candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        },
+        {
+          "mechanism_id": "MECH-MUTUAL-CONCESSION",
+          "status": "matched"
+        },
+        {
+          "mechanism_id": "MECH-TRUST-NEGOTIATION",
+          "status": "partial"
+        }
+      ],
+      "matcher_note": "The third candidate is expected from the manually constructed round-3 negotiation and the previous trust state; it is a partial rule match, not an additional causal claim."
+    },
+    "outcome-only": {
+      "expected_integrity_errors": [],
+      "expected_candidates": []
+    }
+  }
+}

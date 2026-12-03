@@ -1,0 +1,50 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-09",
+  "condition_id": "DELAYED",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN09B-P1",
+      "property": "Outcome labels are computed from the full trajectory.",
+      "assertion": "The label is not stored as an input and can change with the trajectory.",
+      "basis": "dynamics/outcome.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN09B-P2",
+      "property": "Same label does not imply same path.",
+      "assertion": "Different final tension, peak tension, action sequences, and event traces can share a label.",
+      "basis": "Threshold partition allows multiple paths into one region.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN09B-P3",
+      "property": "The pair is not guaranteed to share a label.",
+      "assertion": "The pilot must report the observed labels; no label is baked into the scenario.",
+      "basis": "Benchmark design rule.",
+      "guaranteed": false
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-09-DELAYED-O1",
+      "hypothesis": "May not share the fast path label.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-09-DELAYED-O2",
+      "hypothesis": "May end in stalemate or sustained confrontation.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

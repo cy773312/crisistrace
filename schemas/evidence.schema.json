@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/evidence.schema.json",
+  "title": "CrisisTrace empirical evidence item",
+  "description": "A researcher-coded empirical evidence item for Bayesian process tracing. Only EMPIRICAL_EVIDENCE may enter an empirical update. Simulated events, model assumptions, and candidate mechanisms are excluded.",
+  "type": "object",
+  "required": [
+    "schema",
+    "evidence_id",
+    "source_type",
+    "source_title",
+    "original_excerpt",
+    "researcher_interpretation",
+    "epistemic_source",
+    "associated_hypotheses",
+    "independence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "crisistrace-evidence/v1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "enum": [
+        "primary_document",
+        "archival_record",
+        "interview",
+        "secondary_source",
+        "news_report",
+        "dataset",
+        "other"
+      ]
+    },
+    "source_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_or_institution": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": "string"
+    },
+    "archive_reference": {
+      "type": "string"
+    },
+    "page_number": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "original_excerpt": {
+      "type": "string",
+      "description": "The quoted or closely paraphrased source passage. Kept separate from the researcher's interpretation."
+    },
+    "researcher_interpretation": {
+      "type": "string",
+      "description": "The researcher's reading of what the excerpt means for the hypothesis. This is not the same as the excerpt."
+    },
+    "evidence_reliability": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unassessed"
+      ]
+    },
+    "relevance": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unassessed"
+      ]
+    },
+    "dependency_group": {
+      "type": "string",
+      "description": "Items in the same group are treated as potentially dependent. Grouping is a researcher declaration, not a software inference."
+    },
+    "associated_hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "hypothesis_id"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "p_e_given_h": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "p_e_given_not_h": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "likelihood_basis": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coding_notes": {
+      "type": "string"
+    },
+    "redistribution_status": {
+      "enum": [
+        "public",
+        "quoted_fair_use",
+        "restricted_not_exported",
+        "unknown"
+      ]
+    },
+    "epistemic_source": {
+      "enum": [
+        "EMPIRICAL_EVIDENCE",
+        "SIMULATED_EVENT",
+        "MODEL_ASSUMPTION",
+        "RESEARCHER_JUDGMENT",
+        "CANDIDATE_MECHANISM"
+      ]
+    },
+    "derived_from_simulation": {
+      "type": "boolean"
+    },
+    "derived_from_candidate_mechanism": {
+      "type": "boolean"
+    },
+    "independence": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "assumed_conditionally_independent",
+            "dependent_unmodeled",
+            "joint_likelihood_supplied",
+            "unknown"
+          ]
+        },
+        "group_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "assumption_recorded": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "joint_likelihood_by_hypothesis": {
+      "type": "object",
+      "description": "Researcher-supplied joint P(E_group|H) for a dependency group. Used instead of multiplying member likelihoods.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "epistemic_source": {
+            "const": "EMPIRICAL_EVIDENCE"
+          }
+        },
+        "required": [
+          "epistemic_source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "derived_from_simulation": {
+            "const": false
+          },
+          "derived_from_candidate_mechanism": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

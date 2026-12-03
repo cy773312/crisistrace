@@ -1,0 +1,50 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-12",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN12-P1",
+      "property": "Outcome labels are threshold-dependent.",
+      "assertion": "Changing the crisis-de-escalation final-tension threshold can change the label for the same path.",
+      "basis": "dynamics/outcome.js and Phase 4.2 threshold report.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN12-P2",
+      "property": "Small initial differences can change paths.",
+      "assertion": "Initial tension is an input to the tension recursion and can alter later states.",
+      "basis": "dynamics/tension.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN12-P3",
+      "property": "Threshold sensitivity is not empirical uncertainty.",
+      "assertion": "A label change under a threshold variant is a property of the descriptive partition.",
+      "basis": "Outcome classification documentation.",
+      "guaranteed": true
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-12-BASE-O1",
+      "hypothesis": "The base path may not be near any threshold.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-12-BASE-O2",
+      "hypothesis": "Threshold variants may not change the label for a given seed.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

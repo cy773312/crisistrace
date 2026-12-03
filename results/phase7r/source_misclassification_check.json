@@ -1,0 +1,19 @@
+{
+  "schema": "crisistrace-source-misclassification-check/v1",
+  "phase": "7R-Final",
+  "date": "2026-12-03",
+  "question": "Does the source-admission audit detect a deliberately mislabeled synthetic item?",
+  "input": {
+    "evidence_id": "mislabeled-sim",
+    "p_e_given_h": 0.8,
+    "p_e_given_not_h": 0.35,
+    "epistemic_source": "EMPIRICAL_EVIDENCE",
+    "derived_from_simulation": false
+  },
+  "observed": {
+    "audit_errors": [],
+    "posterior": 0.6956521739130435
+  },
+  "interpretation": "The audit enforces source-label consistency and blocks declared simulation-derived items, but it does not verify that an empirical label corresponds to a real observation. Deliberate mislabeling remains outside the system's guarantee.",
+  "boundary": "This is a boundary test of the admission rule, not evidence that the system can detect fabricated or misread sources."
+}

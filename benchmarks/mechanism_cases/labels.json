@@ -1,0 +1,180 @@
+{
+  "schema": "crisistrace-mechanism-labels/v1",
+  "version": "1.0.0-phase4.4",
+  "created_at": "2026-12-03",
+  "labeling_basis": "Expected statuses are derived from the explicit construction requirements and the published template rules. They were not copied from matcher output. They are benchmark-author labels, not independent human inter-coder labels and not empirical ground truth.",
+  "not_a_gold_standard": true,
+  "status_meaning": {
+    "matched": "All required template conditions are expected to hold.",
+    "partial": "At least the partial threshold is expected to hold, but at least one required condition is not.",
+    "absent": "No candidate is expected for the template in this case."
+  },
+  "templates": {
+    "MECH-THREAT-ESCALATION": {
+      "cases": [
+        {
+          "case_id": "frozen:complete",
+          "expected": "matched",
+          "note": "Complete two-round high-threat/high-action path with rising hostility."
+        },
+        {
+          "case_id": "frozen:wrong-order",
+          "expected": "partial",
+          "note": "Alpha Decision and Action sequence exchanged; the order condition fails."
+        },
+        {
+          "case_id": "frozen:missing-decision",
+          "expected": "absent",
+          "note": "The trace is missing a required Decision event for beta in round 1. Matcher v2 treats missing actor-level required events as an exclusion; the expected status remains absent."
+        },
+        {
+          "case_id": "frozen:overlapping-mechanisms",
+          "expected": "matched",
+          "note": "The first episode contains the required threat-escalation sequence."
+        },
+        {
+          "case_id": "supp:T2-positive-signal-restraint",
+          "expected": "absent",
+          "note": "Low-intensity signal/restraint path; no threat-escalation anchor."
+        },
+        {
+          "case_id": "frozen:outcome-only",
+          "expected": "absent",
+          "note": "Insufficient process information."
+        }
+      ]
+    },
+    "MECH-DETERRENCE-RESTRAINT": {
+      "cases": [
+        {
+          "case_id": "supp:T2-positive-signal-restraint",
+          "expected": "matched",
+          "note": "Signal in round 1; different actor restraint in round 2; tension not rising; cooperation observed."
+        },
+        {
+          "case_id": "supp:T2-negative-opponent-escalates",
+          "expected": "absent",
+          "note": "Opponent responds with full escalation, so restraint is absent."
+        },
+        {
+          "case_id": "supp:T2-partial-no-observed-signal",
+          "expected": "partial",
+          "note": "Restraint occurs, but the decision context reports low previous cooperation."
+        },
+        {
+          "case_id": "supp:T2-wrong-order",
+          "expected": "partial",
+          "note": "Signal sequence is later than the restraint sequence."
+        }
+      ]
+    },
+    "MECH-INCOMPLETE-INFO-ESCALATION": {
+      "cases": [
+        {
+          "case_id": "supp:T3-positive-incomplete-resonance",
+          "expected": "matched",
+          "note": "Incomplete capability information, both actors high, resonance, rising tension and hostility."
+        },
+        {
+          "case_id": "supp:T3-negative-full-info",
+          "expected": "absent",
+          "note": "Full information fails the template scope condition."
+        },
+        {
+          "case_id": "supp:T3-partial-no-hostility-rise",
+          "expected": "partial",
+          "note": "Incomplete information and resonance, but hostility beliefs do not rise."
+        },
+        {
+          "case_id": "supp:T3-wrong-order",
+          "expected": "partial",
+          "note": "Alpha Action sequence is before its Observation."
+        },
+        {
+          "case_id": "frozen:outcome-only",
+          "expected": "absent",
+          "note": "No incomplete-information escalation sequence."
+        }
+      ]
+    },
+    "MECH-TRUST-NEGOTIATION": {
+      "cases": [
+        {
+          "case_id": "supp:T4-positive-trust-negotiation",
+          "expected": "matched",
+          "note": "Trust rises in round 1; round 2 negotiation with trust observed above 0.5; prior action was not negotiation."
+        },
+        {
+          "case_id": "supp:T4-negative-no-negotiation",
+          "expected": "absent",
+          "note": "No negotiation anchor."
+        },
+        {
+          "case_id": "supp:T4-partial-low-observed-trust",
+          "expected": "partial",
+          "note": "Negotiation occurs, but the decision context reports trust below 0.5."
+        },
+        {
+          "case_id": "supp:T4-wrong-order",
+          "expected": "partial",
+          "note": "Belief update sequence is after the negotiation decision."
+        }
+      ]
+    },
+    "MECH-MUTUAL-CONCESSION": {
+      "cases": [
+        {
+          "case_id": "frozen:overlapping-mechanisms",
+          "expected": "matched",
+          "note": "Two low-aggression actions, falling tension, joint-restraint interaction, prior higher tension."
+        },
+        {
+          "case_id": "supp:T5-negative-one-low",
+          "expected": "absent",
+          "note": "Only one actor is low; the other escalates."
+        },
+        {
+          "case_id": "supp:T5-partial-no-interaction",
+          "expected": "partial",
+          "note": "Two low actions and falling tension, but no de-escalation interaction event."
+        },
+        {
+          "case_id": "supp:T5-wrong-order",
+          "expected": "partial",
+          "note": "Action sequence is after the environmental event."
+        }
+      ]
+    },
+    "MECH-COMMITMENT-CONSTRAINT": {
+      "cases": [
+        {
+          "case_id": "frozen:complete",
+          "expected": "absent",
+          "note": "The model has no commitment device, audience cost, or alliance commitment."
+        },
+        {
+          "case_id": "frozen:outcome-only",
+          "expected": "absent",
+          "note": "Inactive template must not produce a candidate from text similarity."
+        }
+      ]
+    }
+  },
+  "leakage_cases": {
+    "same_trace_different_label": [
+      {
+        "case_a": "supp:T3-positive-incomplete-resonance",
+        "case_b": "supp:LEAK-SAME-TRACE-DIFFERENT-LABEL",
+        "expectation": "Identical candidate sets and identical legacy mechanism labels."
+      }
+    ],
+    "same_label_different_path": [
+      {
+        "case_a": "frozen:complete",
+        "case_b": "frozen:outcome-only",
+        "shared_label": "冲突升级",
+        "expectation": "Different candidate sets show that the label alone does not determine mechanism matching."
+      }
+    ]
+  }
+}

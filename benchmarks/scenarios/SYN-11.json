@@ -1,0 +1,218 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-11",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Baseline and paired action intervention",
+  "research_purpose": "Provide a paired baseline/intervention case for protocol checks.",
+  "theoretical_motivation": "Counterfactual comparison is useful only if the pre-intervention path is held fixed.",
+  "initial_conditions": [
+    "Two moderately matched actors.",
+    "No intervention in the baseline condition.",
+    "A single forced action is applied in the paired condition."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "角色": "现状维护者",
+        "能力": 0.6,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.45,
+        "立场": 62
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "角色": "现状维护者",
+        "能力": 0.58,
+        "决心": 0.58,
+        "风险容忍": 0.42,
+        "初始信任": 0.47,
+        "立场": 60
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN11-P1",
+    "SYN11-P2"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN11-P1",
+      "property": "Pre-intervention prefix is identical at the same seed.",
+      "assertion": "The engine samples the normal action before applying a forced action, preserving the prefix; actor_round streams make this robust to slot order.",
+      "basis": "Phase 4.2 counterfactual checks and simulation.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN11-P2",
+      "property": "Post-intervention differences are model-internal.",
+      "assertion": "Any difference is conditional on the forced action and frozen model; it is not a causal effect estimate.",
+      "basis": "Counterfactual framework boundaries.",
+      "guaranteed": true
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "The forced action may not change the final label.",
+    "The forced action may change the path but not the label."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "One forced action is not a treatment or a real-world intervention."
+  ],
+  "scenario": {
+    "id": "syn-11-paired-intervention",
+    "name": "SYN-11 Baseline and Paired Action Intervention",
+    "shortName": "SYN-11 Paired",
+    "era": "Synthetic benchmark",
+    "tag": "Counterfactual protocol",
+    "background": "A symmetric pair is run once without intervention and once with a researcher-forced action at round 3. The intervention is a model-internal condition, not a real-world causal treatment.",
+    "question": "At the same seed, does the forced action leave the pre-intervention prefix unchanged and change only the post-intervention path?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–8",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Two moderately matched actors.",
+      "No intervention in the baseline condition.",
+      "A single forced action is applied in the paired condition."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "简称": "AL",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.6,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.45,
+        "立场": 62,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "简称": "BE",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.58,
+        "决心": 0.58,
+        "风险容忍": 0.42,
+        "初始信任": 0.47,
+        "立场": 60,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 8,
+      "温度": 0.3,
+      "学习率": 0.12,
+      "初始紧张度": 40,
+      "初始合作度": 0.5,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": [
+    {
+      "condition_id": "BASE",
+      "description": "No intervention."
+    },
+    {
+      "condition_id": "ACTION-R3-FULL",
+      "description": "Force alpha to choose full escalation at round 3, one shot.",
+      "intervention": {
+        "回合": 3,
+        "行为体id": "alpha",
+        "行动": "full"
+      }
+    },
+    {
+      "condition_id": "NULL-INITIAL-PARAMETER",
+      "description": "Record an INITIAL_PARAMETER intervention whose original and modified values are identical; the trajectory should remain equal to baseline.",
+      "option_overrides": {
+        "扩展干预": {
+          "类型": "INITIAL_PARAMETER",
+          "原始值": [
+            {
+              "path": "初始紧张度",
+              "value": 40
+            }
+          ],
+          "修改值": [
+            {
+              "path": "初始紧张度",
+              "value": 40
+            }
+          ],
+          "说明": "Null intervention for a software control; no state change is intended."
+        }
+      }
+    }
+  ]
+}

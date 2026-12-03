@@ -1,0 +1,199 @@
+{
+  "checks": {
+    "action_table_matches_reference": {
+      "passed": true,
+      "detail": {
+        "mismatches": []
+      }
+    },
+    "utility_terms_match_reference": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 0.0,
+        "bad_examples": [],
+        "n": 250
+      }
+    },
+    "softmax_matches_reference": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 2.220446049250313e-16,
+        "bad_examples": []
+      }
+    },
+    "beta_updates_match_independent_formula": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 0.0,
+        "bad_examples": [],
+        "n": 400
+      }
+    },
+    "strict_bernoulli_posterior_mean_definition": {
+      "passed": true,
+      "detail": {
+        "note": "JS strict mode counts h>=0.5 as hostile; h=0.5 is a modeling convention, not a Bernoulli observation."
+      }
+    },
+    "beta_multiple_updates_and_order": {
+      "passed": true,
+      "detail": {
+        "bad_examples": [],
+        "n": 4
+      }
+    },
+    "strict_bernoulli_weighted_beta": {
+      "passed": true,
+      "detail": {
+        "bad_examples": [],
+        "note": "Strict mode is a binary Beta update with 4*lambda pseudo-counts per observation, not the unit-count Beta-Bernoulli update. At lambda=0.12 each observation adds 0.48, not 1."
+      }
+    },
+    "trust_matches_independent_formula": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 4.976489797681172e-05,
+        "bad_examples": [],
+        "tolerance": 5.1e-05,
+        "note": "JS records trust at 4 decimals; the independent formula is unrounded."
+      }
+    },
+    "tension_matches_independent_formula": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 0.0,
+        "bad_examples": []
+      }
+    },
+    "outcome_matches_independent_rule": {
+      "passed": true,
+      "detail": {
+        "n": 2000,
+        "bad_examples": [],
+        "n_bad": 0
+      }
+    },
+    "outcome_matches_python_reference": {
+      "passed": true,
+      "detail": {
+        "n_bad": 0,
+        "bad_examples": []
+      }
+    },
+    "bayes_pairwise_matches_reference": {
+      "passed": true,
+      "detail": {
+        "max_lr_error": 0.0,
+        "bad_examples": []
+      }
+    },
+    "multi_hypothesis_matches_reference": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 1.1102230246251565e-16,
+        "bad_examples": []
+      }
+    },
+    "bayes_factor_matches_definition": {
+      "passed": true,
+      "detail": {
+        "bad_examples": []
+      }
+    },
+    "wilson_matches_reference": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 0.0,
+        "bad_examples": []
+      }
+    },
+    "descriptive_stats_match_numpy": {
+      "passed": true,
+      "detail": {
+        "max_abs_error": 1.7763568394002505e-15,
+        "bad_examples": []
+      }
+    },
+    "mc_statistics_match_independent_arithmetic": {
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "n": 200,
+        "escalations": 35
+      }
+    },
+    "sobol_linear_model_recovery": {
+      "passed": true,
+      "detail": {
+        "N": 16384,
+        "first_order": {
+          "x1": 0.22274658023523247,
+          "x2": 0.8234467358154762
+        },
+        "total_effect": {
+          "x1": 0.20003757662255328,
+          "x2": 0.8000641819395596
+        },
+        "max_abs_error": 0.023446735815476183,
+        "criterion": 0.05
+      }
+    },
+    "sobol_n1024_sample_size_warning": {
+      "passed": true,
+      "detail": {
+        "N": 1024,
+        "first_order": {
+          "x1": 0.16021046319852236,
+          "x2": 0.9526657643124108
+        },
+        "total_effect": {
+          "x1": 0.19293691086046558,
+          "x2": 0.7427715563727514
+        },
+        "max_abs_error": 0.15266576431241075,
+        "note": "This check documents a design limit: N=1024 is underpowered for the 2D linear benchmark. It is not a code defect; N=16384 converges."
+      }
+    },
+    "gumbel_moments": {
+      "passed": true,
+      "detail": {
+        "mean": 0.5813209991780953,
+        "variance": 1.6395049559124821,
+        "n": 50000
+      }
+    },
+    "gumbel_selection_matches_softmax": {
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "n": 100000
+      }
+    },
+    "outcome_partition_labels_valid": {
+      "passed": true,
+      "detail": {
+        "observed": [
+          "不对称妥协",
+          "僵持",
+          "冲突升级",
+          "危机降级",
+          "妥协降级",
+          "持续对抗"
+        ],
+        "allowed": [
+          "不对称妥协",
+          "僵持",
+          "冲突升级",
+          "危机降级",
+          "妥协降级",
+          "持续对抗"
+        ]
+      }
+    }
+  },
+  "failures": [],
+  "summary": {
+    "n_checks": 22,
+    "n_failed": 0
+  }
+}

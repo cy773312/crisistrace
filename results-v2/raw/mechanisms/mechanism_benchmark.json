@@ -1,0 +1,436 @@
+{
+  "schema": "crisistrace-mechanism-benchmark/v1",
+  "phase": "4.4",
+  "created_at": "2026-12-03T13:12:18.049Z",
+  "template_version": "mechanism-template/v1",
+  "matcher_version": "mechanism-matcher/v2",
+  "label_basis": "Expected statuses are derived from the explicit construction requirements and the published template rules. They were not copied from matcher output. They are benchmark-author labels, not independent human inter-coder labels and not empirical ground truth.",
+  "not_a_gold_standard": true,
+  "templates": [
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "template_version": "mechanism-template/v1",
+      "active": true,
+      "full_match": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial_cases": [
+        {
+          "case_id": "frozen:wrong-order",
+          "observed": "partial",
+          "retained": true
+        }
+      ],
+      "partial_retention": 1,
+      "case_count": 6
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "template_version": "mechanism-template/v1",
+      "active": true,
+      "full_match": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial_cases": [
+        {
+          "case_id": "supp:T2-partial-no-observed-signal",
+          "observed": "partial",
+          "retained": true
+        },
+        {
+          "case_id": "supp:T2-wrong-order",
+          "observed": "partial",
+          "retained": true
+        }
+      ],
+      "partial_retention": 1,
+      "case_count": 4
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "template_version": "mechanism-template/v1",
+      "active": true,
+      "full_match": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial_cases": [
+        {
+          "case_id": "supp:T3-partial-no-hostility-rise",
+          "observed": "partial",
+          "retained": true
+        },
+        {
+          "case_id": "supp:T3-wrong-order",
+          "observed": "partial",
+          "retained": true
+        }
+      ],
+      "partial_retention": 1,
+      "case_count": 5
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "template_version": "mechanism-template/v1",
+      "active": true,
+      "full_match": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial_cases": [
+        {
+          "case_id": "supp:T4-partial-low-observed-trust",
+          "observed": "partial",
+          "retained": true
+        },
+        {
+          "case_id": "supp:T4-wrong-order",
+          "observed": "partial",
+          "retained": true
+        }
+      ],
+      "partial_retention": 1,
+      "case_count": 4
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "template_version": "mechanism-template/v1",
+      "active": true,
+      "full_match": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial_cases": [
+        {
+          "case_id": "supp:T5-partial-no-interaction",
+          "observed": "partial",
+          "retained": true
+        },
+        {
+          "case_id": "supp:T5-wrong-order",
+          "observed": "partial",
+          "retained": true
+        }
+      ],
+      "partial_retention": 1,
+      "case_count": 4
+    },
+    {
+      "template_id": "MECH-COMMITMENT-CONSTRAINT",
+      "template_version": "mechanism-template/v1",
+      "active": false,
+      "full_match": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "partial_cases": [],
+      "partial_retention": null,
+      "case_count": 2
+    }
+  ],
+  "micro": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "macro": {
+    "template_count": 5,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "cases": [
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "frozen:complete",
+      "trace_id": "complete",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "Complete two-round high-threat/high-action path with rising hostility.",
+      "candidate_ids": [
+        "manual-trace::MECH-THREAT-ESCALATION::manual-trace:000007"
+      ]
+    },
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "frozen:wrong-order",
+      "trace_id": "wrong-order",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Alpha Decision and Action sequence exchanged; the order condition fails.",
+      "candidate_ids": [
+        "manual-trace::MECH-THREAT-ESCALATION::manual-trace:000007"
+      ]
+    },
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "frozen:missing-decision",
+      "trace_id": "missing-decision",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "The trace is missing a required Decision event for beta in round 1. Matcher v2 treats missing actor-level required events as an exclusion; the expected status remains absent.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "frozen:overlapping-mechanisms",
+      "trace_id": "overlapping-mechanisms",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "The first episode contains the required threat-escalation sequence.",
+      "candidate_ids": [
+        "manual-trace::MECH-THREAT-ESCALATION::manual-trace:000007"
+      ]
+    },
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "supp:T2-positive-signal-restraint",
+      "trace_id": "T2-positive-signal-restraint",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Low-intensity signal/restraint path; no threat-escalation anchor.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "case_id": "frozen:outcome-only",
+      "trace_id": "outcome-only",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Insufficient process information.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "case_id": "supp:T2-positive-signal-restraint",
+      "trace_id": "T2-positive-signal-restraint",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "Signal in round 1; different actor restraint in round 2; tension not rising; cooperation observed.",
+      "candidate_ids": [
+        "mechanism-case::MECH-DETERRENCE-RESTRAINT::mechanism-case:000005"
+      ]
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "case_id": "supp:T2-negative-opponent-escalates",
+      "trace_id": "T2-negative-opponent-escalates",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Opponent responds with full escalation, so restraint is absent.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "case_id": "supp:T2-partial-no-observed-signal",
+      "trace_id": "T2-partial-no-observed-signal",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Restraint occurs, but the decision context reports low previous cooperation.",
+      "candidate_ids": [
+        "mechanism-case::MECH-DETERRENCE-RESTRAINT::mechanism-case:000005"
+      ]
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "case_id": "supp:T2-wrong-order",
+      "trace_id": "T2-wrong-order",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Signal sequence is later than the restraint sequence.",
+      "candidate_ids": [
+        "mechanism-case::MECH-DETERRENCE-RESTRAINT::mechanism-case:000005"
+      ]
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "case_id": "supp:T3-positive-incomplete-resonance",
+      "trace_id": "T3-positive-incomplete-resonance",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "Incomplete capability information, both actors high, resonance, rising tension and hostility.",
+      "candidate_ids": [
+        "mechanism-case::MECH-INCOMPLETE-INFO-ESCALATION::mechanism-case:000008"
+      ]
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "case_id": "supp:T3-negative-full-info",
+      "trace_id": "T3-negative-full-info",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Full information fails the template scope condition.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "case_id": "supp:T3-partial-no-hostility-rise",
+      "trace_id": "T3-partial-no-hostility-rise",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Incomplete information and resonance, but hostility beliefs do not rise.",
+      "candidate_ids": [
+        "mechanism-case::MECH-INCOMPLETE-INFO-ESCALATION::mechanism-case:000008"
+      ]
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "case_id": "supp:T3-wrong-order",
+      "trace_id": "T3-wrong-order",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Alpha Action sequence is before its Observation.",
+      "candidate_ids": [
+        "mechanism-case::MECH-INCOMPLETE-INFO-ESCALATION::mechanism-case:000008"
+      ]
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "case_id": "frozen:outcome-only",
+      "trace_id": "outcome-only",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "No incomplete-information escalation sequence.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "case_id": "supp:T4-positive-trust-negotiation",
+      "trace_id": "T4-positive-trust-negotiation",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "Trust rises in round 1; round 2 negotiation with trust observed above 0.5; prior action was not negotiation.",
+      "candidate_ids": [
+        "mechanism-case::MECH-TRUST-NEGOTIATION::mechanism-case:000015"
+      ]
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "case_id": "supp:T4-negative-no-negotiation",
+      "trace_id": "T4-negative-no-negotiation",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "No negotiation anchor.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "case_id": "supp:T4-partial-low-observed-trust",
+      "trace_id": "T4-partial-low-observed-trust",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Negotiation occurs, but the decision context reports trust below 0.5.",
+      "candidate_ids": [
+        "mechanism-case::MECH-TRUST-NEGOTIATION::mechanism-case:000015"
+      ]
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "case_id": "supp:T4-wrong-order",
+      "trace_id": "T4-wrong-order",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Belief update sequence is after the negotiation decision.",
+      "candidate_ids": [
+        "mechanism-case::MECH-TRUST-NEGOTIATION::mechanism-case:000015"
+      ]
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "case_id": "frozen:overlapping-mechanisms",
+      "trace_id": "overlapping-mechanisms",
+      "expected": "matched",
+      "observed": "matched",
+      "note": "Two low-aggression actions, falling tension, joint-restraint interaction, prior higher tension.",
+      "candidate_ids": [
+        "manual-trace::MECH-MUTUAL-CONCESSION::manual-trace:000029"
+      ]
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "case_id": "supp:T5-negative-one-low",
+      "trace_id": "T5-negative-one-low",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Only one actor is low; the other escalates.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "case_id": "supp:T5-partial-no-interaction",
+      "trace_id": "T5-partial-no-interaction",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Two low actions and falling tension, but no de-escalation interaction event.",
+      "candidate_ids": [
+        "mechanism-case::MECH-MUTUAL-CONCESSION::mechanism-case:000018"
+      ]
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "case_id": "supp:T5-wrong-order",
+      "trace_id": "T5-wrong-order",
+      "expected": "partial",
+      "observed": "partial",
+      "note": "Action sequence is after the environmental event.",
+      "candidate_ids": [
+        "mechanism-case::MECH-MUTUAL-CONCESSION::mechanism-case:000018"
+      ]
+    },
+    {
+      "template_id": "MECH-COMMITMENT-CONSTRAINT",
+      "case_id": "frozen:complete",
+      "trace_id": "complete",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "The model has no commitment device, audience cost, or alliance commitment.",
+      "candidate_ids": []
+    },
+    {
+      "template_id": "MECH-COMMITMENT-CONSTRAINT",
+      "case_id": "frozen:outcome-only",
+      "trace_id": "outcome-only",
+      "expected": "absent",
+      "observed": "absent",
+      "note": "Inactive template must not produce a candidate from text similarity.",
+      "candidate_ids": []
+    }
+  ],
+  "boundary": "Metrics are benchmark-specific. They are not real-world causal-identification accuracy and must not be generalized to international crises."
+}

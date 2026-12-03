@@ -1,0 +1,41 @@
+{
+  "schema": "crisistrace-benchmark-controls/v1",
+  "version": "1.0.0-phase4.3",
+  "controls": [
+    {
+      "control_id": "CTRL-POSITIVE-01",
+      "type": "positive_control",
+      "reference": "event_traces/complete.json",
+      "expectation": "The complete manual trace should pass integrity checks and support MECH-THREAT-ESCALATION.",
+      "not_claim": "This is a test of the matcher against constructed events, not empirical mechanism detection."
+    },
+    {
+      "control_id": "CTRL-NEGATIVE-01",
+      "type": "negative_control",
+      "reference": "event_traces/outcome-only.json",
+      "expectation": "A trace with only a Termination event should pass basic integrity but produce no mechanism candidates.",
+      "not_claim": "The absence of a candidate does not prove the absence of a mechanism in the world."
+    },
+    {
+      "control_id": "CTRL-NULL-01",
+      "type": "null_intervention",
+      "reference": "SYN-11 BASE",
+      "expectation": "Baseline and a no-op condition at the same seed should be identical.",
+      "not_claim": "A no-op condition is a software check, not a substantive control group."
+    },
+    {
+      "control_id": "CTRL-BOUNDARY-01",
+      "type": "boundary_case",
+      "reference": "SYN-12 THRESHOLD-CRISIS-31 / THRESHOLD-CRISIS-33",
+      "expectation": "Outcome labels may change when a threshold changes while the path is unchanged.",
+      "not_claim": "Threshold sensitivity is not empirical uncertainty."
+    },
+    {
+      "control_id": "CTRL-ADVERSARIAL-01",
+      "type": "adversarial_case",
+      "reference": "event_traces/missing-decision.json, wrong-order.json, duplicate-event.json, invalid-reference.json, state-inconsistent.json",
+      "expectation": "Integrity checks should detect the constructed defects; the matcher may still return a candidate, which must not be treated as valid.",
+      "not_claim": "Detection of these defects does not prove general tamper resistance."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/research_bundle.schema.json",
+  "title": "CrisisTrace Research Bundle",
+  "description": "Versioned, importable research object linking scenario, simulation run, event trace, candidate mechanisms, independent evidence, Bayesian inputs, counterfactual experiments, uncertainty results, and provenance checks. Passing schema validation does not validate the theory or the evidence.",
+  "type": "object",
+  "required": [
+    "schema",
+    "bundle_version",
+    "bundle_id",
+    "created_at",
+    "software",
+    "model",
+    "study",
+    "artifacts",
+    "bindings",
+    "provenance",
+    "validation",
+    "access",
+    "boundaries"
+  ],
+  "properties": {
+    "schema": { "const": "crisistrace-research-bundle/v1" },
+    "bundle_version": { "type": "integer", "minimum": 1 },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "software": {
+      "type": "object",
+      "required": ["product", "version"],
+      "properties": {
+        "product": { "type": "string" },
+        "version": { "type": "string" },
+        "commit": { "type": ["string", "null"] },
+        "build_time": { "type": ["string", "null"] },
+        "content_hash_algorithm": { "type": "string" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["model_version"],
+      "properties": {
+        "model_version": { "type": "string" },
+        "mechanism_template_version": { "type": "string" },
+        "mechanism_matcher_version": { "type": "string" }
+      }
+    },
+    "study": {
+      "type": "object",
+      "required": ["study_id", "scenario_id", "scenario", "seed"],
+      "properties": {
+        "study_id": { "type": "string", "pattern": "^study-" },
+        "scenario_id": { "type": "string", "minLength": 1 },
+        "scenario_fingerprint": { "type": ["string", "null"] },
+        "run_id": { "type": ["string", "null"] },
+        "seed": { "type": ["integer", "null"] },
+        "scenario": { "type": "object" },
+        "actors": { "type": "array" },
+        "theory": { "type": ["object", "null"] },
+        "run_config": { "type": ["object", "null"] }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["run", "evidence", "diagnostics"],
+      "properties": {
+        "run": { "type": ["object", "null"] },
+        "trace": { "type": ["object", "null"] },
+        "mechanism": { "type": ["object", "null"] },
+        "mechanism_review": { "type": "object" },
+        "event_candidates": { "type": ["object", "null"] },
+        "evidence": { "type": "array" },
+        "bayesian": { "type": ["object", "null"] },
+        "counterfactual": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/counterfactualArtifact" }
+          ]
+        },
+        "uncertainty": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/uncertaintyArtifact" }
+          ]
+        },
+        "monte_carlo": { "type": ["object", "null"] },
+        "sensitivity": { "type": ["object", "null"] },
+        "diagnostics": {
+          "type": "object",
+          "properties": {
+            "提示": { "type": "array" },
+            "摘要": { "type": ["object", "null"] }
+          }
+        }
+      }
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "description": "SHA-256 hashes of normalized artifacts; used to detect post-build tampering.",
+      "additionalProperties": { "type": "string" }
+    },
+    "bindings": {
+      "type": "object",
+      "description": "Explicit cross-module identifiers. These must resolve to real records, not narrative claims.",
+      "properties": {
+        "scenario_to_run": { "type": ["object", "null"] },
+        "run_to_events": { "type": ["object", "null"] },
+        "run_to_mechanism_chain": { "type": ["object", "null"] },
+        "run_to_event_candidates": { "type": ["object", "null"] },
+        "evidence_to_bayesian": { "type": ["object", "null"] },
+        "baseline_to_comparison": { "type": ["object", "null"] },
+        "scenario_to_uncertainty": { "type": ["object", "null"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["schema", "study", "nodes", "edges"],
+      "properties": {
+        "schema": { "const": "crisistrace-provenance/v1" },
+        "study": { "type": "object" },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "source"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string" },
+              "label": { "type": "string" },
+              "source": { "type": "string" },
+              "depends_on": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "relation"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "relation": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "references": {
+          "type": "object",
+          "properties": {
+            "ok": { "type": "boolean" },
+            "errors": { "type": "array", "items": { "type": "string" } },
+            "warnings": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "boundary": {
+          "type": "object",
+          "properties": {
+            "ok": { "type": "boolean" },
+            "errors": { "type": "array", "items": { "type": "string" } },
+            "warnings": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "required": ["policy"],
+      "properties": {
+        "policy": { "type": "string" },
+        "restricted_evidence_ids": { "type": "array", "items": { "type": "string" } },
+        "public_artifacts": { "type": "array", "items": { "type": "string" } },
+        "restricted_artifacts": { "type": "array", "items": { "type": "string" } },
+        "redistribution_status_known": { "type": "boolean" }
+      }
+    },
+    "researcher_notes": { "type": "string" },
+    "boundaries": { "type": "array", "items": { "type": "string" } },
+    "metadata": { "type": "object" }
+  },
+  "$defs": {
+    "counterfactualArtifact": {
+      "type": "object",
+      "required": ["schema", "随机流"],
+      "properties": {
+        "schema": { "const": "crisistrace-counterfactual-artifact/v1" },
+        "随机流": { "type": "string" },
+        "类型": { "type": "string" },
+        "干预": { "type": ["object", "null"] },
+        "理论说明": { "type": "string" },
+        "基准": { "type": ["object", "null"] },
+        "分支": { "type": ["object", "null"] },
+        "比较": { "type": ["object", "null"] },
+        "配对": { "type": ["object", "null"] },
+        "错误": { "type": "string" }
+      }
+    },
+    "uncertaintyArtifact": {
+      "type": "object",
+      "required": ["schema", "设计类型"],
+      "properties": {
+        "schema": { "const": "crisistrace-uncertainty-artifact/v1" },
+        "设计类型": { "type": "string" },
+        "次数": { "type": ["integer", "null"] },
+        "幅度": { "type": ["number", "null"] },
+        "设计": { "type": ["object", "null"] },
+        "结果": { "type": ["object", "null"] },
+        "分解": { "type": ["object", "null"] },
+        "结构": { "type": ["object", "null"] },
+        "稳定": { "type": ["object", "null"] },
+        "局部": { "type": ["object", "null"] },
+        "morris": { "type": ["object", "null"] },
+        "sobol分析": { "type": ["object", "null"] },
+        "mcmc运行": { "type": ["object", "null"] },
+        "校准结果": { "type": ["object", "null"] },
+        "校准目标": { "type": ["object", "null"] },
+        "错误": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

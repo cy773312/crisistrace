@@ -1,0 +1,2445 @@
+{
+  "schema": "crisistrace-generative-pathways/v1",
+  "run_count": 140,
+  "scenario_files": 14,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "outcomes": {
+    "僵持": {
+      "count": 55,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    "持续对抗": {
+      "count": 18,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    "不对称妥协": {
+      "count": 20,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    "危机降级": {
+      "count": 11,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    "妥协降级": {
+      "count": 25,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    "冲突升级": {
+      "count": 11,
+      "distinct_mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-THREAT-ESCALATION"
+      ]
+    }
+  },
+  "mechanisms": {
+    "MECH-DETERRENCE-RESTRAINT": {
+      "count": 130,
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    "MECH-MUTUAL-CONCESSION": {
+      "count": 130,
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    "MECH-TRUST-NEGOTIATION": {
+      "count": 135,
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    "MECH-THREAT-ESCALATION": {
+      "count": 68,
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    }
+  },
+  "same_outcome_different_mechanism_sets": [
+    {
+      "outcome": "僵持",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "持续对抗",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "不对称妥协",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "危机降级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "妥协降级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "冲突升级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-THREAT-ESCALATION"
+      ]
+    }
+  ],
+  "same_mechanism_different_outcomes": [
+    {
+      "mechanism": "MECH-DETERRENCE-RESTRAINT",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-MUTUAL-CONCESSION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-TRUST-NEGOTIATION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-THREAT-ESCALATION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    }
+  ],
+  "multiple_mechanism_runs": 135,
+  "multiple_mechanism_examples": [
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    }
+  ],
+  "mechanism_without_expected_outcome": 111,
+  "mechanism_without_expected_outcome_examples": [
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    }
+  ],
+  "boundary": "Pathway diversity is model-internal. It does not show that real crises are equifinal or that a mechanism caused an outcome.",
+  "runs": [
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-01.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-02.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-03.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1001,
+      "outcome": "持续对抗",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1004,
+      "outcome": "危机降级",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1008,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "scenario_file": "SYN-04-high.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 12,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1005,
+      "outcome": "僵持",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1008,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "scenario_file": "SYN-04-low.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1002,
+      "outcome": "僵持",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1004,
+      "outcome": "冲突升级",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1005,
+      "outcome": "持续对抗",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1007,
+      "outcome": "不对称妥协",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1008,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-05.json",
+      "seed": 1010,
+      "outcome": "冲突升级",
+      "candidate_count": 1,
+      "mechanism_ids": [
+        "MECH-THREAT-ESCALATION"
+      ],
+      "signature": "冲突升级|MECH-THREAT-ESCALATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1002,
+      "outcome": "妥协降级",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1003,
+      "outcome": "妥协降级",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1004,
+      "outcome": "妥协降级",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1005,
+      "outcome": "妥协降级",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1006,
+      "outcome": "妥协降级",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1007,
+      "outcome": "妥协降级",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1008,
+      "outcome": "妥协降级",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1009,
+      "outcome": "妥协降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-06.json",
+      "seed": 1010,
+      "outcome": "妥协降级",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1002,
+      "outcome": "不对称妥协",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1003,
+      "outcome": "冲突升级",
+      "candidate_count": 3,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1005,
+      "outcome": "僵持",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1006,
+      "outcome": "不对称妥协",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1007,
+      "outcome": "不对称妥协",
+      "candidate_count": 12,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1008,
+      "outcome": "冲突升级",
+      "candidate_count": 1,
+      "mechanism_ids": [
+        "MECH-THREAT-ESCALATION"
+      ],
+      "signature": "冲突升级|MECH-THREAT-ESCALATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-07.json",
+      "seed": 1010,
+      "outcome": "冲突升级",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "candidate_count": 17,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 17,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1004,
+      "outcome": "持续对抗",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1005,
+      "outcome": "妥协降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1006,
+      "outcome": "持续对抗",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1007,
+      "outcome": "僵持",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1008,
+      "outcome": "妥协降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1009,
+      "outcome": "不对称妥协",
+      "candidate_count": 16,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-08.json",
+      "seed": 1010,
+      "outcome": "妥协降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 12,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1002,
+      "outcome": "僵持",
+      "candidate_count": 12,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1004,
+      "outcome": "妥协降级",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1005,
+      "outcome": "妥协降级",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1006,
+      "outcome": "持续对抗",
+      "candidate_count": 11,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1007,
+      "outcome": "冲突升级",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1008,
+      "outcome": "僵持",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1009,
+      "outcome": "妥协降级",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "scenario_file": "SYN-09-delayed.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 10,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1002,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1003,
+      "outcome": "冲突升级",
+      "candidate_count": 1,
+      "mechanism_ids": [
+        "MECH-THREAT-ESCALATION"
+      ],
+      "signature": "冲突升级|MECH-THREAT-ESCALATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1004,
+      "outcome": "冲突升级",
+      "candidate_count": 3,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1005,
+      "outcome": "冲突升级",
+      "candidate_count": 2,
+      "mechanism_ids": [
+        "MECH-THREAT-ESCALATION"
+      ],
+      "signature": "冲突升级|MECH-THREAT-ESCALATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1006,
+      "outcome": "冲突升级",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "冲突升级|MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1007,
+      "outcome": "不对称妥协",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1008,
+      "outcome": "妥协降级",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "scenario_file": "SYN-09-fast.json",
+      "seed": 1010,
+      "outcome": "冲突升级",
+      "candidate_count": 1,
+      "mechanism_ids": [
+        "MECH-THREAT-ESCALATION"
+      ],
+      "signature": "冲突升级|MECH-THREAT-ESCALATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "candidate_count": 13,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 16,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1003,
+      "outcome": "危机降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1004,
+      "outcome": "妥协降级",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1005,
+      "outcome": "妥协降级",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1006,
+      "outcome": "危机降级",
+      "candidate_count": 15,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1008,
+      "outcome": "妥协降级",
+      "candidate_count": 14,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1009,
+      "outcome": "不对称妥协",
+      "candidate_count": 17,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-10.json",
+      "seed": 1010,
+      "outcome": "妥协降级",
+      "candidate_count": 13,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-THREAT-ESCALATION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "妥协降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1008,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-11.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1001,
+      "outcome": "僵持",
+      "candidate_count": 4,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "持续对抗|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1003,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1004,
+      "outcome": "不对称妥协",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1005,
+      "outcome": "不对称妥协",
+      "candidate_count": 7,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "不对称妥协|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1006,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1007,
+      "outcome": "危机降级",
+      "candidate_count": 8,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "危机降级|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1008,
+      "outcome": "僵持",
+      "candidate_count": 6,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1009,
+      "outcome": "僵持",
+      "candidate_count": 5,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "scenario_file": "SYN-12.json",
+      "seed": 1010,
+      "outcome": "僵持",
+      "candidate_count": 9,
+      "mechanism_ids": [
+        "MECH-DETERRENCE-RESTRAINT",
+        "MECH-MUTUAL-CONCESSION",
+        "MECH-TRUST-NEGOTIATION"
+      ],
+      "signature": "僵持|MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+    }
+  ]
+}

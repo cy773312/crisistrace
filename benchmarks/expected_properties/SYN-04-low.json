@@ -1,0 +1,50 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-04",
+  "condition_id": "LOW",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN04L-P1",
+      "property": "Initial trust initializes both trust and Beta priors.",
+      "assertion": "Alpha and beta start at trust 0.15; alpha0 = 2 + 4×trust and beta0 = 2 + 4×(1−trust).",
+      "basis": "agents/actorState.js and beliefs/betaBelief.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN04L-P2",
+      "property": "Trust is not an empirical relationship measure.",
+      "assertion": "The parameter is a modeling assumption and may be revised only as a new scenario version.",
+      "basis": "Scenario metadata and model documentation.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN04L-P3",
+      "property": "The high/low contrast is a paired design at the scenario level, not a causal experiment.",
+      "assertion": "Any difference is model-internal and conditional on the frozen model.",
+      "basis": "Phase 4.1 design rules.",
+      "guaranteed": true
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-04-LOW-O1",
+      "hypothesis": "Low trust may still produce cooperation if expected costs dominate.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-04-LOW-O2",
+      "hypothesis": "The outcome label may not differ from the high-trust condition.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

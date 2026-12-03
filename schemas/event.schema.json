@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/event.schema.json",
+  "title": "CrisisTrace Event",
+  "description": "One model-internal event in a CrisisTrace run. Relationships are computational/time/data provenance, not real-world causation.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "run_id",
+    "scenario_id",
+    "model_version",
+    "sequence",
+    "round",
+    "event_type",
+    "provenance_type"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "round": { "type": ["integer", "null"], "minimum": 0 },
+    "actor_id": { "type": ["string", "null"] },
+    "target_id": { "type": ["string", "null"] },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "Observation",
+        "BeliefUpdate",
+        "Decision",
+        "Action",
+        "Interaction",
+        "StateTransition",
+        "Environmental",
+        "Intervention",
+        "Termination"
+      ]
+    },
+    "action": { "type": ["string", "null"] },
+    "pre_state": { "type": ["object", "null"] },
+    "post_state": { "type": ["object", "null"] },
+    "observations": { "type": ["object", "null"] },
+    "decision_rule_id": { "type": ["string", "null"] },
+    "decision_inputs": { "type": ["object", "null"] },
+    "decision_scores": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["action", "utility", "probability"],
+        "properties": {
+          "action": { "type": "string" },
+          "label": { "type": "string" },
+          "utility": { "type": "number" },
+          "probability": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "random_draws": { "type": ["object", "null"] },
+    "triggering_conditions": { "type": ["object", "null"] },
+    "parent_event_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "related_event_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "state_delta": { "type": ["object", "null"] },
+    "provenance_type": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "computed",
+        "rule_triggered",
+        "data_dependency",
+        "time_order",
+        "researcher_annotation"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

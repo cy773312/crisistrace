@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "out": "<repo-root>/pro/results/raw/verification/independent_checks.json",
+  "checks": 22,
+  "failed": 0,
+  "failures": []
+}

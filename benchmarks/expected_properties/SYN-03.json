@@ -1,0 +1,43 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-03",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN03-P1",
+      "property": "Resolve affects the credibility term only.",
+      "assertion": "The utility decomposition includes action.aggression × resolve × 0.7 in the credibility term.",
+      "basis": "decision/scoring.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN03-P2",
+      "property": "Resolve asymmetry does not guarantee asymmetric outcomes.",
+      "assertion": "Softmax sampling, risk, and interaction feedback can produce many paths.",
+      "basis": "Frozen stochastic decision rule.",
+      "guaranteed": false
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-03-BASE-O1",
+      "hypothesis": "The low-resolve actor can still choose high-aggression actions.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-03-BASE-O2",
+      "hypothesis": "The outcome label may be identical across seeds despite different action paths.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

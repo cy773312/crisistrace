@@ -1,0 +1,228 @@
+{
+  "schema": "crisistrace-benchmark-manifest/v1",
+  "benchmark_version": "1.0.0-phase4.3",
+  "status": "frozen",
+  "freeze_date": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "frozen_by": "developer-authorized Phase 4.3 execution; pilot reviewed before freeze",
+  "scope": {
+    "scenario_files": 14,
+    "expected_property_files": 14,
+    "manual_trace_files": 9,
+    "control_files": 1
+  },
+  "pilot_summary": {
+    "path": "results/pilot/phase4.3-pilot/summary.json",
+    "sha256": "c41ee199a714a419cc4d9cdac92bd1ea62c38b649e2dea72dd9b62507affe1da"
+  },
+  "files": [
+    {
+      "path": "benchmarks/scenarios/SYN-01.json",
+      "sha256": "e76b92612c109794bfadc719d3d3709049159fe57afe36eeaf7345431ea42db5",
+      "bytes": 6259
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-02.json",
+      "sha256": "908090c995c090c838bbdbfd74cf98d28f164049ed726d6c9eabfad7089fb022",
+      "bytes": 6153
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-03.json",
+      "sha256": "085065a5155e6490986e0b5256d1fe27497521099d194728d21c5aec0b618503",
+      "bytes": 5958
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-04-high.json",
+      "sha256": "23e88daa611605d36995baf81a40e438441d3824b66b913f2e357707c7b27c7b",
+      "bytes": 6279
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-04-low.json",
+      "sha256": "fd47dea46c1dd6a632eedd8416c1f02b91ba94e899f4a8567c99290bb8646535",
+      "bytes": 6260
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-05.json",
+      "sha256": "8adce409ac85707adb39257e8988662959b16e82c98c0e61347984ec925278af",
+      "bytes": 6340
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-06.json",
+      "sha256": "b29756664d53f3e334a465b6ea98272480b63dab88ec8838d7b73faa0f095d9d",
+      "bytes": 6274
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-07.json",
+      "sha256": "6e6b2b4c1d7a476d172f9d9429396b1856b118d3a65c9b4d5facdcedb1073157",
+      "bytes": 6871
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-08.json",
+      "sha256": "f11d308dbe383b228fa11d0ed0d184403bcbed5b2de5dc42b305ad7ac40a4f3b",
+      "bytes": 6818
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-09-delayed.json",
+      "sha256": "d19af742ea5ecdf9cc182fc1efff8bedaed7b8914502bf0d41c313ee02d00e72",
+      "bytes": 5951
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-09-fast.json",
+      "sha256": "adaebc11c991e720a276e95527588dafe093fdd2080a28ea43d57637f6b0416b",
+      "bytes": 5839
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-10.json",
+      "sha256": "5d8b6ebbcf5527cd3f95a5a345148eca8e051f09151e218c02c3ef0ee7dd4563",
+      "bytes": 6754
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-11.json",
+      "sha256": "9f75767c49a9c03e0305fee8ecfd02061abbd1f850c06693241460d51f7357a6",
+      "bytes": 7028
+    },
+    {
+      "path": "benchmarks/scenarios/SYN-12.json",
+      "sha256": "a62d692060ba0d836600b2fa28e3b02ccae75176f58a215881bb2b783fcdd5f1",
+      "bytes": 7785
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-01.json",
+      "sha256": "27e3cf18719413efabdbfc28723e29e97948caae9488a613b3778ae1345511b7",
+      "bytes": 1896
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-02.json",
+      "sha256": "c1c672fdc4776f6df0851516c00048de161163bd6370e8e3f7b1ab2766337167",
+      "bytes": 1695
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-03.json",
+      "sha256": "2539c55d760ff6fca155f7abb47704284d348020307c790a4ede201c054966f6",
+      "bytes": 1576
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-04-high.json",
+      "sha256": "7b1b64ccf711e254452c60ed6a6936b4832b9bb2301bdc25b714eb032d16f0a8",
+      "bytes": 1917
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-04-low.json",
+      "sha256": "781936570b2c17048791220db8566326379043348d61c893adff2b97d96e3522",
+      "bytes": 1918
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-05.json",
+      "sha256": "8eab082ef7042cb602c2fdc820d5ed30d0d46ea4f71c89cb9b42ca448d4ce5f4",
+      "bytes": 1978
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-06.json",
+      "sha256": "ce3ea688b34a31fbe9c763f40fa0de6c92a94d20918ca20fd4b71fe883ade376",
+      "bytes": 1842
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-07.json",
+      "sha256": "1fa8167bc7dc60bd9a318ceec6bbfacd1f8629304d1ae7ebbde1670d3ffe6a15",
+      "bytes": 1739
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-08.json",
+      "sha256": "1d497008523892d7dbb950e32deeb38923df00509f9a8343707fff5b226f8927",
+      "bytes": 1541
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-09-delayed.json",
+      "sha256": "d191c4a607685698f0e76a9af2d588137311b4e1fea62a285d3fe3005d1fb427",
+      "bytes": 1811
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-09-fast.json",
+      "sha256": "4ceae568edfccabb92a2af884c755ad1ab488c807272b528fd6a55ff42167c92",
+      "bytes": 1833
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-10.json",
+      "sha256": "ed5f2d76b402e6834a09b43d51b05b4b0b46e52c9554d493000d9aebd6eb77ad",
+      "bytes": 1793
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-11.json",
+      "sha256": "bba23fcdf0827d31572c00dafe7e435fe4a2f3b2db634ec13762488f1982abdf",
+      "bytes": 1657
+    },
+    {
+      "path": "benchmarks/expected_properties/SYN-12.json",
+      "sha256": "e77c0f24ad07b9bf639668e0c9167a0f4ff66e55ebc5a360b6f03f2339decd6c",
+      "bytes": 1848
+    },
+    {
+      "path": "benchmarks/event_traces/complete.json",
+      "sha256": "099f79b0bd39a5fac6fd2a3d8dd48d765322f708f807631ddcd8c585b3aadd73",
+      "bytes": 20375
+    },
+    {
+      "path": "benchmarks/event_traces/duplicate-event.json",
+      "sha256": "bb672ffda2be4c6c3412cb211d20834adc160b913cc4db4a1268fea1eb5e31fc",
+      "bytes": 20921
+    },
+    {
+      "path": "benchmarks/event_traces/invalid-reference.json",
+      "sha256": "41226287b8fd182626f92112da9e002b9315adc90dc78cc8159abe6d194a84cd",
+      "bytes": 20426
+    },
+    {
+      "path": "benchmarks/event_traces/labels.json",
+      "sha256": "f62d9bc560391c984c91c93ebc211db4d798b785313067661f26020eb09b9852",
+      "bytes": 2790
+    },
+    {
+      "path": "benchmarks/event_traces/missing-decision.json",
+      "sha256": "b21a86a414abc2062aea17add84e1d8c4abc07263867b1bd3d2d3599e258f6ae",
+      "bytes": 19469
+    },
+    {
+      "path": "benchmarks/event_traces/outcome-only.json",
+      "sha256": "3eaffe1b99c33e7e867c4cd500a9069da604a39ed68de7e18943f840c012545b",
+      "bytes": 1804
+    },
+    {
+      "path": "benchmarks/event_traces/overlapping-mechanisms.json",
+      "sha256": "f3987b290f1dc2bf0b3b6077095f8b9ff16ec7759351d09e699bbbfcfc21c57f",
+      "bytes": 29984
+    },
+    {
+      "path": "benchmarks/event_traces/state-inconsistent.json",
+      "sha256": "9a10d5c659c908735456243c613246ccbb761336703bb616d9d56bf7e34db549",
+      "bytes": 20449
+    },
+    {
+      "path": "benchmarks/event_traces/wrong-order.json",
+      "sha256": "101c6bd27d4d9af81bc824ed93c32d083a6a56e8c1e507f4dc4b9a5b876949bb",
+      "bytes": 20398
+    },
+    {
+      "path": "benchmarks/controls/CONTROLS.json",
+      "sha256": "5c4fbc0601fe291354e34559f4da3b0aeada864ab8f4ce81206c708df41cba43",
+      "bytes": 1959
+    },
+    {
+      "path": "experiments/pilot/build-benchmarks.mjs",
+      "sha256": "07fc8e115e7388f581fed28cac9dd29887fa5d29dc257a933e33e070faa20cc4",
+      "bytes": 69645
+    },
+    {
+      "path": "experiments/pilot/run-pilot.mjs",
+      "sha256": "8d5b62298d4ffc047e6646dcc20f056d0868260002fbdd7c173fa24f1a8cc52d",
+      "bytes": 13905
+    }
+  ],
+  "rules": [
+    "Any change to a hashed file requires a new benchmark version and a recorded deviation.",
+    "Do not change labels after inspecting formal experiment results.",
+    "Manual traces are test data, not empirical or historical evidence.",
+    "Pilot results are not confirmatory results."
+  ],
+  "uncompressed_size_bytes": 357738,
+  "v2_update": "experiments/pilot/run-pilot.mjs hash refreshed for crisistrace-model/v2.0.0-prng; benchmark data unchanged"
+}

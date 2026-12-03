@@ -1,0 +1,1173 @@
+{
+  "schema": "crisistrace-monte-carlo-validation/v1",
+  "generated_at": "2026-12-02T14:49:19.738Z",
+  "scenario": "cuban-1962",
+  "seed": 20261030,
+  "audit": {
+    "来源": "src/logic/simulation.js::运行蒙特卡洛 与 敏感性分析",
+    "参数扰动分布": "每个参数独立抽取标准正态，乘以抖动后硬截断到边界。严格说不是截断正态密度：钳制会在边界产生点质量。",
+    "扰动范围": {
+      "决心": "初始值 ± 抖动，截断到 [0,1]",
+      "风险容忍": "初始值 ± 抖动，截断到 [0,1]",
+      "初始信任": "初始值 ± 抖动，截断到 [0,1]",
+      "能力": "初始值 ± 0.5×抖动，截断到 [0,1]",
+      "立场": "初始值 ± 30×抖动，截断到 [0,100]"
+    },
+    "参数截断": "钳制到边界；不记录截断质量，不区分边界点质量与内部密度。",
+    "随机数生成器": "xorshift32（src/logic/rng.js）",
+    "种子生成": {
+      "参数扰动": "基础种子 + i × 7919",
+      "模拟": "基础种子 + i × 104729"
+    },
+    "抽样独立性": "参数之间独立抽取；没有相关结构或联合分布。",
+    "重复运行次数": "默认 200，限制 10–2000。",
+    "结局统计": "结局计数/频率、升级频率 Wilson 95% CI、最终/峰值紧张度均值、回合数均值；均值无 MCSE。",
+    "敏感性分析": "单因素 ±0.1（决心/风险容忍/初始信任），边界钳制，全部变体共用种子，输出升级频率，按绝对变化排序取前 8；未按参数尺度标准化，不区分局部与全局重要性。",
+    "限制": [
+      "正态抽样后硬截断不是严格的截断正态。",
+      "参数独立假设未显式声明。",
+      "没有参数之间的理论相关结构。",
+      "没有蒙特卡洛标准误（均值）或自举区间（中位数/分位数）。",
+      "没有区分模型内随机性、参数不确定性、结构不确定性和 MC 误差。",
+      "局部敏感性没有尺度标准化，不能解释为全局变量重要性。",
+      "模拟频率只应表述为模型内频率。"
+    ]
+  },
+  "runs": {
+    "fixed": {
+      "ok": true,
+      "n": 200,
+      "sampling_strategy": "random",
+      "seed": 20261030,
+      "simulated_escalation_frequency": {
+        "count": 35,
+        "n": 200,
+        "proportion": 0.175,
+        "monte_carlo_standard_error": 0.026867731575255845,
+        "wilson_95": {
+          "下限": 0.12860441174608936,
+          "上限": 0.23364549210081922
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 200,
+        "mean": 59.8494,
+        "median": 59.3,
+        "sd": 19.625256152090742,
+        "min": 21.91,
+        "max": 99.46,
+        "q025": 27.643250000000002,
+        "q05": 29.504,
+        "q25": 44.307500000000005,
+        "q75": 76.205,
+        "q95": 96.2535,
+        "q975": 97.36699999999999,
+        "standard_error": 1.3877151707666373,
+        "mean_ci95": {
+          "下限": 57.129478265297394,
+          "上限": 62.56932173470261,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 200,
+        "mean": 78.88144999999996,
+        "median": 79.52000000000001,
+        "sd": 10.424106840136128,
+        "min": 46.34,
+        "max": 99.46,
+        "q025": 56.541000000000004,
+        "q05": 59.0885,
+        "q25": 73.13499999999999,
+        "q75": 86.2825,
+        "q95": 96.2535,
+        "q975": 97.36699999999999,
+        "standard_error": 0.737095663447333,
+        "mean_ci95": {
+          "下限": 77.43674249964319,
+          "上限": 80.32615750035673,
+          "方法": "normal_approximation"
+        }
+      },
+      "rounds": {
+        "n": 200,
+        "mean": 9.81,
+        "median": 10,
+        "sd": 0.931794615798006,
+        "min": 3,
+        "max": 10,
+        "q025": 6,
+        "q05": 10,
+        "q25": 10,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.06588782915038838,
+        "mean_ci95": {
+          "下限": 9.68085985486524,
+          "上限": 9.939140145134761,
+          "方法": "normal_approximation"
+        }
+      },
+      "warnings": [],
+      "performance": {
+        "wall_time_ms": 94.94,
+        "heap_used_bytes": 10722688
+      },
+      "wall_time_ms": 95.3
+    },
+    "uniform": {
+      "ok": true,
+      "n": 200,
+      "sampling_strategy": "random",
+      "seed": 20261030,
+      "simulated_escalation_frequency": {
+        "count": 29,
+        "n": 200,
+        "proportion": 0.145,
+        "monte_carlo_standard_error": 0.02489728900904675,
+        "wilson_95": {
+          "下限": 0.1028928513530641,
+          "上限": 0.20048781284894374
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 200,
+        "mean": 52.8137,
+        "median": 50.09,
+        "sd": 21.91611069166349,
+        "min": 3.69,
+        "max": 99.23,
+        "q025": 20.4845,
+        "q05": 24.135000000000005,
+        "q25": 35.165,
+        "q75": 69.6925,
+        "q95": 91.45249999999996,
+        "q975": 97.9045,
+        "standard_error": 1.549703048731025,
+        "mean_ci95": {
+          "下限": 49.77628202448719,
+          "上限": 55.85111797551281,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 200,
+        "mean": 70.48759999999999,
+        "median": 71.03,
+        "sd": 16.734624421018925,
+        "min": 31.11,
+        "max": 99.23,
+        "q025": 35.90075,
+        "q05": 41.163999999999994,
+        "q25": 58.255,
+        "q75": 84.35249999999999,
+        "q95": 93.8115,
+        "q975": 97.9045,
+        "standard_error": 1.1833166408712483,
+        "mean_ci95": {
+          "下限": 68.16829938389233,
+          "上限": 72.80690061610764,
+          "方法": "normal_approximation"
+        }
+      },
+      "rounds": {
+        "n": 200,
+        "mean": 9.83,
+        "median": 10,
+        "sd": 0.8513070057801985,
+        "min": 4,
+        "max": 10,
+        "q025": 6,
+        "q05": 10,
+        "q25": 10,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.060196495665879375,
+        "mean_ci95": {
+          "下限": 9.712014868494876,
+          "上限": 9.947985131505124,
+          "方法": "normal_approximation"
+        }
+      },
+      "warnings": [],
+      "performance": {
+        "wall_time_ms": 84.78,
+        "heap_used_bytes": 16166552
+      },
+      "wall_time_ms": 84.9
+    },
+    "truncated_normal": {
+      "ok": true,
+      "n": 200,
+      "sampling_strategy": "random",
+      "seed": 20261030,
+      "simulated_escalation_frequency": {
+        "count": 39,
+        "n": 200,
+        "proportion": 0.195,
+        "monte_carlo_standard_error": 0.028015620642777128,
+        "wilson_95": {
+          "下限": 0.14605441564505764,
+          "上限": 0.25544164796511815
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 200,
+        "mean": 60.48959999999997,
+        "median": 59.09,
+        "sd": 19.92472502133667,
+        "min": 24.48,
+        "max": 100,
+        "q025": 26.8925,
+        "q05": 29.0985,
+        "q25": 45.0425,
+        "q75": 77.55250000000001,
+        "q95": 96.299,
+        "q975": 97.10625,
+        "standard_error": 1.4088908175864436,
+        "mean_ci95": {
+          "下限": 57.72817399753054,
+          "上限": 63.251026002469395,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 200,
+        "mean": 78.91024999999995,
+        "median": 79.49000000000001,
+        "sd": 11.12295374157359,
+        "min": 38.84,
+        "max": 100,
+        "q025": 56.6015,
+        "q05": 59.048500000000004,
+        "q25": 73.4375,
+        "q75": 86.6975,
+        "q95": 96.299,
+        "q975": 97.10625,
+        "standard_error": 0.7865116017490967,
+        "mean_ci95": {
+          "下限": 77.36868726057172,
+          "上限": 80.45181273942818,
+          "方法": "normal_approximation"
+        }
+      },
+      "rounds": {
+        "n": 200,
+        "mean": 9.765,
+        "median": 10,
+        "sd": 1.056102153578891,
+        "min": 3,
+        "max": 10,
+        "q025": 5.9750000000000005,
+        "q05": 9.850000000000003,
+        "q25": 10,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.07467769944213505,
+        "mean_ci95": {
+          "下限": 9.618631709093416,
+          "上限": 9.911368290906585,
+          "方法": "normal_approximation"
+        }
+      },
+      "warnings": [],
+      "performance": {
+        "wall_time_ms": 81.1,
+        "heap_used_bytes": 14674728
+      },
+      "wall_time_ms": 81.2
+    },
+    "decomposition": {
+      "ok": true,
+      "wall_time_ms": 213.4,
+      "components": {
+        "模型内": {
+          "label": "Model-internal stochasticity",
+          "n": 200,
+          "模拟升级频率": {
+            "count": 35,
+            "n": 200,
+            "proportion": 0.175,
+            "monte_carlo_standard_error": 0.026867731575255845,
+            "wilson_95": {
+              "下限": 0.12860441174608936,
+              "上限": 0.23364549210081922
+            },
+            "low_frequency_warning": null
+          },
+          "最终紧张度": {
+            "n": 200,
+            "mean": 59.8494,
+            "median": 59.3,
+            "sd": 19.625256152090742,
+            "min": 21.91,
+            "max": 99.46,
+            "q025": 27.643250000000002,
+            "q05": 29.504,
+            "q25": 44.307500000000005,
+            "q75": 76.205,
+            "q95": 96.2535,
+            "q975": 97.36699999999999,
+            "standard_error": 1.3877151707666373,
+            "mean_ci95": {
+              "下限": 57.129478265297394,
+              "上限": 62.56932173470261,
+              "方法": "normal_approximation"
+            }
+          },
+          "峰值紧张度": {
+            "n": 200,
+            "mean": 78.88144999999996,
+            "median": 79.52000000000001,
+            "sd": 10.424106840136128,
+            "min": 46.34,
+            "max": 99.46,
+            "q025": 56.541000000000004,
+            "q05": 59.0885,
+            "q25": 73.13499999999999,
+            "q75": 86.2825,
+            "q95": 96.2535,
+            "q975": 97.36699999999999,
+            "standard_error": 0.737095663447333,
+            "mean_ci95": {
+              "下限": 77.43674249964319,
+              "上限": 80.32615750035673,
+              "方法": "normal_approximation"
+            }
+          },
+          "回合数": {
+            "n": 200,
+            "mean": 9.81,
+            "median": 10,
+            "sd": 0.931794615798006,
+            "min": 3,
+            "max": 10,
+            "q025": 6,
+            "q05": 10,
+            "q25": 10,
+            "q75": 10,
+            "q95": 10,
+            "q975": 10,
+            "standard_error": 0.06588782915038838,
+            "mean_ci95": {
+              "下限": 9.68085985486524,
+              "上限": 9.939140145134761,
+              "方法": "normal_approximation"
+            }
+          },
+          "performance": {
+            "wall_time_ms": 75,
+            "heap_used_bytes": 18660976
+          }
+        },
+        "参数": {
+          "label": "Parameter variation (one fixed simulation seed)",
+          "n": 200,
+          "模拟升级频率": {
+            "count": 0,
+            "n": 200,
+            "proportion": 0,
+            "monte_carlo_standard_error": 0,
+            "wilson_95": {
+              "下限": 0,
+              "上限": 0.018846005918320894
+            },
+            "low_frequency_warning": "Success count below 10; the interval is wide and the frequency estimate is imprecise."
+          },
+          "最终紧张度": {
+            "n": 200,
+            "mean": 33.44984999999996,
+            "median": 30.03,
+            "sd": 11.065521056814003,
+            "min": 29.4,
+            "max": 70.81,
+            "q025": 30.03,
+            "q05": 30.03,
+            "q25": 30.03,
+            "q75": 30.03,
+            "q95": 70.81,
+            "q975": 70.81,
+            "standard_error": 0.7824504976635713,
+            "mean_ci95": {
+              "下限": 31.916247024579363,
+              "上限": 34.98345297542056,
+              "方法": "normal_approximation"
+            }
+          },
+          "峰值紧张度": {
+            "n": 200,
+            "mean": 59.991899999999944,
+            "median": 58.83,
+            "sd": 3.6547751362405925,
+            "min": 54.03,
+            "max": 73.6,
+            "q025": 58.83,
+            "q05": 58.83,
+            "q25": 58.83,
+            "q75": 58.83,
+            "q95": 70.81,
+            "q975": 70.81,
+            "standard_error": 0.2584316282547711,
+            "mean_ci95": {
+              "下限": 59.485374008620596,
+              "上限": 60.49842599137929,
+              "方法": "normal_approximation"
+            }
+          },
+          "回合数": {
+            "n": 200,
+            "mean": 10,
+            "median": 10,
+            "sd": 0,
+            "min": 10,
+            "max": 10,
+            "q025": 10,
+            "q05": 10,
+            "q25": 10,
+            "q75": 10,
+            "q95": 10,
+            "q975": 10,
+            "standard_error": 0,
+            "mean_ci95": {
+              "下限": 10,
+              "上限": 10,
+              "方法": "normal_approximation"
+            }
+          },
+          "performance": {
+            "wall_time_ms": 65.31,
+            "heap_used_bytes": 16439872
+          }
+        },
+        "总": {
+          "label": "Total",
+          "n": 200,
+          "模拟升级频率": {
+            "count": 39,
+            "n": 200,
+            "proportion": 0.195,
+            "monte_carlo_standard_error": 0.028015620642777128,
+            "wilson_95": {
+              "下限": 0.14605441564505764,
+              "上限": 0.25544164796511815
+            },
+            "low_frequency_warning": null
+          },
+          "最终紧张度": {
+            "n": 200,
+            "mean": 60.48959999999997,
+            "median": 59.09,
+            "sd": 19.92472502133667,
+            "min": 24.48,
+            "max": 100,
+            "q025": 26.8925,
+            "q05": 29.0985,
+            "q25": 45.0425,
+            "q75": 77.55250000000001,
+            "q95": 96.299,
+            "q975": 97.10625,
+            "standard_error": 1.4088908175864436,
+            "mean_ci95": {
+              "下限": 57.72817399753054,
+              "上限": 63.251026002469395,
+              "方法": "normal_approximation"
+            }
+          },
+          "峰值紧张度": {
+            "n": 200,
+            "mean": 78.91024999999995,
+            "median": 79.49000000000001,
+            "sd": 11.12295374157359,
+            "min": 38.84,
+            "max": 100,
+            "q025": 56.6015,
+            "q05": 59.048500000000004,
+            "q25": 73.4375,
+            "q75": 86.6975,
+            "q95": 96.299,
+            "q975": 97.10625,
+            "standard_error": 0.7865116017490967,
+            "mean_ci95": {
+              "下限": 77.36868726057172,
+              "上限": 80.45181273942818,
+              "方法": "normal_approximation"
+            }
+          },
+          "回合数": {
+            "n": 200,
+            "mean": 9.765,
+            "median": 10,
+            "sd": 1.056102153578891,
+            "min": 3,
+            "max": 10,
+            "q025": 5.9750000000000005,
+            "q05": 9.850000000000003,
+            "q25": 10,
+            "q75": 10,
+            "q95": 10,
+            "q975": 10,
+            "standard_error": 0.07467769944213505,
+            "mean_ci95": {
+              "下限": 9.618631709093416,
+              "上限": 9.911368290906585,
+              "方法": "normal_approximation"
+            }
+          },
+          "performance": {
+            "wall_time_ms": 72.58,
+            "heap_used_bytes": 17977320
+          }
+        }
+      },
+      "comparisons": {
+        "模型内最终紧张度SD": 19.625256152090742,
+        "参数最终紧张度SD": 11.065521056814003,
+        "总最终紧张度SD": 19.92472502133667,
+        "模型内升级频率": 0.175,
+        "参数升级频率": 0,
+        "总升级频率": 0.195,
+        "说明": "这些是描述性对比。连续指标的方差在独立且近似可加时才可能近似分解；二项比例不做方差相加。蒙特卡洛标准误另行报告。",
+        "参数组件说明": "“参数”组件固定模拟种子，因此条件于一条随机流，不是对模型内部随机性取平均后的边缘参数不确定性。若需边缘化模型噪声，应对多个模拟种子重复参数抽样。"
+      },
+      "warnings": [
+        "“参数”组件条件于一条固定模拟流（固定种子），不是对模型噪声取平均后的边缘参数不确定性。",
+        "Success count below 10; the interval is wide and the frequency estimate is imprecise."
+      ]
+    },
+    "stability": {
+      "ok": true,
+      "wall_time_ms": 276.9,
+      "points": [
+        {
+          "n": 50,
+          "模拟升级频率": 0.14,
+          "升级频率MCSE": 0.04907137658554119,
+          "升级频率相对MCSE": 0.3505098327538656,
+          "最终紧张度均值": 57.6416,
+          "最终紧张度MCSE": 2.7799186210376443,
+          "最终紧张度相对MCSE": 0.04822764498274934
+        },
+        {
+          "n": 100,
+          "模拟升级频率": 0.17,
+          "升级频率MCSE": 0.0375632799419859,
+          "升级频率相对MCSE": 0.22096047024697585,
+          "最终紧张度均值": 58.10479999999995,
+          "最终紧张度MCSE": 1.903094691190211,
+          "最终紧张度相对MCSE": 0.0327527965192241
+        },
+        {
+          "n": 200,
+          "模拟升级频率": 0.195,
+          "升级频率MCSE": 0.028015620642777128,
+          "升级频率相对MCSE": 0.1436698494501391,
+          "最终紧张度均值": 60.48959999999997,
+          "最终紧张度MCSE": 1.4088908175864436,
+          "最终紧张度相对MCSE": 0.023291455350778388
+        },
+        {
+          "n": 400,
+          "模拟升级频率": 0.19,
+          "升级频率MCSE": 0.019615045245933032,
+          "升级频率相对MCSE": 0.1032370802417528,
+          "最终紧张度均值": 60.65694999999999,
+          "最终紧张度MCSE": 0.9813294160478186,
+          "最终紧张度相对MCSE": 0.01617835080807424
+        }
+      ],
+      "recommendation": {
+        "目标相对MCSE": 0.1,
+        "比例所需n": 615,
+        "均值所需n": 12,
+        "说明": "建议样本量基于初始点的比例/标准差估计，并假设目标 MCSE 是绝对或相对精度。它不保证低频结局的区间足够窄。"
+      },
+      "warnings": [
+        "固定 1000 或 10000 次不自动充分；是否足够取决于目标统计量和所需精度。"
+      ]
+    },
+    "local_sensitivity": {
+      "ok": true,
+      "wall_time_ms": 381.4,
+      "baseline": {
+        "metric": 57.01749999999999,
+        "次数": 100,
+        "种子": 20261030,
+        "design_id": "design-0cf2e4f2742a7bbc"
+      },
+      "rows": [
+        {
+          "key": "actor:ussr:风险容忍",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.45,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.55,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 61.24450000000001,
+          "metric_delta": 4.227,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": 4.227,
+            "sd": 10.267621020184832,
+            "standard_error": 1.0267621020184832,
+            "ci95": {
+              "下限": 2.2145462800437734,
+              "上限": 6.239453719956227,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 42.26999999999999,
+          "standardized_effect_ci95": {
+            "下限": 22.145462800437727,
+            "上限": 62.39453719956225
+          },
+          "direction": 1,
+          "rank": 1
+        },
+        {
+          "key": "actor:us:风险容忍",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.3,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.2,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 54.32819999999997,
+          "metric_delta": -2.689299999999999,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": -2.689299999999999,
+            "sd": 7.171412277264847,
+            "standard_error": 0.7171412277264847,
+            "ci95": {
+              "下限": -4.094896806343909,
+              "上限": -1.283703193656089,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 26.892999999999986,
+          "standardized_effect_ci95": {
+            "下限": 12.837031936560889,
+            "上限": 40.94896806343909
+          },
+          "direction": -1,
+          "rank": 2
+        },
+        {
+          "key": "actor:ussr:风险容忍",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.45,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.35,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 54.547,
+          "metric_delta": -2.4704999999999995,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": -2.4704999999999995,
+            "sd": 6.510812820674431,
+            "standard_error": 0.6510812820674431,
+            "ci95": {
+              "下限": -3.7466193128521876,
+              "上限": -1.194380687147811,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 24.704999999999988,
+          "standardized_effect_ci95": {
+            "下限": 11.943806871478108,
+            "上限": 37.466193128521866
+          },
+          "direction": -1,
+          "rank": 3
+        },
+        {
+          "key": "actor:us:风险容忍",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.3,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.4,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 59.13949999999997,
+          "metric_delta": 2.1219999999999994,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": 2.1219999999999994,
+            "sd": 5.828572776079973,
+            "standard_error": 0.5828572776079973,
+            "ci95": {
+              "下限": 0.9795997358883246,
+              "上限": 3.264400264111674,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 21.219999999999988,
+          "standardized_effect_ci95": {
+            "下限": 9.795997358883243,
+            "上限": 32.64400264111673
+          },
+          "direction": 1,
+          "rank": 4
+        },
+        {
+          "key": "actor:ussr:决心",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.74,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.84,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 58.382699999999986,
+          "metric_delta": 1.3652000000000002,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": 1.3652000000000002,
+            "sd": 5.8760289414886415,
+            "standard_error": 0.5876028941488641,
+            "ci95": {
+              "下限": 0.2134983274682265,
+              "上限": 2.516901672531774,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 13.652000000000005,
+          "standardized_effect_ci95": {
+            "下限": 2.1349832746822655,
+            "上限": 25.169016725317746
+          },
+          "direction": 1,
+          "rank": 5
+        },
+        {
+          "key": "actor:us:初始信任",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.38,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.48,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 55.68499999999997,
+          "metric_delta": -1.3325,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": -1.3325,
+            "sd": 5.9543274094552405,
+            "standard_error": 0.595432740945524,
+            "ci95": {
+              "下限": -2.499548172253227,
+              "上限": -0.16545182774677292,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -13.325000000000003,
+          "standardized_effect_ci95": {
+            "下限": -24.995481722532276,
+            "上限": -1.6545182774677296
+          },
+          "direction": 1,
+          "rank": 6
+        },
+        {
+          "key": "actor:us:决心",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.82,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.72,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 55.80859999999998,
+          "metric_delta": -1.2089,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": -1.2089,
+            "sd": 5.888434288818844,
+            "standard_error": 0.5888434288818843,
+            "ci95": {
+              "下限": -2.3630331206084936,
+              "上限": -0.05476687939150682,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 12.089000000000004,
+          "standardized_effect_ci95": {
+            "下限": 0.5476687939150683,
+            "上限": 23.63033120608494
+          },
+          "direction": -1,
+          "rank": 7
+        },
+        {
+          "key": "actor:ussr:决心",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.74,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.64,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 56.0446,
+          "metric_delta": -0.9728999999999999,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": -0.9728999999999999,
+            "sd": 3.8347650277666028,
+            "standard_error": 0.3834765027766603,
+            "ci95": {
+              "下限": -1.724513945442254,
+              "上限": -0.22128605455774575,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 9.729000000000001,
+          "standardized_effect_ci95": {
+            "下限": 2.212860545577458,
+            "上限": 17.245139454422542
+          },
+          "direction": -1,
+          "rank": 8
+        },
+        {
+          "key": "actor:us:初始信任",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.38,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.28,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 57.91449999999997,
+          "metric_delta": 0.8969999999999999,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": 0.8969999999999999,
+            "sd": 3.694232058906224,
+            "standard_error": 0.3694232058906224,
+            "ci95": {
+              "下限": 0.17293051645438007,
+              "上限": 1.6210694835456199,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -8.97,
+          "standardized_effect_ci95": {
+            "下限": -16.210694835456202,
+            "上限": -1.7293051645438011
+          },
+          "direction": -1,
+          "rank": 9
+        },
+        {
+          "key": "actor:us:决心",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.82,
+          "lower": 0,
+          "upper": 1,
+          "perturbed_value": 0.92,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 57.01749999999999,
+          "variant_metric": 57.73619999999998,
+          "metric_delta": 0.7186999999999998,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 100,
+            "mean": 0.7186999999999998,
+            "sd": 3.50428241764648,
+            "standard_error": 0.350428241764648,
+            "ci95": {
+              "下限": 0.031860646141289695,
+              "上限": 1.40553935385871,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 7.186999999999999,
+          "standardized_effect_ci95": {
+            "下限": 0.318606461412897,
+            "上限": 14.055393538587102
+          },
+          "direction": 1,
+          "rank": 10
+        }
+      ],
+      "warnings": [
+        "这是局部、单因素分析；排名依赖基准值、扰动幅度和参数尺度，不是全局变量重要性。",
+        "标准化的“每单位范围效应”只用于同尺度比较，不是方差贡献。"
+      ]
+    },
+    "morris": {
+      "ok": true,
+      "wall_time_ms": 14.1,
+      "cost": 60,
+      "summary": [
+        {
+          "key": "actor:ussr:风险容忍",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "风险容忍",
+          "n": 10,
+          "mu": 30.535499999999995,
+          "mu_star": 30.7335,
+          "sigma": 26.920359442251137,
+          "min": -0.9899999999999949,
+          "max": 61.62,
+          "elementary_effects": [
+            0,
+            0.33,
+            52.965,
+            61.62,
+            53.97,
+            40.305,
+            -0.99,
+            38.79,
+            1.815,
+            56.55
+          ],
+          "rank": 1
+        },
+        {
+          "key": "actor:ussr:决心",
+          "actor_id": "ussr",
+          "scope": "actor",
+          "name": "决心",
+          "n": 10,
+          "mu": 14.439000000000002,
+          "mu_star": 14.439000000000002,
+          "sigma": 17.419658722259747,
+          "min": 0,
+          "max": 38.46,
+          "elementary_effects": [
+            0.12,
+            0.465,
+            37.2,
+            1.365,
+            28.125,
+            0,
+            3.63,
+            1.185,
+            38.46,
+            33.84
+          ],
+          "rank": 2
+        },
+        {
+          "key": "actor:us:风险容忍",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "风险容忍",
+          "n": 10,
+          "mu": 12.380999999999998,
+          "mu_star": 12.380999999999998,
+          "sigma": 17.83592750601998,
+          "min": 0,
+          "max": 47.13,
+          "elementary_effects": [
+            1.02,
+            4.065,
+            47.13,
+            0,
+            0.135,
+            7.785,
+            25.395,
+            0,
+            38.1,
+            0.18
+          ],
+          "rank": 3
+        },
+        {
+          "key": "actor:cuba:决心",
+          "actor_id": "cuba",
+          "scope": "actor",
+          "name": "决心",
+          "n": 10,
+          "mu": 7.227000000000001,
+          "mu_star": 7.227000000000001,
+          "sigma": 12.565929730823742,
+          "min": 0,
+          "max": 31.244999999999997,
+          "elementary_effects": [
+            0,
+            0,
+            31.245,
+            0,
+            5.85,
+            3.825,
+            0,
+            0,
+            30.285,
+            1.065
+          ],
+          "rank": 4
+        },
+        {
+          "key": "actor:us:决心",
+          "actor_id": "us",
+          "scope": "actor",
+          "name": "决心",
+          "n": 10,
+          "mu": 2.4509999999999974,
+          "mu_star": 2.4509999999999974,
+          "sigma": 3.798165346585112,
+          "min": 0,
+          "max": 12.420000000000002,
+          "elementary_effects": [
+            0,
+            3.555,
+            0,
+            3.72,
+            0.66,
+            1.845,
+            0,
+            12.42,
+            2.31,
+            0
+          ],
+          "rank": 5
+        }
+      ],
+      "warnings": [
+        "Morris 在概率空间工作：归一化步长通过声明分布的逆 CDF 映射到实际值；mu_star 是“每单位概率”的筛选指标，不是原始参数单位的斜率。",
+        "固定参数按其 fixed_value 应用；只有非固定参数参与基本效应计算。",
+        "Morris 是筛选，不是方差分解；mu_star 不是 Sobol 主效应指数。",
+        "每条轨迹内所有评估共用同一模拟种子；这降低模型内部随机性，但不消除它。",
+        "存在截断正态参数；Morris 的概率空间步长在原始参数单位上不是等距的。"
+      ]
+    },
+    "sobol_feasibility": {
+      "ok": true,
+      "assessment_completed": true,
+      "schema": "crisistrace-sobol-feasibility/v1",
+      "status": "FEASIBLE_IN_PRINCIPLE",
+      "feasible_in_principle": true,
+      "k": 5,
+      "N": 512,
+      "required_runs": 6144,
+      "budget": 20000,
+      "conditions": {
+        "independent_inputs": true,
+        "dimension_at_most_5": true,
+        "finite_bounds": true,
+        "continuous_output": true,
+        "stochastic_model_seed_fixed": true,
+        "budget_sufficient": true
+      },
+      "reasons": [
+        "固定模拟种子/CRN 只是必要条件，不是充分条件；Sobol 指数条件于该随机流，随机模型的期望输出通常需要重复平均或随机敏感性设计。"
+      ],
+      "recommendations": [
+        "先用 Morris 筛选降维；仅对少数参数做 Sobol。",
+        "为每次模型评估固定模拟种子，或使用共同随机数。",
+        "报告输入分布、变换方式和 Sobol 估计器；不要把指数解释为现实因果贡献。",
+        "当前版本不实现 Sobol；需要时单独设计并做收敛诊断。"
+      ],
+      "warnings": [
+        "非均匀输入（截断正态/Beta）通常需要先变换到独立均匀空间；Sobol 指数解释的是变换后输入。"
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ]
+    },
+    "mcmc_feasibility": {
+      "schema": "crisistrace-mcmc-feasibility/v1",
+      "status": "MCMC_NOT_REQUIRED",
+      "feasibility": "NOT_FEASIBLE",
+      "feasible_in_principle": false,
+      "conditions": {
+        "empirical_data": false,
+        "likelihood": false,
+        "identified_parameters": false,
+        "priors": false,
+        "posterior_validation": false
+      },
+      "missing_conditions": [
+        "empirical_data",
+        "likelihood",
+        "identified_parameters",
+        "priors",
+        "posterior_validation"
+      ],
+      "reasons": [
+        "没有用于估计模型参数的真实经验数据集。",
+        "没有定义从参数到观测数据的似然函数。",
+        "没有论证哪些参数可识别。",
+        "没有有理论依据的先验。",
+        "没有后验预测检查/收敛诊断计划。"
+      ],
+      "conclusion": "当前不具备 MCMC 的估计对象与统计条件；不实施 MCMC。模拟频率仍只是模型内频率。"
+    }
+  },
+  "boundary": [
+    "All frequencies are model-internal under the specified design and seeds.",
+    "They are not real-world probabilities or causal effects.",
+    "Local sensitivity is not global importance; Morris is not variance decomposition."
+  ]
+}

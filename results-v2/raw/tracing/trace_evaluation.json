@@ -1,0 +1,971 @@
+{
+  "schema": "crisistrace-trace-evaluation/v1",
+  "phase": "4.4",
+  "created_at": "2026-12-03T13:12:17.601Z",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "scenarios": [
+    "SYN-05.json",
+    "SYN-08.json",
+    "SYN-09-fast.json"
+  ],
+  "run_count": 15,
+  "all_checks_pass": true,
+  "all_non_interference": true,
+  "all_trace_integrity": true,
+  "failures": [],
+  "runs": [
+    {
+      "scenario_file": "SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "rounds": 10,
+      "event_count": 109,
+      "event_bytes": 112655,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 109,
+          "actual_total": 109,
+          "interaction_events": 8
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 109
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 11,
+      "cost": {
+        "trace_ms_median": 1.089,
+        "no_trace_ms_median": 0.842,
+        "trace_overhead_ms": 0.247,
+        "heap_delta_bytes_rough": 1224768,
+        "integrity_check_ms_median": 0.489,
+        "query_ms_median": 0.029,
+        "export_ms": 23.569,
+        "export_bytes": 405318,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "seed": 1002,
+      "outcome": "僵持",
+      "rounds": 10,
+      "event_count": 110,
+      "event_bytes": 113960,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 110,
+          "actual_total": 110,
+          "interaction_events": 9
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 110
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 10,
+      "cost": {
+        "trace_ms_median": 0.733,
+        "no_trace_ms_median": 0.545,
+        "trace_overhead_ms": 0.188,
+        "heap_delta_bytes_rough": 1188144,
+        "integrity_check_ms_median": 0.552,
+        "query_ms_median": 0.012,
+        "export_ms": 8.166,
+        "export_bytes": 391773,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "seed": 1003,
+      "outcome": "僵持",
+      "rounds": 10,
+      "event_count": 106,
+      "event_bytes": 110503,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 106,
+          "actual_total": 106,
+          "interaction_events": 5
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 106
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 8,
+      "cost": {
+        "trace_ms_median": 0.558,
+        "no_trace_ms_median": 0.407,
+        "trace_overhead_ms": 0.151,
+        "heap_delta_bytes_rough": 481688,
+        "integrity_check_ms_median": 0.382,
+        "query_ms_median": 0.012,
+        "export_ms": 7.86,
+        "export_bytes": 365363,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "seed": 1004,
+      "outcome": "冲突升级",
+      "rounds": 10,
+      "event_count": 108,
+      "event_bytes": 112199,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 108,
+          "actual_total": 108,
+          "interaction_events": 7
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 108
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 7,
+      "cost": {
+        "trace_ms_median": 0.472,
+        "no_trace_ms_median": 0.41,
+        "trace_overhead_ms": 0.062,
+        "heap_delta_bytes_rough": 1080536,
+        "integrity_check_ms_median": 0.404,
+        "query_ms_median": 0.013,
+        "export_ms": 7.873,
+        "export_bytes": 358417,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-05.json",
+      "scenario_id": "syn-05-threat-feedback",
+      "seed": 1005,
+      "outcome": "持续对抗",
+      "rounds": 10,
+      "event_count": 107,
+      "event_bytes": 111397,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 107,
+          "actual_total": 107,
+          "interaction_events": 6
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 107
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 6,
+      "cost": {
+        "trace_ms_median": 0.402,
+        "no_trace_ms_median": 0.297,
+        "trace_overhead_ms": 0.105,
+        "heap_delta_bytes_rough": 1063792,
+        "integrity_check_ms_median": 0.382,
+        "query_ms_median": 0.014,
+        "export_ms": 7.637,
+        "export_bytes": 346221,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-08.json",
+      "scenario_id": "syn-08-competing-mechanisms",
+      "seed": 1001,
+      "outcome": "妥协降级",
+      "rounds": 12,
+      "event_count": 181,
+      "event_bytes": 217726,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 181,
+          "actual_total": 181,
+          "interaction_events": 12
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 181
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 17,
+      "cost": {
+        "trace_ms_median": 1.054,
+        "no_trace_ms_median": 0.734,
+        "trace_overhead_ms": 0.32,
+        "heap_delta_bytes_rough": 2091384,
+        "integrity_check_ms_median": 0.757,
+        "query_ms_median": 0.007,
+        "export_ms": 15.605,
+        "export_bytes": 749284,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-08.json",
+      "scenario_id": "syn-08-competing-mechanisms",
+      "seed": 1002,
+      "outcome": "持续对抗",
+      "rounds": 12,
+      "event_count": 181,
+      "event_bytes": 218012,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 181,
+          "actual_total": 181,
+          "interaction_events": 12
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 181
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 17,
+      "cost": {
+        "trace_ms_median": 0.859,
+        "no_trace_ms_median": 3.214,
+        "trace_overhead_ms": -2.355,
+        "heap_delta_bytes_rough": 1719592,
+        "integrity_check_ms_median": 1.096,
+        "query_ms_median": 0.007,
+        "export_ms": 25.011,
+        "export_bytes": 751188,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-08.json",
+      "scenario_id": "syn-08-competing-mechanisms",
+      "seed": 1003,
+      "outcome": "僵持",
+      "rounds": 12,
+      "event_count": 180,
+      "event_bytes": 216944,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 180,
+          "actual_total": 180,
+          "interaction_events": 11
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 180
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 15,
+      "cost": {
+        "trace_ms_median": 1.037,
+        "no_trace_ms_median": 0.679,
+        "trace_overhead_ms": 0.358,
+        "heap_delta_bytes_rough": 1754120,
+        "integrity_check_ms_median": 0.753,
+        "query_ms_median": 0.018,
+        "export_ms": 18.457,
+        "export_bytes": 722357,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-08.json",
+      "scenario_id": "syn-08-competing-mechanisms",
+      "seed": 1004,
+      "outcome": "持续对抗",
+      "rounds": 12,
+      "event_count": 180,
+      "event_bytes": 216893,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 180,
+          "actual_total": 180,
+          "interaction_events": 11
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 180
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 15,
+      "cost": {
+        "trace_ms_median": 1.121,
+        "no_trace_ms_median": 0.738,
+        "trace_overhead_ms": 0.383,
+        "heap_delta_bytes_rough": 1746840,
+        "integrity_check_ms_median": 0.746,
+        "query_ms_median": 0.019,
+        "export_ms": 14.692,
+        "export_bytes": 723530,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-08.json",
+      "scenario_id": "syn-08-competing-mechanisms",
+      "seed": 1005,
+      "outcome": "妥协降级",
+      "rounds": 12,
+      "event_count": 180,
+      "event_bytes": 216282,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 180,
+          "actual_total": 180,
+          "interaction_events": 11
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 180
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 14,
+      "cost": {
+        "trace_ms_median": 0.818,
+        "no_trace_ms_median": 0.595,
+        "trace_overhead_ms": 0.223,
+        "heap_delta_bytes_rough": 1744448,
+        "integrity_check_ms_median": 0.796,
+        "query_ms_median": 0.019,
+        "export_ms": 18.776,
+        "export_bytes": 705626,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "seed": 1001,
+      "outcome": "僵持",
+      "rounds": 6,
+      "event_count": 67,
+      "event_bytes": 66939,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 67,
+          "actual_total": 67,
+          "interaction_events": 6
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 67
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 5,
+      "cost": {
+        "trace_ms_median": 0.26,
+        "no_trace_ms_median": 0.182,
+        "trace_overhead_ms": 0.078,
+        "heap_delta_bytes_rough": 546576,
+        "integrity_check_ms_median": 0.227,
+        "query_ms_median": 0.007,
+        "export_ms": 4.54,
+        "export_bytes": 226270,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "seed": 1002,
+      "outcome": "僵持",
+      "rounds": 6,
+      "event_count": 66,
+      "event_bytes": 65640,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 66,
+          "actual_total": 66,
+          "interaction_events": 5
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 66
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 9,
+      "cost": {
+        "trace_ms_median": 0.267,
+        "no_trace_ms_median": 0.194,
+        "trace_overhead_ms": 0.073,
+        "heap_delta_bytes_rough": 411184,
+        "integrity_check_ms_median": 0.241,
+        "query_ms_median": 0.007,
+        "export_ms": 4.704,
+        "export_bytes": 265376,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "seed": 1003,
+      "outcome": "冲突升级",
+      "rounds": 5,
+      "event_count": 54,
+      "event_bytes": 53813,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 54,
+          "actual_total": 54,
+          "interaction_events": 3
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 54
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 1,
+      "cost": {
+        "trace_ms_median": 0.248,
+        "no_trace_ms_median": 0.169,
+        "trace_overhead_ms": 0.079,
+        "heap_delta_bytes_rough": 479984,
+        "integrity_check_ms_median": 0.187,
+        "query_ms_median": 0.006,
+        "export_ms": 3.507,
+        "export_bytes": 157455,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "seed": 1004,
+      "outcome": "冲突升级",
+      "rounds": 6,
+      "event_count": 65,
+      "event_bytes": 64807,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 65,
+          "actual_total": 65,
+          "interaction_events": 4
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 65
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 3,
+      "cost": {
+        "trace_ms_median": 0.327,
+        "no_trace_ms_median": 0.198,
+        "trace_overhead_ms": 0.129,
+        "heap_delta_bytes_rough": 551240,
+        "integrity_check_ms_median": 0.223,
+        "query_ms_median": 0.007,
+        "export_ms": 4.437,
+        "export_bytes": 202559,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    },
+    {
+      "scenario_file": "SYN-09-fast.json",
+      "scenario_id": "syn-09a-fast-path",
+      "seed": 1005,
+      "outcome": "冲突升级",
+      "rounds": 6,
+      "event_count": 64,
+      "event_bytes": 64001,
+      "trace_integrity": true,
+      "checks": [
+        {
+          "id": "TRACE-01-event-generation-rules",
+          "pass": true,
+          "expected_total": 64,
+          "actual_total": 64,
+          "interaction_events": 3
+        },
+        {
+          "id": "TRACE-02-identity-sequence",
+          "pass": true
+        },
+        {
+          "id": "TRACE-03-references",
+          "pass": true,
+          "checked": 64
+        },
+        {
+          "id": "TRACE-04-decision-inputs-probabilities",
+          "pass": true
+        },
+        {
+          "id": "TRACE-05-independent-state-recomputation",
+          "pass": true
+        },
+        {
+          "id": "TRACE-06-action-explanations",
+          "pass": true
+        }
+      ],
+      "check_pass": true,
+      "check_errors": [],
+      "non_interference": true,
+      "non_interference_fields": [
+        "回合",
+        "结局",
+        "行为体终态",
+        "参数",
+        "初始状态",
+        "状态快照"
+      ],
+      "candidate_count": 2,
+      "cost": {
+        "trace_ms_median": 0.286,
+        "no_trace_ms_median": 0.196,
+        "trace_overhead_ms": 0.09,
+        "heap_delta_bytes_rough": 553096,
+        "integrity_check_ms_median": 0.216,
+        "query_ms_median": 0.007,
+        "export_ms": 4.242,
+        "export_bytes": 193562,
+        "note": "Heap delta is rough because garbage collection is not controlled."
+      }
+    }
+  ],
+  "boundary": "Event counts, state recomputation, and timing are model-internal software checks. They do not validate the model against real crises or establish general efficiency."
+}

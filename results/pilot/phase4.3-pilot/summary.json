@@ -1,0 +1,5408 @@
+{
+  "schema": "crisistrace-pilot-summary/v1",
+  "phase": "4.3",
+  "created_at": "2026-12-02T16:19:27.373Z",
+  "model_version": "crisistrace-model/v1",
+  "benchmark_version": "1.0.0-phase4.3",
+  "pilot_seeds": [
+    1001,
+    1002
+  ],
+  "not_confirmatory": true,
+  "warning": "Pilot results are feasibility and software checks. They are not formal experimental results and must not be pooled with confirmatory runs.",
+  "scenario_count": 14,
+  "condition_count": 22,
+  "run_count": 44,
+  "scenarios": [
+    {
+      "benchmark_id": "SYN-01",
+      "condition_id": "BASE",
+      "file": "SYN-01.json",
+      "research_purpose": "Provide a null-reference synthetic case for structural symmetry and stream-order checks.",
+      "expected_properties": [
+        "SYN01-P1",
+        "SYN01-P2",
+        "SYN01-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.67,
+              "peakTension": 61.52,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-01-symmetric-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 4.363,
+              "eventCount": 87,
+              "eventBytes": 86346,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "d1f5858afa0d2a168d013818c91941c278d9a1bce1316c6159c9cb17c9ef4050"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.57,
+              "peakTension": 41.9,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-01-symmetric-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.591,
+              "eventCount": 84,
+              "eventBytes": 83574,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "d9e13442065eaaca6f371a4dda27b9ac3b507a0b7387a77d53fff20392b5f57d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-02",
+      "condition_id": "BASE",
+      "file": "SYN-02.json",
+      "research_purpose": "Isolate a capability difference without claiming that capability causes a crisis outcome.",
+      "expected_properties": [
+        "SYN02-P1",
+        "SYN02-P2"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 39.12,
+              "peakTension": 62.34,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-02-capability-asymmetry-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.874,
+              "eventCount": 86,
+              "eventBytes": 90422,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "18a89e563646429400911df5fe81a7581017f12dc7949414d1b3df0993edea1c"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 19.89,
+              "peakTension": 41.9,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-02-capability-asymmetry-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.718,
+              "eventCount": 84,
+              "eventBytes": 88382,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "efcb643d3f55a5e3b9807b7f8140ca8b94a00c85deba11d97083c1057de9846e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-03",
+      "condition_id": "BASE",
+      "file": "SYN-03.json",
+      "research_purpose": "Test the score-level effect of a resolve difference without treating resolve as an empirical measurement.",
+      "expected_properties": [
+        "SYN03-P1",
+        "SYN03-P2"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 39.19,
+              "peakTension": 62.47,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-03-resolve-asymmetry-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.483,
+              "eventCount": 86,
+              "eventBytes": 89125,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "d3a6b7ec39ab3868e06c29ec0d9b68ad7b5c3195aa1d12f037921419926ac9b1"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 19.96,
+              "peakTension": 44.32,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-03-resolve-asymmetry-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.878,
+              "eventCount": 85,
+              "eventBytes": 88034,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "2d5c2fdf0202a0263787de84a0af8d9e5772c7bb6307e88f2be78fec7321a95e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "HIGH",
+      "file": "SYN-04-high.json",
+      "research_purpose": "Provide the high-trust half of a controlled synthetic contrast.",
+      "expected_properties": [
+        "SYN04H-P1",
+        "SYN04H-P2",
+        "SYN04H-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "妥协降级",
+              "finalTension": 14.13,
+              "peakTension": 37.19,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-04-high-trust-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.426,
+              "eventCount": 86,
+              "eventBytes": 85707,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 10,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 4,
+                    "partial": 0,
+                    "total": 4
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "79b48083bf203f66c120a0f016e61b36b1f7938e31633ffd6ebafa640002d6f6"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 18.02,
+              "peakTension": 41.3,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-04-high-trust-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.548,
+              "eventCount": 84,
+              "eventBytes": 84111,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "494b5bdcc1790e82bb2b57cfd033ec6761e8bae256ff1541168e56cc501089c3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-04",
+      "condition_id": "LOW",
+      "file": "SYN-04-low.json",
+      "research_purpose": "Provide the low-trust half of a controlled synthetic contrast.",
+      "expected_properties": [
+        "SYN04L-P1",
+        "SYN04L-P2",
+        "SYN04L-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 43.52,
+              "peakTension": 70.34,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-04-low-trust-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.462,
+              "eventCount": 87,
+              "eventBytes": 86235,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "9c36bd500226910bea41be4c516e34dcd9ce3a82537958a932403e66e541acbe"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 24.52,
+              "peakTension": 47.34,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-04-low-trust-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.386,
+              "eventCount": 86,
+              "eventBytes": 85393,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 10,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "c3cd0005486bf3e13cffc1cdf053b811ef09cea26165458ad0aab679ba4e135c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-05",
+      "condition_id": "BASE",
+      "file": "SYN-05.json",
+      "research_purpose": "Exercise the model-internal action–belief–observation feedback loop.",
+      "expected_properties": [
+        "SYN05-P1",
+        "SYN05-P2",
+        "SYN05-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.46,
+              "peakTension": 92.7,
+              "rounds": 10,
+              "earlyTermination": false,
+              "runId": "sim-syn-05-threat-feedback-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.484,
+              "eventCount": 107,
+              "eventBytes": 109623,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 0,
+                    "total": 1
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 10,
+                    "round_end": 10
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "26a0978fff22b8f0047fd5cd4ab6af212a98252176662c4ae00c0ae4799d023e"
+            },
+            {
+              "seed": 1002,
+              "outcome": "持续对抗",
+              "finalTension": 71.73,
+              "peakTension": 71.73,
+              "rounds": 10,
+              "earlyTermination": false,
+              "runId": "sim-syn-05-threat-feedback-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.502,
+              "eventCount": 107,
+              "eventBytes": 109706,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 10,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 0,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 8,
+                    "round_end": 9
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "6f1b607c53aeb6f459fec2ac5f27ac9841c1a78bcba2563f01dab2746588fecf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-06",
+      "condition_id": "BASE",
+      "file": "SYN-06.json",
+      "research_purpose": "Test de-escalation under a constrained, low-aggression action set.",
+      "expected_properties": [
+        "SYN06-P1",
+        "SYN06-P2",
+        "SYN06-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "妥协降级",
+              "finalTension": 0,
+              "peakTension": 13.58,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-06-mutual-restraint-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.389,
+              "eventCount": 87,
+              "eventBytes": 87578,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 10,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 4,
+                    "partial": 0,
+                    "total": 4
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "cc08f6c05ef153214efe6a16d926d54f347bee64398a855505d72e5bf9df395d"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 0.18,
+              "peakTension": 13.08,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-06-mutual-restraint-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.385,
+              "eventCount": 86,
+              "eventBytes": 86786,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 3,
+                    "partial": 1,
+                    "total": 4
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "581b5e98a05a03bbb196f37565201f74955baa405abe7b6c8f4234396f0cf949"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "condition_id": "BASE",
+      "file": "SYN-07.json",
+      "research_purpose": "Exercise escalation loops, interaction events, and the early-termination rule.",
+      "expected_properties": [
+        "SYN07-P1",
+        "SYN07-P2",
+        "SYN07-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 67.97,
+              "peakTension": 83.49,
+              "rounds": 10,
+              "earlyTermination": false,
+              "runId": "sim-syn-07-repeated-escalation-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 1.093,
+              "eventCount": 148,
+              "eventBytes": 175255,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 11,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 1,
+                    "partial": 3,
+                    "total": 4
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 3,
+                    "partial": 0,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 10,
+                    "round_end": 10
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "46968bb9b980e59317cc8d6f86b48219819ee7e83aef30f3377cc78eb1d45d97"
+            },
+            {
+              "seed": 1002,
+              "outcome": "僵持",
+              "finalTension": 57.14,
+              "peakTension": 68.4,
+              "rounds": 10,
+              "earlyTermination": false,
+              "runId": "sim-syn-07-repeated-escalation-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.715,
+              "eventCount": 150,
+              "eventBytes": 177784,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 15,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 4,
+                    "total": 4
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 3,
+                    "partial": 2,
+                    "total": 5
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 10,
+                    "round_end": 10
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "87f0b453b9253beb1295925ab3eb4492912e5c518636059eb03cd213ba6608f3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-08",
+      "condition_id": "BASE",
+      "file": "SYN-08.json",
+      "research_purpose": "Test multi-candidate output and the non-exclusivity of mechanism templates.",
+      "expected_properties": [
+        "SYN08-P1",
+        "SYN08-P2"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 65.51,
+              "peakTension": 65.51,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-08-competing-mechanisms-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 1.067,
+              "eventCount": 179,
+              "eventBytes": 213093,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 13,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 4,
+                    "partial": 1,
+                    "total": 5
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 10,
+                    "round_end": 11
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "d0990d8c8dff9e95cea88ef774280336369ca04a84ff301a17b6719db3f2100c"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 18.87,
+              "peakTension": 56.84,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-08-competing-mechanisms-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.931,
+              "eventCount": 181,
+              "eventBytes": 215565,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 17,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 3,
+                    "total": 5
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 2,
+                    "partial": 2,
+                    "total": 4
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 4,
+                    "partial": 1,
+                    "total": 5
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 9,
+                    "round_end": 10
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 11,
+                    "round_end": 12
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "6f9523f5a9f02a5ff506fdfeaada00ae9f19bdfd6e6d43fd5931216b95012f32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "DELAYED",
+      "file": "SYN-09-delayed.json",
+      "research_purpose": "Provide a second path for the same-label/different-path exploration.",
+      "expected_properties": [
+        "SYN09B-P1",
+        "SYN09B-P2",
+        "SYN09B-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 33.21,
+              "peakTension": 70.34,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-09b-delayed-path-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.505,
+              "eventCount": 129,
+              "eventBytes": 130844,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 11,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 3,
+                    "total": 4
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "7dd3d67d54d504f7773ac186034331d0a1b31cffbc8c1ffe3eb97747afd667aa"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 41.47,
+              "peakTension": 68.77,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-09b-delayed-path-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.521,
+              "eventCount": 129,
+              "eventBytes": 130942,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 12,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 3,
+                    "total": 4
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 3,
+                    "total": 4
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 3,
+                    "partial": 0,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 10,
+                    "round_end": 11
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "99607346fc45e716a6effa5dc10749691d21290fb9b14f14fbc7979e66af8c1a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-09",
+      "condition_id": "FAST",
+      "file": "SYN-09-fast.json",
+      "research_purpose": "Provide one path for the same-label/different-path exploration.",
+      "expected_properties": [
+        "SYN09A-P1",
+        "SYN09A-P2",
+        "SYN09A-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "冲突升级",
+              "finalTension": 97.46,
+              "peakTension": 97.46,
+              "rounds": 4,
+              "earlyTermination": true,
+              "runId": "sim-syn-09a-fast-path-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.237,
+              "eventCount": 44,
+              "eventBytes": 43171,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 1,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 1,
+                    "partial": 0,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "68e0467e4a0f9971853cd4cd9d97ba03ae6e1da51eef00fa6cb2526e98e7ad1a"
+            },
+            {
+              "seed": 1002,
+              "outcome": "冲突升级",
+              "finalTension": 91.74,
+              "peakTension": 91.74,
+              "rounds": 6,
+              "earlyTermination": false,
+              "runId": "sim-syn-09a-fast-path-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.278,
+              "eventCount": 67,
+              "eventBytes": 66131,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 5,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "cdf9f30f593ba89ab704d0926844516d65f57f844accfc0889a455ad82afef2e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-10",
+      "condition_id": "BASE",
+      "file": "SYN-10.json",
+      "research_purpose": "Test preservation of competing interpretations in mechanism output.",
+      "expected_properties": [
+        "SYN10-P1",
+        "SYN10-P2"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Base scenario.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 65.01,
+              "peakTension": 65.01,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-10-ambiguous-explanation-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 1.109,
+              "eventCount": 179,
+              "eventBytes": 214783,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 11,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 4,
+                    "partial": 1,
+                    "total": 5
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6667,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 3,
+                    "round_end": 4
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 7,
+                    "round_end": 8
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "998c734e81e21ecafe1951731fe24186a30d2b4b584f854fd5629fa65c481ab0"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 13.99,
+              "peakTension": 50.24,
+              "rounds": 12,
+              "earlyTermination": false,
+              "runId": "sim-syn-10-ambiguous-explanation-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.794,
+              "eventCount": 180,
+              "eventBytes": 217024,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 15,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 3,
+                    "total": 5
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 3,
+                    "partial": 1,
+                    "total": 4
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 3,
+                    "partial": 2,
+                    "total": 5
+                  },
+                  "MECH-THREAT-ESCALATION": {
+                    "matched": 0,
+                    "partial": 1,
+                    "total": 1
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-THREAT-ESCALATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8333,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 8,
+                    "round_end": 9
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 10,
+                    "round_end": 11
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 11,
+                    "round_end": 12
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "a3377dfc68ed6bc55ce7b4794f12eaedd4ef7ed8c43b98448df35e4ae403f3d1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-11",
+      "condition_id": "BASE",
+      "file": "SYN-11.json",
+      "research_purpose": "Provide a paired baseline/intervention case for protocol checks.",
+      "expected_properties": [
+        "SYN11-P1",
+        "SYN11-P2"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "No intervention.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.75,
+              "peakTension": 61.68,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.363,
+              "eventCount": 87,
+              "eventBytes": 91102,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "344770c11762ecd53ea55d11f5f590bd8b9c1ddc2547c69958a51ff0160a136f"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 24.46,
+              "peakTension": 44.92,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.354,
+              "eventCount": 85,
+              "eventBytes": 88981,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "4d4b64ec279440fd4983661a7ac0b8f272aa1edc3c0dc26b98371c1b7b37ec4c"
+            }
+          ]
+        },
+        {
+          "condition_id": "ACTION-R3-FULL",
+          "description": "Force alpha to choose full escalation at round 3, one shot.",
+          "options": {},
+          "intervention": {
+            "回合": 3,
+            "行为体id": "alpha",
+            "行动": "full"
+          },
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "持续对抗",
+              "finalTension": 44.14,
+              "peakTension": 71.48,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1001-cf-3-alpha-full",
+              "reproducibilityEqual": true,
+              "durationMs": 0.649,
+              "eventCount": 89,
+              "eventBytes": 98866,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 2,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "8721575d42e9d62a08b1b75f6b32218853205f865f407de024d74adb3517b86f"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 26.31,
+              "peakTension": 67.82,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1002-cf-3-alpha-full",
+              "reproducibilityEqual": true,
+              "durationMs": 0.459,
+              "eventCount": 87,
+              "eventBytes": 96829,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 6,
+                "排除数": 4,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 1,
+                    "partial": 1,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "22c04c2b74c2afe702088e30b1432afa3dd82e6372d7e25eed29bd02dc039a79"
+            }
+          ]
+        },
+        {
+          "condition_id": "NULL-INITIAL-PARAMETER",
+          "description": "Record an INITIAL_PARAMETER intervention whose original and modified values are identical; the trajectory should remain equal to baseline.",
+          "options": {
+            "扩展干预": {
+              "类型": "INITIAL_PARAMETER",
+              "原始值": [
+                {
+                  "path": "初始紧张度",
+                  "value": 40
+                }
+              ],
+              "修改值": [
+                {
+                  "path": "初始紧张度",
+                  "value": 40
+                }
+              ],
+              "说明": "Null intervention for a software control; no state change is intended."
+            }
+          },
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.75,
+              "peakTension": 61.68,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.503,
+              "eventCount": 88,
+              "eventBytes": 91716,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 6,
+                "排除数": 4,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "081d0c99cc9b92177f5539fce0476122d88c50988e516231ffba76e2b949bbca"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 24.46,
+              "peakTension": 44.92,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-11-paired-intervention-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.373,
+              "eventCount": 86,
+              "eventBytes": 89595,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 3,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "f2a86fd0ef7b8adbcbe22a790773ad249307791c391f0c1b2b82ab821b883593"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "benchmark_id": "SYN-12",
+      "condition_id": "BASE",
+      "file": "SYN-12.json",
+      "research_purpose": "Provide a boundary case for threshold sensitivity and initial-condition variation.",
+      "expected_properties": [
+        "SYN12-P1",
+        "SYN12-P2",
+        "SYN12-P3"
+      ],
+      "conditions": [
+        {
+          "condition_id": "BASE",
+          "description": "Default thresholds and initial tension 32.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.68,
+              "peakTension": 61.55,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.344,
+              "eventCount": 87,
+              "eventBytes": 89705,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "fa159f0879ab4cd67b15e68b90fdead06b23d46e2554932ea09211f9fc53311c"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.5,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.342,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "6ea981184a6b710fddc2424e038c104bc5024aa9f4e05eaa9cf8d7549e9fafdc"
+            }
+          ]
+        },
+        {
+          "condition_id": "TENSION-31",
+          "description": "Start at initial tension 31.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.68,
+              "peakTension": 61.54,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.362,
+              "eventCount": 87,
+              "eventBytes": 89717,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "28299fe51648bd3df1c10e391db9e3d67ba43949328962f19f17e52962a67f49"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.2,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.44,
+              "eventCount": 84,
+              "eventBytes": 86774,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 7,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 2,
+                    "total": 2
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "719494295f23d919a18fcdfe53143e28c1861f76ee4d838125333cf2e9e4df0b"
+            }
+          ]
+        },
+        {
+          "condition_id": "TENSION-33",
+          "description": "Start at initial tension 33.",
+          "options": {},
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.69,
+              "peakTension": 61.57,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.433,
+              "eventCount": 87,
+              "eventBytes": 89691,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "adf5b0938a636628fb2c8f41e22cf58a63b0e0e2d3a63928e9ce0b44447083fd"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.6,
+              "peakTension": 42.8,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.368,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "c9885ed425a14ea5d7a9dba9860f1d8af0a60c0da523dfd639937b59473543a3"
+            }
+          ]
+        },
+        {
+          "condition_id": "THRESHOLD-CRISIS-31",
+          "description": "Lower the crisis-de-escalation final-tension threshold to 31.",
+          "options": {
+            "结局阈值": {
+              "危机降级最终紧张度": 31
+            }
+          },
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.68,
+              "peakTension": 61.55,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.561,
+              "eventCount": 87,
+              "eventBytes": 89705,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "d47cdc26324eb58d767f90153ba10e2f0628b6310d853e1c3d124820363dbbb7"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.5,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.384,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "4a660d386ad4524906a1f5b823c910f698f0989fc3de6650501b13da48569cfa"
+            }
+          ]
+        },
+        {
+          "condition_id": "THRESHOLD-CRISIS-33",
+          "description": "Raise the crisis-de-escalation final-tension threshold to 33.",
+          "options": {
+            "结局阈值": {
+              "危机降级最终紧张度": 33
+            }
+          },
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.68,
+              "peakTension": 61.55,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.56,
+              "eventCount": 87,
+              "eventBytes": 89705,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "3a5fb463b7f031cbb17126ec7d9925521b3492771b8b3b25c00fe5a2559ea458"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.5,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.408,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "5c40d1c8f1edf4ac405b9e0a4b13712dcd91ba610713a5f3615a9a326d25954b"
+            }
+          ]
+        },
+        {
+          "condition_id": "THRESHOLD-CRISIS-38",
+          "description": "Set the crisis-de-escalation final-tension threshold to 38.",
+          "options": {
+            "结局阈值": {
+              "危机降级最终紧张度": 38
+            }
+          },
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "僵持",
+              "finalTension": 38.68,
+              "peakTension": 61.55,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.402,
+              "eventCount": 87,
+              "eventBytes": 89705,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "23ad5fce96c839a08b28b2305d9a2e61febe4bf8dee291b3c73ccd84d8e8e638"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.5,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.449,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "1f1bb38a9f58fd030b303e5c4054559b2be17f6d9b5ef203afa3ea9c1590505a"
+            }
+          ]
+        },
+        {
+          "condition_id": "THRESHOLD-CRISIS-40",
+          "description": "Set the crisis-de-escalation final-tension threshold to 40.",
+          "options": {
+            "结局阈值": {
+              "危机降级最终紧张度": 40
+            }
+          },
+          "intervention": null,
+          "seeds": [
+            {
+              "seed": 1001,
+              "outcome": "危机降级",
+              "finalTension": 38.68,
+              "peakTension": 61.55,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1001",
+              "reproducibilityEqual": true,
+              "durationMs": 0.386,
+              "eventCount": 87,
+              "eventBytes": 89711,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 9,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 1,
+                    "partial": 2,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 2
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 4,
+                    "round_end": 5
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 7,
+                    "round_end": 8
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "2487ca0470ba9350eba998a8bb5ce184e2c3e36e195e27502bb9507b1d6efa70"
+            },
+            {
+              "seed": 1002,
+              "outcome": "妥协降级",
+              "finalTension": 22.58,
+              "peakTension": 42.5,
+              "rounds": 8,
+              "earlyTermination": false,
+              "runId": "sim-syn-12-outcome-boundary-1002",
+              "reproducibilityEqual": true,
+              "durationMs": 0.364,
+              "eventCount": 85,
+              "eventBytes": 87642,
+              "traceIntegrity": {
+                "pass": true,
+                "errors": 0,
+                "warnings": 0,
+                "sampleErrors": []
+              },
+              "mechanism": {
+                "候选数": 8,
+                "排除数": 0,
+                "按模板": {
+                  "MECH-MUTUAL-CONCESSION": {
+                    "matched": 0,
+                    "partial": 3,
+                    "total": 3
+                  },
+                  "MECH-TRUST-NEGOTIATION": {
+                    "matched": 2,
+                    "partial": 1,
+                    "total": 3
+                  },
+                  "MECH-DETERRENCE-RESTRAINT": {
+                    "matched": 2,
+                    "partial": 0,
+                    "total": 2
+                  }
+                },
+                "候选ID": [
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.6,
+                    "round_start": 1,
+                    "round_end": 1
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 2,
+                    "round_end": 3
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-MUTUAL-CONCESSION",
+                    "match_status": "partial",
+                    "rule_satisfaction": 0.8,
+                    "round_start": 5,
+                    "round_end": 6
+                  },
+                  {
+                    "mechanism_id": "MECH-DETERRENCE-RESTRAINT",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  },
+                  {
+                    "mechanism_id": "MECH-TRUST-NEGOTIATION",
+                    "match_status": "matched",
+                    "rule_satisfaction": 1,
+                    "round_start": 6,
+                    "round_end": 7
+                  }
+                ]
+              },
+              "bundleValid": true,
+              "recordHash": "0107ad1d5dc356d5b6c82378e9b548e5b9bb33daeb2c719448894d9dcf004c9e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_traces": [
+    {
+      "trace_id": "complete",
+      "file": "complete.json",
+      "manual_test_data": true,
+      "defect_class": "none",
+      "integrityPass": true,
+      "integrityErrors": [],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "duplicate-event",
+      "file": "duplicate-event.json",
+      "manual_test_data": true,
+      "defect_class": "duplicate_event_id",
+      "integrityPass": false,
+      "integrityErrors": [
+        "event_id 重复：manual-trace:000001",
+        "事件序号不递增：manual-trace:000001"
+      ],
+      "integrityWarnings": [
+        "第 1 回合有 2 个 alpha 的 Observation 事件"
+      ],
+      "expectedIntegrityErrors": [
+        "duplicate event_id"
+      ],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "invalid-reference",
+      "file": "invalid-reference.json",
+      "manual_test_data": true,
+      "defect_class": "invalid_reference",
+      "integrityPass": false,
+      "integrityErrors": [
+        "父事件不存在：manual-trace:000005 -> missing-parent-id"
+      ],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [
+        "parent event does not exist"
+      ],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "missing-decision",
+      "file": "missing-decision.json",
+      "manual_test_data": true,
+      "defect_class": "missing_required_event",
+      "integrityPass": false,
+      "integrityErrors": [
+        "父事件不存在：manual-trace:000006 -> manual-trace:000004",
+        "第 1 回合缺少 beta 的 Decision 事件"
+      ],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [
+        "missing Decision beta round 1"
+      ],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "outcome-only",
+      "file": "outcome-only.json",
+      "manual_test_data": true,
+      "defect_class": "insufficient_process_information",
+      "integrityPass": true,
+      "integrityErrors": [],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [],
+      "candidates": [],
+      "expectedCandidates": [],
+      "candidateCount": 0,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "overlapping-mechanisms",
+      "file": "overlapping-mechanisms.json",
+      "manual_test_data": true,
+      "defect_class": "none",
+      "integrityPass": true,
+      "integrityErrors": [],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        },
+        {
+          "mechanism_id": "MECH-MUTUAL-CONCESSION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 2,
+          "round_end": 3
+        },
+        {
+          "mechanism_id": "MECH-TRUST-NEGOTIATION",
+          "match_status": "partial",
+          "rule_satisfaction": 0.6,
+          "round_start": 2,
+          "round_end": 3
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        },
+        {
+          "mechanism_id": "MECH-MUTUAL-CONCESSION",
+          "status": "matched"
+        },
+        {
+          "mechanism_id": "MECH-TRUST-NEGOTIATION",
+          "status": "partial"
+        }
+      ],
+      "candidateCount": 3,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "state-inconsistent",
+      "file": "state-inconsistent.json",
+      "manual_test_data": true,
+      "defect_class": "state_inconsistency",
+      "integrityPass": false,
+      "integrityErrors": [
+        "状态变化不一致：manual-trace:000007 紧张度 50 -> 70.61，delta=99"
+      ],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [
+        "state delta mismatch"
+      ],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "matched",
+          "rule_satisfaction": 1,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "matched"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    },
+    {
+      "trace_id": "wrong-order",
+      "file": "wrong-order.json",
+      "manual_test_data": true,
+      "defect_class": "wrong_event_order",
+      "integrityPass": true,
+      "integrityErrors": [],
+      "integrityWarnings": [],
+      "expectedIntegrityErrors": [],
+      "candidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "match_status": "partial",
+          "rule_satisfaction": 0.8333,
+          "round_start": 1,
+          "round_end": 2
+        }
+      ],
+      "expectedCandidates": [
+        {
+          "mechanism_id": "MECH-THREAT-ESCALATION",
+          "status": "partial"
+        }
+      ],
+      "candidateCount": 1,
+      "excludedCount": 0
+    }
+  ],
+  "paired_checks": [
+    {
+      "pair_id": "SYN-11-PAIR-SEED-1001",
+      "baseline_run": "sim-syn-11-paired-intervention-1001",
+      "intervention_run": "sim-syn-11-paired-intervention-1001-cf-3-alpha-full",
+      "null_run": "sim-syn-11-paired-intervention-1001",
+      "prefix_rounds_equal": true,
+      "prefix_events_equal": true,
+      "null_rounds_equal": true,
+      "baseline_outcome": "僵持",
+      "intervention_outcome": "持续对抗",
+      "null_outcome": "僵持",
+      "baseline_final": 38.75,
+      "intervention_final": 44.14,
+      "null_final": 38.75,
+      "boundary": "A paired model-internal comparison is not a causal effect estimate; the intervention is a researcher-set condition."
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "CTRL-POSITIVE-01",
+      "type": "positive_control",
+      "reference": "event_traces/complete.json",
+      "recorded": true,
+      "note": "See scenario/trace results for the operational check."
+    },
+    {
+      "control_id": "CTRL-NEGATIVE-01",
+      "type": "negative_control",
+      "reference": "event_traces/outcome-only.json",
+      "recorded": true,
+      "note": "See scenario/trace results for the operational check."
+    },
+    {
+      "control_id": "CTRL-NULL-01",
+      "type": "null_intervention",
+      "reference": "SYN-11 BASE",
+      "recorded": true,
+      "note": "See scenario/trace results for the operational check."
+    },
+    {
+      "control_id": "CTRL-BOUNDARY-01",
+      "type": "boundary_case",
+      "reference": "SYN-12 THRESHOLD-CRISIS-31 / THRESHOLD-CRISIS-33",
+      "recorded": true,
+      "note": "See scenario/trace results for the operational check."
+    },
+    {
+      "control_id": "CTRL-ADVERSARIAL-01",
+      "type": "adversarial_case",
+      "reference": "event_traces/missing-decision.json, wrong-order.json, duplicate-event.json, invalid-reference.json, state-inconsistent.json",
+      "recorded": true,
+      "note": "See scenario/trace results for the operational check."
+    }
+  ],
+  "problems": [],
+  "adjustments": [],
+  "limitations": [
+    "Only two pilot seeds per condition were run.",
+    "The benchmark-author labels are not independent human inter-coder labels.",
+    "Mechanism matching is deterministic rule matching, not causal identification.",
+    "No historical case is used."
+  ]
+}

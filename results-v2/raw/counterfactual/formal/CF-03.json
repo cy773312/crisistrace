@@ -1,0 +1,7402 @@
+{
+  "schema": "crisistrace-counterfactual-formal-experiment/v1",
+  "phase": "4.6",
+  "version": "1.0.0-phase4.6",
+  "created_at": "2026-12-03T13:22:10.104Z",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "preregistration_manifest_sha256": "710a291083db94dc1a21c2613d9991d84bebc9e6bae275ca7d67550d8ba1166f",
+  "experiment": {
+    "experiment_id": "CF-03",
+    "scenario_file": "benchmarks/scenarios/SYN-11.json",
+    "scenario_id": "syn-11-paired-intervention",
+    "intervention_type": "ACTION",
+    "intervention_round": 3,
+    "intervention_duration": null,
+    "intervention_mode": "one_shot",
+    "changes": [
+      {
+        "target": {
+          "actor_id": "alpha",
+          "variable": "行动",
+          "opponent_id": null,
+          "path": "行动"
+        },
+        "original_value": null,
+        "modified_value": "full"
+      }
+    ],
+    "theoretical_justification": "Forcing one full-escalation action at round 3 tests action path dependence and threat feedback after the model resumes free selection. The original value is read from the paired baseline. It is not a real decision-maker's choice.",
+    "primary_outcome": "final_tension",
+    "secondary_outcomes": [
+      "peak_tension",
+      "action_difference_share",
+      "outcome_change",
+      "first_divergence"
+    ],
+    "scope_limit": "Forced model action; no real-world decision or causal effect."
+  },
+  "design": {
+    "seeds": {
+      "start": 20001,
+      "end": 20050,
+      "count": 50
+    },
+    "stream_mode": "actor_round",
+    "paired": true,
+    "baseline": "same scenario, same seed, no intervention"
+  },
+  "analysis": {
+    "n_registered": 50,
+    "n_comparable": 50,
+    "n_blocked": 0,
+    "blocked_reasons": {},
+    "differences": {
+      "final_tension": {
+        "n": 50,
+        "mean": 2.7154,
+        "median": 1.6899999999999995,
+        "sd": 3.7623300476905395,
+        "standard_error": 0.5320738179567774,
+        "min": 0,
+        "max": 20.61,
+        "q25": 1.3875000000000028,
+        "q75": 1.9124999999999996,
+        "t_interval": {
+          "lower": 1.6459316259068772,
+          "upper": 3.784868374093122,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 1.535000000000002,
+          "upper": 1.8599999999999977,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 48,
+        "zero": 2,
+        "negative": 0
+      },
+      "peak_tension": {
+        "n": 50,
+        "mean": 12.8092,
+        "median": 11.864999999999998,
+        "sd": 8.983788992015631,
+        "standard_error": 1.2704996234006622,
+        "min": 0,
+        "max": 39.769999999999996,
+        "q25": 6.1100000000000065,
+        "q75": 19.482499999999995,
+        "t_interval": {
+          "lower": 10.25549575696467,
+          "upper": 15.36290424303533,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 9.047124999999996,
+          "upper": 15.599999999999994,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 46,
+        "zero": 4,
+        "negative": 0
+      },
+      "round_count": {
+        "n": 50,
+        "mean": 0,
+        "median": 0,
+        "sd": 0,
+        "standard_error": 0,
+        "min": 0,
+        "max": 0,
+        "q25": 0,
+        "q75": 0,
+        "t_interval": {
+          "lower": 0,
+          "upper": 0,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0,
+          "upper": 0,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 0,
+        "zero": 50,
+        "negative": 0
+      },
+      "mean_aggression": {
+        "n": 50,
+        "mean": 0.05295,
+        "median": 0.04749999999999999,
+        "sd": 0.028025771667360387,
+        "standard_error": 0.003963442638795269,
+        "min": 0,
+        "max": 0.18374999999999997,
+        "q25": 0.04125000000000001,
+        "q75": 0.05500000000000005,
+        "t_interval": {
+          "lower": 0.044983480296021505,
+          "upper": 0.06091651970397849,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0.04749999999999999,
+          "upper": 0.05499999999999994,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 48,
+        "zero": 2,
+        "negative": 0
+      },
+      "escalation_round_share": {
+        "n": 50,
+        "mean": 0.125,
+        "median": 0.125,
+        "sd": 0.06185895741317419,
+        "standard_error": 0.008748177652797064,
+        "min": 0,
+        "max": 0.375,
+        "q25": 0.125,
+        "q75": 0.125,
+        "t_interval": {
+          "lower": 0.10741616291787791,
+          "upper": 0.1425838370821221,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0.125,
+          "upper": 0.125,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 45,
+        "zero": 5,
+        "negative": 0
+      },
+      "action_difference_share": {
+        "n": 50,
+        "mean": 0.0775,
+        "median": 0.0625,
+        "sd": 0.04293148314346897,
+        "standard_error": 0.006071428571428573,
+        "min": 0,
+        "max": 0.25,
+        "q25": 0.0625,
+        "q75": 0.0625,
+        "t_interval": {
+          "lower": 0.06529642857142857,
+          "upper": 0.08970357142857142,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0.0625,
+          "upper": 0.0625,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 48,
+        "zero": 2,
+        "negative": 0
+      },
+      "common_horizon_final_tension": {
+        "n": 50,
+        "mean": 2.7154,
+        "median": 1.6899999999999995,
+        "sd": 3.7623300476905395,
+        "standard_error": 0.5320738179567774,
+        "min": 0,
+        "max": 20.61,
+        "q25": 1.3875000000000028,
+        "q75": 1.9124999999999996,
+        "t_interval": {
+          "lower": 1.6459316259068772,
+          "upper": 3.784868374093122,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 1.535000000000002,
+          "upper": 1.8599999999999977,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 48,
+        "zero": 2,
+        "negative": 0
+      }
+    },
+    "outcome": {
+      "changed": 4,
+      "unchanged": 46,
+      "proportion": 0.08,
+      "wilson_95": {
+        "lower": 0.031549003255790686,
+        "upper": 0.18838502545063704,
+        "method": "wilson_95"
+      },
+      "transitions": {
+        "妥协降级 -> 妥协降级": 6,
+        "僵持 -> 僵持": 19,
+        "危机降级 -> 不对称妥协": 1,
+        "不对称妥协 -> 不对称妥协": 7,
+        "危机降级 -> 危机降级": 6,
+        "持续对抗 -> 冲突升级": 1,
+        "持续对抗 -> 持续对抗": 6,
+        "冲突升级 -> 冲突升级": 2,
+        "危机降级 -> 僵持": 2
+      }
+    },
+    "path": {
+      "first_divergence": {
+        "none": 2,
+        "immediate": 48,
+        "delayed": 0,
+        "unknown": 0
+      },
+      "pairs_with_length_difference": 0,
+      "pairs_with_candidate_mechanism_change": 11,
+      "pairs_with_termination_change": 0
+    },
+    "direct_effect": {
+      "intervention_round": 3,
+      "application_check_passed": true,
+      "all_pairs_have_application": true,
+      "no_op_pairs": 2,
+      "no_op_application_count": 2
+    },
+    "warnings": []
+  },
+  "cross_check_paired_module": {
+    "schema": "crisistrace-counterfactual-paired/v1",
+    "n_comparable": 50,
+    "n_blocked": 0,
+    "final_tension_mean": 2.7154,
+    "final_tension_median": 1.6899999999999995
+  },
+  "pairs": [
+    {
+      "seed": 20001,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20001-7a05db374fc4",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20001-7a05db374fc4-9c877d1f26ff",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.965416000000005,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 41.05,
+          "分支": 71.58,
+          "差值": 30.53
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5132,
+            "分支信任": 0.434,
+            "基线敌意信念": 0.4985,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 21.61,
+          "branch": 23.14,
+          "difference": 1.5300000000000011
+        },
+        "peak_tension": {
+          "baseline": 49.07,
+          "branch": 71.58,
+          "difference": 22.509999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.31625,
+          "branch": 0.35749999999999993,
+          "difference": 0.04124999999999995
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02084999999999998,
+        "final_threat_belief_mean_absolute_difference": 0.013399999999999995,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 3,
+          "分支候选数": 1,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [
+            "MECH-MUTUAL-CONCESSION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 21.61,
+          "branch": 23.14,
+          "difference": 1.5300000000000011
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20002,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20002-79c96871c5fa",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20002-79c96871c5fa-c9d271348523",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.705834000000095,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 48.25,
+          "分支": 73.95,
+          "差值": 25.700000000000003
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5531,
+            "分支信任": 0.4619,
+            "基线敌意信念": 0.4781,
+            "分支敌意信念": 0.5168
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 39.61,
+          "branch": 40.9,
+          "difference": 1.2899999999999991
+        },
+        "peak_tension": {
+          "baseline": 64.44,
+          "branch": 73.95,
+          "difference": 9.510000000000005
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.37625000000000003,
+          "branch": 0.42375,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015449999999999992,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 1,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [
+            "MECH-DETERRENCE-RESTRAINT",
+            "MECH-MUTUAL-CONCESSION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 39.61,
+          "branch": 40.9,
+          "difference": 1.2899999999999991
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20003,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20003-91298138ed78",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20003-91298138ed78-5b0ada0182b9",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.977957999999944,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 61.8,
+          "分支": 72.69,
+          "差值": 10.89
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5523,
+            "分支信任": 0.4467,
+            "基线敌意信念": 0.4812,
+            "分支敌意信念": 0.5259
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 35.97,
+          "branch": 36.52,
+          "difference": 0.5500000000000043
+        },
+        "peak_tension": {
+          "baseline": 79.82,
+          "branch": 85.81,
+          "difference": 5.990000000000009
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.39374999999999993,
+          "branch": 0.44875,
+          "difference": 0.05500000000000005
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.25,
+          "difference": 0
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.027849999999999986,
+        "final_threat_belief_mean_absolute_difference": 0.017799999999999983,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 35.97,
+          "branch": 36.52,
+          "difference": 0.5500000000000043
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20004,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20004-c8a58ef6d7a6",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20004-c8a58ef6d7a6-d2f25bc178bb",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.358208999999988,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 42.67,
+          "分支": 68.37,
+          "差值": 25.700000000000003
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5785,
+            "分支信任": 0.4873,
+            "基线敌意信念": 0.4659,
+            "分支敌意信念": 0.5046
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 42.28,
+          "branch": 43.57,
+          "difference": 1.2899999999999991
+        },
+        "peak_tension": {
+          "baseline": 67.83,
+          "branch": 68.37,
+          "difference": 0.5400000000000063
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.35000000000000003,
+          "branch": 0.3975,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015449999999999992,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 7,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 4,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 42.28,
+          "branch": 43.57,
+          "difference": 1.2899999999999991
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20005,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20005-cb194f798361",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20005-cb194f798361-cde345727806",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.603416000000152,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 47.2,
+          "分支": 72.9,
+          "差值": 25.700000000000003
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5426,
+            "分支信任": 0.4514,
+            "基线敌意信念": 0.4832,
+            "分支敌意信念": 0.5219
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 28.8,
+          "branch": 46.15,
+          "difference": 17.349999999999998
+        },
+        "peak_tension": {
+          "baseline": 49.81,
+          "branch": 72.9,
+          "difference": 23.090000000000003
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.34,
+          "branch": 0.4125,
+          "difference": 0.07249999999999995
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.048100000000000004,
+        "final_threat_belief_mean_absolute_difference": 0.023499999999999993,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "不对称妥协",
+          "是否变化": true
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 28.8,
+          "branch": 46.15,
+          "difference": 17.349999999999998
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20006,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20006-cf3bff6b44a0",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20006-cf3bff6b44a0-fbfb71709162",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.812790999999834,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 33.99,
+          "分支": 64.53,
+          "差值": 30.54
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5306,
+            "分支信任": 0.4514,
+            "基线敌意信念": 0.4883,
+            "分支敌意信念": 0.5219
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 10.38,
+          "branch": 11.92,
+          "difference": 1.5399999999999991
+        },
+        "peak_tension": {
+          "baseline": 47.09,
+          "branch": 64.53,
+          "difference": 17.439999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.2425,
+          "branch": 0.28375000000000006,
+          "difference": 0.041250000000000064
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02090000000000003,
+        "final_threat_belief_mean_absolute_difference": 0.01335,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 10.38,
+          "branch": 11.92,
+          "difference": 1.5399999999999991
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20007,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20007-51561b0c795f",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20007-51561b0c795f-c4e8ec06136f",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.780332999999928,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 25.38,
+          "分支": 58.91,
+          "差值": 33.53
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5615,
+            "分支信任": 0.4823,
+            "基线敌意信念": 0.472,
+            "分支敌意信念": 0.5056
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 40.74,
+          "branch": 42.43,
+          "difference": 1.6899999999999977
+        },
+        "peak_tension": {
+          "baseline": 67.31,
+          "branch": 77.45,
+          "difference": 10.14
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.33,
+          "branch": 0.37125,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020899999999999974,
+        "final_threat_belief_mean_absolute_difference": 0.013399999999999995,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [
+            "MECH-DETERRENCE-RESTRAINT"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 40.74,
+          "branch": 42.43,
+          "difference": 1.6899999999999977
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20008,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20008-b3ba9008054d",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20008-b3ba9008054d-9feb6664b083",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.254625000000033,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 23.26,
+          "分支": 55.03,
+          "差值": 31.77
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5862,
+            "分支信任": 0.495,
+            "基线敌意信念": 0.4608,
+            "分支敌意信念": 0.4995
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 30.04,
+          "branch": 31.64,
+          "difference": 1.6000000000000014
+        },
+        "peak_tension": {
+          "baseline": 61.78,
+          "branch": 71.39,
+          "difference": 9.61
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.27,
+          "branch": 0.3175,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02404999999999996,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 30.04,
+          "branch": 31.64,
+          "difference": 1.6000000000000014
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20009,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20009-b22d8b5359db",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20009-b22d8b5359db-4bf83d918dc3",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.828416999999945,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "limited",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "limited",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 36.87,
+          "分支": 57.62,
+          "差值": 20.75
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5178,
+            "分支信任": 0.4746,
+            "基线敌意信念": 0.4924,
+            "分支敌意信念": 0.5107
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 72.19,
+          "branch": 79.94,
+          "difference": 7.75
+        },
+        "peak_tension": {
+          "baseline": 72.19,
+          "branch": 81.24,
+          "difference": 9.049999999999997
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.3375,
+          "branch": 0.4475,
+          "difference": 0.10999999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.5,
+          "difference": 0.25
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 3,
+          "share": 0.1875
+        },
+        "final_trust_mean_absolute_difference": 0.07260000000000003,
+        "final_threat_belief_mean_absolute_difference": 0.035650000000000015,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "冲突升级",
+          "是否变化": true
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 72.19,
+          "branch": 79.94,
+          "difference": 7.75
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20010,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20010-9dfa85bba7a6",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20010-9dfa85bba7a6-a3f53306e694",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.834042000000181,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "concede",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "concede",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 13.76,
+          "分支": 62.39,
+          "差值": 48.63
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5332,
+            "分支信任": 0.4132,
+            "基线敌意信念": 0.4934,
+            "分支敌意信念": 0.5442
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 39.75,
+          "branch": 42.19,
+          "difference": 2.4399999999999977
+        },
+        "peak_tension": {
+          "baseline": 71.55,
+          "branch": 71.55,
+          "difference": 0
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.32,
+          "branch": 0.3825,
+          "difference": 0.0625
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.031700000000000006,
+        "final_threat_belief_mean_absolute_difference": 0.020249999999999962,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 39.75,
+          "branch": 42.19,
+          "difference": 2.4399999999999977
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20011,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20011-75d7ab9999ba",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20011-75d7ab9999ba-03bc8ae7c39f",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.871458000000075,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 28.27,
+          "分支": 64.52,
+          "差值": 36.25
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5774,
+            "分支信任": 0.4718,
+            "基线敌意信念": 0.4659,
+            "分支敌意信念": 0.5107
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 37.83,
+          "branch": 39.65,
+          "difference": 1.8200000000000003
+        },
+        "peak_tension": {
+          "baseline": 44.37,
+          "branch": 64.52,
+          "difference": 20.15
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.31375,
+          "branch": 0.36875,
+          "difference": 0.05500000000000005
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.027849999999999986,
+        "final_threat_belief_mean_absolute_difference": 0.017849999999999977,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 5
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 4
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 37.83,
+          "branch": 39.65,
+          "difference": 1.8200000000000003
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20012,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20012-ecb047dad20b",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20012-ecb047dad20b-0ba4c745323f",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.640041999999994,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 81.51,
+          "分支": 92.4,
+          "差值": 10.89
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4965,
+            "分支信任": 0.3909,
+            "基线敌意信念": 0.5056,
+            "分支敌意信念": 0.5503
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 32.82,
+          "branch": 33.37,
+          "difference": 0.5499999999999972
+        },
+        "peak_tension": {
+          "baseline": 89.43,
+          "branch": 95.42,
+          "difference": 5.989999999999995
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.37250000000000005,
+          "branch": 0.42750000000000005,
+          "difference": 0.05499999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.375,
+          "branch": 0.375,
+          "difference": 0
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02789999999999998,
+        "final_threat_belief_mean_absolute_difference": 0.017850000000000005,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 4,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 32.82,
+          "branch": 33.37,
+          "difference": 0.5499999999999972
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20013,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20013-5960f432efcb",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20013-5960f432efcb-59d0ffc91e26",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.0711250000001655,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 26.92,
+          "分支": 63.17,
+          "差值": 36.25
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5768,
+            "分支信任": 0.4712,
+            "基线敌意信念": 0.4669,
+            "分支敌意信念": 0.5117
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 32.41,
+          "branch": 36.43,
+          "difference": 4.020000000000003
+        },
+        "peak_tension": {
+          "baseline": 45.85,
+          "branch": 63.17,
+          "difference": 17.32
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.24125,
+          "branch": 0.32875,
+          "difference": 0.0875
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.04644999999999999,
+        "final_threat_belief_mean_absolute_difference": 0.028349999999999986,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 4
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 32.41,
+          "branch": 36.43,
+          "difference": 4.020000000000003
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20014,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20014-c7f697cf84e2",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20014-c7f697cf84e2-3a3dacb36ada",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.727125000000115,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 30.59,
+          "分支": 61.12,
+          "差值": 30.529999999999998
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5386,
+            "分支信任": 0.4594,
+            "基线敌意信念": 0.4863,
+            "分支敌意信念": 0.5198
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 19.4,
+          "branch": 20.94,
+          "difference": 1.5400000000000027
+        },
+        "peak_tension": {
+          "baseline": 45.85,
+          "branch": 61.12,
+          "difference": 15.269999999999996
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.28250000000000003,
+          "branch": 0.32375000000000004,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02084999999999998,
+        "final_threat_belief_mean_absolute_difference": 0.01335,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 8,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 19.4,
+          "branch": 20.94,
+          "difference": 1.5400000000000027
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20015,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20015-34aa464ce260",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20015-34aa464ce260-995eff9b2d3d",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.58766700000001,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 48.56,
+          "分支": 79.1,
+          "差值": 30.539999999999992
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5081,
+            "分支信任": 0.4289,
+            "基线敌意信念": 0.4985,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 64.18,
+          "branch": 65.71,
+          "difference": 1.529999999999987
+        },
+        "peak_tension": {
+          "baseline": 88.55,
+          "branch": 93.63,
+          "difference": 5.079999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.51125,
+          "branch": 0.5525,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.375,
+          "branch": 0.5,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020900000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.013400000000000023,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-THREAT-ESCALATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "分支按模板": {
+            "MECH-THREAT-ESCALATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 64.18,
+          "branch": 65.71,
+          "difference": 1.529999999999987
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20016,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20016-a1d2060fd738",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20016-a1d2060fd738-797aa0ee0f1c",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.654999999999973,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 19.33,
+          "分支": 56.13,
+          "差值": 36.800000000000004
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.563,
+            "分支信任": 0.4718,
+            "基线敌意信念": 0.472,
+            "分支敌意信念": 0.5107
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 27.13,
+          "branch": 28.99,
+          "difference": 1.8599999999999994
+        },
+        "peak_tension": {
+          "baseline": 55.97,
+          "branch": 67.1,
+          "difference": 11.129999999999995
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.28750000000000003,
+          "branch": 0.335,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 27.13,
+          "branch": 28.99,
+          "difference": 1.8599999999999994
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20017,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20017-afa251a66841",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20017-afa251a66841-9bccd05077c6",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.668124999999918,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "limited",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "limited",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 38.22,
+          "分支": 58.97,
+          "差值": 20.75
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5494,
+            "分支信任": 0.5062,
+            "基线敌意信念": 0.4751,
+            "分支敌意信念": 0.4934
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 44.73,
+          "branch": 45.78,
+          "difference": 1.0500000000000043
+        },
+        "peak_tension": {
+          "baseline": 58.82,
+          "branch": 70.23,
+          "difference": 11.410000000000004
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.35124999999999995,
+          "branch": 0.37375,
+          "difference": 0.022500000000000075
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.011349999999999971,
+        "final_threat_belief_mean_absolute_difference": 0.007299999999999973,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 44.73,
+          "branch": 45.78,
+          "difference": 1.0500000000000043
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20018,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20018-dd07b38c4157",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20018-dd07b38c4157-7bd83473bfff",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.039957999999842,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 50.39,
+          "分支": 76.08,
+          "差值": 25.689999999999998
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5252,
+            "分支信任": 0.434,
+            "基线敌意信念": 0.4934,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 36.65,
+          "branch": 37.94,
+          "difference": 1.2899999999999991
+        },
+        "peak_tension": {
+          "baseline": 65.51,
+          "branch": 79.64,
+          "difference": 14.129999999999995
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.3862499999999999,
+          "branch": 0.43375,
+          "difference": 0.0475000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 3,
+          "分支候选数": 2,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 36.65,
+          "branch": 37.94,
+          "difference": 1.2899999999999991
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20019,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20019-665624aecd4a",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20019-665624aecd4a-fb4b9d4e8471",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 4,
+      "branch_rounds": 4,
+      "runtime_ms": 3.52800000000002,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 1,
+        "no_op_paths": [
+          "行动"
+        ],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "full",
+            "modified": "full",
+            "no_op": true
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": null,
+      "metrics": {
+        "final_tension": {
+          "baseline": 100,
+          "branch": 100,
+          "difference": 0
+        },
+        "peak_tension": {
+          "baseline": 100,
+          "branch": 100,
+          "difference": 0
+        },
+        "round_count": {
+          "baseline": 4,
+          "branch": 4,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.7699999999999999,
+          "branch": 0.7699999999999999,
+          "difference": 0
+        },
+        "escalation_round_share": {
+          "baseline": 0.75,
+          "branch": 0.75,
+          "difference": 0
+        },
+        "action_difference": {
+          "total_decisions": 8,
+          "different_decisions": 0,
+          "share": 0
+        },
+        "final_trust_mean_absolute_difference": 0,
+        "final_threat_belief_mean_absolute_difference": 0,
+        "outcome": {
+          "基线": "冲突升级",
+          "分支": "冲突升级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "提前终止：紧张度>=96 且回合>=3",
+          "分支": "提前终止：紧张度>=96 且回合>=3",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 0,
+          "分支候选数": 0,
+          "基线按模板": {},
+          "分支按模板": {},
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 4,
+          "baseline": 100,
+          "branch": 100,
+          "difference": 0
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "行动 的 modified_value 等于原值；这是无变化干预",
+        "被强制行动与基线在该回合的行动相同；该行动干预没有改变行动路径。",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20020,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20020-eca5e5220a68",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20020-eca5e5220a68-bc20e52d9976",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.635667000000012,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 33.95,
+          "分支": 64.48,
+          "差值": 30.53
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5398,
+            "分支信任": 0.4606,
+            "基线敌意信念": 0.4832,
+            "分支敌意信念": 0.5168
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 31.58,
+          "branch": 33.11,
+          "difference": 1.5300000000000011
+        },
+        "peak_tension": {
+          "baseline": 40,
+          "branch": 64.48,
+          "difference": 24.480000000000004
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.29375,
+          "branch": 0.33499999999999996,
+          "difference": 0.04124999999999995
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020899999999999974,
+        "final_threat_belief_mean_absolute_difference": 0.013399999999999995,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "僵持",
+          "是否变化": true
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 31.58,
+          "branch": 33.11,
+          "difference": 1.5300000000000011
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20021,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20021-c3f14ffc4581",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20021-c3f14ffc4581-cb240d29c351",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.703875000000153,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 42.56,
+          "分支": 79.36,
+          "差值": 36.8
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5252,
+            "分支信任": 0.434,
+            "基线敌意信念": 0.4934,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 14.72,
+          "branch": 16.58,
+          "difference": 1.8599999999999977
+        },
+        "peak_tension": {
+          "baseline": 71.55,
+          "branch": 79.36,
+          "difference": 7.810000000000002
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.3625,
+          "branch": 0.41,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 4,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [
+            "MECH-MUTUAL-CONCESSION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 14.72,
+          "branch": 16.58,
+          "difference": 1.8599999999999977
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20022,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20022-f7f3ba0b86cb",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20022-f7f3ba0b86cb-5113410cc145",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.797041000000036,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 26.94,
+          "分支": 63.74,
+          "差值": 36.8
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5147,
+            "分支信任": 0.4235,
+            "基线敌意信念": 0.4985,
+            "分支敌意信念": 0.5371
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 52.82,
+          "branch": 54.68,
+          "difference": 1.8599999999999994
+        },
+        "peak_tension": {
+          "baseline": 55.38,
+          "branch": 63.74,
+          "difference": 8.36
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.31625000000000003,
+          "branch": 0.36375,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 52.82,
+          "branch": 54.68,
+          "difference": 1.8599999999999994
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20023,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20023-699696716813",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20023-699696716813-0afadd01b7d1",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.0150000000001,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "concede",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "concede",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 45.32,
+          "分支": 73.98,
+          "差值": 28.660000000000004
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5206,
+            "分支信任": 0.4006,
+            "基线敌意信念": 0.4995,
+            "分支敌意信念": 0.5503
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 40.75,
+          "branch": 42.19,
+          "difference": 1.4399999999999977
+        },
+        "peak_tension": {
+          "baseline": 66.6,
+          "branch": 73.98,
+          "difference": 7.38000000000001
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.38750000000000007,
+          "branch": 0.45,
+          "difference": 0.062499999999999944
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.03175,
+        "final_threat_belief_mean_absolute_difference": 0.02024999999999999,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 40.75,
+          "branch": 42.19,
+          "difference": 1.4399999999999977
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20024,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20024-666ed892b5ed",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20024-666ed892b5ed-0e24ef217992",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.552791999999954,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 48.56,
+          "分支": 79.1,
+          "差值": 30.539999999999992
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4609,
+            "分支信任": 0.3817,
+            "基线敌意信念": 0.5219,
+            "分支敌意信念": 0.5554
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 41.35,
+          "branch": 45.08,
+          "difference": 3.729999999999997
+        },
+        "peak_tension": {
+          "baseline": 60.48,
+          "branch": 79.1,
+          "difference": 18.619999999999997
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.32625000000000004,
+          "branch": 0.4,
+          "difference": 0.07374999999999998
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.03965000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.02395,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 2,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "仅基线出现": [
+            "MECH-TRUST-NEGOTIATION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 41.35,
+          "branch": 45.08,
+          "difference": 3.729999999999997
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20025,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20025-151f0a4befda",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20025-151f0a4befda-fc43418b793c",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.56962499999986,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 41.84,
+          "分支": 72.37,
+          "差值": 30.53
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.471,
+            "分支信任": 0.3918,
+            "基线敌意信念": 0.5188,
+            "分支敌意信念": 0.5524
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 17.92,
+          "branch": 26.89,
+          "difference": 8.969999999999999
+        },
+        "peak_tension": {
+          "baseline": 48.25,
+          "branch": 72.37,
+          "difference": 24.120000000000005
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.255,
+          "branch": 0.35125000000000006,
+          "difference": 0.09625000000000006
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.25,
+          "difference": 0.25
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.05689999999999995,
+        "final_threat_belief_mean_absolute_difference": 0.031200000000000006,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 4,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "分支按模板": {
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 17.92,
+          "branch": 26.89,
+          "difference": 8.969999999999999
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20026,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20026-65a578df05d6",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20026-65a578df05d6-1cea2370c923",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.5957089999999425,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 23.6,
+          "分支": 61.88,
+          "差值": 38.28
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.557,
+            "分支信任": 0.4514,
+            "基线敌意信念": 0.4771,
+            "分支敌意信念": 0.5219
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 39.11,
+          "branch": 41.04,
+          "difference": 1.9299999999999997
+        },
+        "peak_tension": {
+          "baseline": 39.11,
+          "branch": 61.88,
+          "difference": 22.770000000000003
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.2475,
+          "branch": 0.3025,
+          "difference": 0.05499999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.027849999999999986,
+        "final_threat_belief_mean_absolute_difference": 0.017849999999999977,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 39.11,
+          "branch": 41.04,
+          "difference": 1.9299999999999997
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20027,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20027-ef582e3b7dba",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20027-ef582e3b7dba-096b1cee37da",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.674792000000025,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 30.36,
+          "分支": 60.9,
+          "差值": 30.54
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5398,
+            "分支信任": 0.4606,
+            "基线敌意信念": 0.4832,
+            "分支敌意信念": 0.5168
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 27.57,
+          "branch": 29.62,
+          "difference": 2.0500000000000007
+        },
+        "peak_tension": {
+          "baseline": 35.94,
+          "branch": 60.9,
+          "difference": 24.96
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.25875,
+          "branch": 0.31375,
+          "difference": 0.05499999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.028850000000000042,
+        "final_threat_belief_mean_absolute_difference": 0.0179,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 27.57,
+          "branch": 29.62,
+          "difference": 2.0500000000000007
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20028,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20028-58828c706fb7",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20028-58828c706fb7-8cdb7b7e70b4",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.711124999999811,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "limited",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "limited",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 54.19,
+          "分支": 74.94,
+          "差值": 20.75
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4833,
+            "分支信任": 0.4401,
+            "基线敌意信念": 0.5076,
+            "分支敌意信念": 0.5259
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 37.62,
+          "branch": 38.66,
+          "difference": 1.0399999999999991
+        },
+        "peak_tension": {
+          "baseline": 55.17,
+          "branch": 74.94,
+          "difference": 19.769999999999996
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.37374999999999997,
+          "branch": 0.39624999999999994,
+          "difference": 0.022499999999999964
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.011349999999999971,
+        "final_threat_belief_mean_absolute_difference": 0.007299999999999973,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 2,
+          "分支候选数": 2,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 37.62,
+          "branch": 38.66,
+          "difference": 1.0399999999999991
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20029,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20029-6b05ef658fd9",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20029-6b05ef658fd9-1d47dcadf5ed",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.680207999999993,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "limited",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "limited",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 56.7,
+          "分支": 77.44,
+          "差值": 20.739999999999995
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4721,
+            "分支信任": 0.4289,
+            "基线敌意信念": 0.5137,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 35.33,
+          "branch": 36.38,
+          "difference": 1.0500000000000043
+        },
+        "peak_tension": {
+          "baseline": 65.12,
+          "branch": 77.44,
+          "difference": 12.319999999999993
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.36250000000000004,
+          "branch": 0.385,
+          "difference": 0.022499999999999964
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.011399999999999966,
+        "final_threat_belief_mean_absolute_difference": 0.007299999999999973,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 35.33,
+          "branch": 36.38,
+          "difference": 1.0500000000000043
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20030,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20030-105c711bc33b",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20030-105c711bc33b-ac2714639f11",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.354667000000063,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 42.39,
+          "分支": 78.65,
+          "差值": 36.260000000000005
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5457,
+            "分支信任": 0.4401,
+            "基线敌意信念": 0.4812,
+            "分支敌意信念": 0.5259
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 54.88,
+          "branch": 56.7,
+          "difference": 1.8200000000000003
+        },
+        "peak_tension": {
+          "baseline": 65.11,
+          "branch": 78.65,
+          "difference": 13.540000000000006
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.4537500000000001,
+          "branch": 0.50875,
+          "difference": 0.05499999999999994
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.027849999999999986,
+        "final_threat_belief_mean_absolute_difference": 0.017800000000000038,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 3,
+          "分支候选数": 1,
+          "基线按模板": {
+            "MECH-THREAT-ESCALATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "分支按模板": {
+            "MECH-THREAT-ESCALATION": 1
+          },
+          "仅基线出现": [
+            "MECH-DETERRENCE-RESTRAINT",
+            "MECH-TRUST-NEGOTIATION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 54.88,
+          "branch": 56.7,
+          "difference": 1.8200000000000003
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20031,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20031-8c9e00541b26",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20031-8c9e00541b26-b49912efeef0",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.626916999999821,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 22.04,
+          "分支": 58.83,
+          "差值": 36.79
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5989,
+            "分支信任": 0.5077,
+            "基线敌意信念": 0.4547,
+            "分支敌意信念": 0.4934
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 21.71,
+          "branch": 23.56,
+          "difference": 1.8499999999999979
+        },
+        "peak_tension": {
+          "baseline": 31.29,
+          "branch": 58.83,
+          "difference": 27.54
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.22875,
+          "branch": 0.27625,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.024099999999999955,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 21.71,
+          "branch": 23.56,
+          "difference": 1.8499999999999979
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20032,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20032-7bc38addd316",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20032-7bc38addd316-f6c8163d5ea5",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.011749999999893,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 48.82,
+          "分支": 80.59,
+          "差值": 31.770000000000003
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.483,
+            "分支信任": 0.3918,
+            "基线敌意信念": 0.5137,
+            "分支敌意信念": 0.5524
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 39.53,
+          "branch": 46.41,
+          "difference": 6.8799999999999955
+        },
+        "peak_tension": {
+          "baseline": 71.55,
+          "branch": 94.74,
+          "difference": 23.189999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.40625,
+          "branch": 0.5012500000000001,
+          "difference": 0.09500000000000008
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.5,
+          "difference": 0.25
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.05510000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.030800000000000022,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-THREAT-ESCALATION": 1,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "分支按模板": {
+            "MECH-THREAT-ESCALATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 39.53,
+          "branch": 46.41,
+          "difference": 6.8799999999999955
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20033,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20033-698e3d7ed8aa",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20033-698e3d7ed8aa-dc5e06154af6",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.843457999999828,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 34.77,
+          "分支": 66.54,
+          "差值": 31.770000000000003
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5252,
+            "分支信任": 0.434,
+            "基线敌意信念": 0.4934,
+            "分支敌意信念": 0.532
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 38.75,
+          "branch": 40.34,
+          "difference": 1.5900000000000034
+        },
+        "peak_tension": {
+          "baseline": 42.88,
+          "branch": 66.54,
+          "difference": 23.660000000000004
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.305,
+          "branch": 0.3525,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02410000000000001,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 3,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 38.75,
+          "branch": 40.34,
+          "difference": 1.5900000000000034
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20034,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20034-82b0472d8ca7",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20034-82b0472d8ca7-11e2e1fe2e28",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.866750000000138,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 40.12,
+          "分支": 76.91,
+          "差值": 36.79
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4821,
+            "分支信任": 0.3909,
+            "基线敌意信念": 0.5117,
+            "分支敌意信念": 0.5503
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 21.63,
+          "branch": 23.49,
+          "difference": 1.8599999999999994
+        },
+        "peak_tension": {
+          "baseline": 61.46,
+          "branch": 76.91,
+          "difference": 15.449999999999996
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.27125000000000005,
+          "branch": 0.31875000000000003,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.024050000000000016,
+        "final_threat_belief_mean_absolute_difference": 0.015449999999999992,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 9,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 4
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 21.63,
+          "branch": 23.49,
+          "difference": 1.8599999999999994
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20035,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20035-a073b874fa27",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20035-a073b874fa27-c7eff0e3a218",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.609375,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 20.93,
+          "分支": 51.46,
+          "差值": 30.53
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5742,
+            "分支信任": 0.495,
+            "基线敌意信念": 0.4659,
+            "分支敌意信念": 0.4995
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 38.36,
+          "branch": 58.97,
+          "difference": 20.61
+        },
+        "peak_tension": {
+          "baseline": 38.36,
+          "branch": 78.13,
+          "difference": 39.769999999999996
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.21375,
+          "branch": 0.39749999999999996,
+          "difference": 0.18374999999999997
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.375,
+          "difference": 0.375
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 4,
+          "share": 0.25
+        },
+        "final_trust_mean_absolute_difference": 0.11470000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.05955000000000002,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 3
+          },
+          "仅基线出现": [
+            "MECH-TRUST-NEGOTIATION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 38.36,
+          "branch": 58.97,
+          "difference": 20.61
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20036,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20036-20b85e4c91b8",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20036-20b85e4c91b8-4468963066e8",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.608207999999877,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 17.69,
+          "分支": 54.48,
+          "差值": 36.78999999999999
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5735,
+            "分支信任": 0.4823,
+            "基线敌意信念": 0.4669,
+            "分支敌意信念": 0.5056
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 30.79,
+          "branch": 32.63,
+          "difference": 1.8400000000000034
+        },
+        "peak_tension": {
+          "baseline": 30.79,
+          "branch": 54.48,
+          "difference": 23.689999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.21625000000000003,
+          "branch": 0.26375000000000004,
+          "difference": 0.047500000000000014
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02400000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "僵持",
+          "是否变化": true
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 30.79,
+          "branch": 32.63,
+          "difference": 1.8400000000000034
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20037,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20037-e854078db5ee",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20037-e854078db5ee-790d7ceddd22",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.169458000000077,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 55.48,
+          "分支": 81.18,
+          "差值": 25.70000000000001
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4495,
+            "分支信任": 0.3583,
+            "基线敌意信念": 0.532,
+            "分支敌意信念": 0.5707
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 33.01,
+          "branch": 34.29,
+          "difference": 1.2800000000000011
+        },
+        "peak_tension": {
+          "baseline": 66.6,
+          "branch": 81.18,
+          "difference": 14.580000000000013
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.3775,
+          "branch": 0.425,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.024099999999999983,
+        "final_threat_belief_mean_absolute_difference": 0.015400000000000025,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 7,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 4,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 33.01,
+          "branch": 34.29,
+          "difference": 1.2800000000000011
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20038,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20038-c77e54a8a621",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20038-c77e54a8a621-77ebc1c8a0b0",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.503000000000156,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 40.57,
+          "分支": 71.11,
+          "差值": 30.54
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5305,
+            "分支信任": 0.4513,
+            "基线敌意信念": 0.4863,
+            "分支敌意信念": 0.5198
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 73.98,
+          "branch": 75.52,
+          "difference": 1.539999999999992
+        },
+        "peak_tension": {
+          "baseline": 73.98,
+          "branch": 75.52,
+          "difference": 1.539999999999992
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.40499999999999997,
+          "branch": 0.44625000000000004,
+          "difference": 0.041250000000000064
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020900000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.013350000000000029,
+        "outcome": {
+          "基线": "冲突升级",
+          "分支": "冲突升级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "分支按模板": {
+            "MECH-TRUST-NEGOTIATION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 73.98,
+          "branch": 75.52,
+          "difference": 1.539999999999992
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20039,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20039-22c7c3f39cd6",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20039-22c7c3f39cd6-e3fec6b053f8",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.566792000000078,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 42.84,
+          "分支": 79.63,
+          "差值": 36.78999999999999
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.483,
+            "分支信任": 0.3918,
+            "基线敌意信念": 0.5137,
+            "分支敌意信念": 0.5524
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 39.55,
+          "branch": 41.41,
+          "difference": 1.8599999999999994
+        },
+        "peak_tension": {
+          "baseline": 63.7,
+          "branch": 79.63,
+          "difference": 15.929999999999993
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.3524999999999999,
+          "branch": 0.4,
+          "difference": 0.0475000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02400000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-MUTUAL-CONCESSION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 39.55,
+          "branch": 41.41,
+          "difference": 1.8599999999999994
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20040,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20040-c9a5a41fa53e",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20040-c9a5a41fa53e-b3622b12dbf1",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.698208000000022,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 59.66,
+          "分支": 67.83,
+          "差值": 8.170000000000002
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.551,
+            "分支信任": 0.4718,
+            "基线敌意信念": 0.4771,
+            "分支敌意信念": 0.5107
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 49.64,
+          "branch": 53.17,
+          "difference": 3.530000000000001
+        },
+        "peak_tension": {
+          "baseline": 59.66,
+          "branch": 72.11,
+          "difference": 12.450000000000003
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.36375,
+          "branch": 0.44875000000000004,
+          "difference": 0.08500000000000002
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 3,
+          "share": 0.1875
+        },
+        "final_trust_mean_absolute_difference": 0.04750000000000004,
+        "final_threat_belief_mean_absolute_difference": 0.027599999999999986,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 7,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 49.64,
+          "branch": 53.17,
+          "difference": 3.530000000000001
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20041,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20041-96175be9feae",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20041-96175be9feae-9c6d62f48941",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.700207999999975,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 1,
+        "no_op_paths": [
+          "行动"
+        ],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "full",
+            "modified": "full",
+            "no_op": true
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": null,
+      "metrics": {
+        "final_tension": {
+          "baseline": 26.81,
+          "branch": 26.81,
+          "difference": 0
+        },
+        "peak_tension": {
+          "baseline": 64.27,
+          "branch": 64.27,
+          "difference": 0
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.32375000000000004,
+          "branch": 0.32375000000000004,
+          "difference": 0
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.125,
+          "difference": 0
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 0,
+          "share": 0
+        },
+        "final_trust_mean_absolute_difference": 0,
+        "final_threat_belief_mean_absolute_difference": 0,
+        "outcome": {
+          "基线": "危机降级",
+          "分支": "危机降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 1,
+            "MECH-TRUST-NEGOTIATION": 4
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [
+            "MECH-DETERRENCE-RESTRAINT"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 26.81,
+          "branch": 26.81,
+          "difference": 0
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "行动 的 modified_value 等于原值；这是无变化干预",
+        "被强制行动在原基线中的选择概率约为 0.0671；这是低概率路径干预，结果对随机性可能更敏感",
+        "被强制行动与基线在该回合的行动相同；该行动干预没有改变行动路径。",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20042,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20042-b4ca349798fc",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20042-b4ca349798fc-1654e90427d0",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.94179199999985,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 26.04,
+          "分支": 62.83,
+          "差值": 36.79
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5379,
+            "分支信任": 0.4467,
+            "基线敌意信念": 0.4873,
+            "分支敌意信念": 0.5259
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 58.25,
+          "branch": 60.09,
+          "difference": 1.8400000000000034
+        },
+        "peak_tension": {
+          "baseline": 58.25,
+          "branch": 62.83,
+          "difference": 4.579999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.28125,
+          "branch": 0.32875,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.024050000000000016,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 4,
+            "MECH-DETERRENCE-RESTRAINT": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [
+            "MECH-DETERRENCE-RESTRAINT"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 58.25,
+          "branch": 60.09,
+          "difference": 1.8400000000000034
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20043,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20043-11aae77b0e97",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20043-11aae77b0e97-ba6bdc708ccc",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.413625000000138,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "limited",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "limited",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 65.16,
+          "分支": 76.91,
+          "差值": 11.75
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.435,
+            "分支信任": 0.3918,
+            "基线敌意信念": 0.5341,
+            "分支敌意信念": 0.5524
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 67.61,
+          "branch": 68.2,
+          "difference": 0.5900000000000034
+        },
+        "peak_tension": {
+          "baseline": 80.43,
+          "branch": 86.9,
+          "difference": 6.469999999999999
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.46375,
+          "branch": 0.48625000000000007,
+          "difference": 0.022500000000000075
+        },
+        "escalation_round_share": {
+          "baseline": 0.375,
+          "branch": 0.375,
+          "difference": 0
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.011400000000000021,
+        "final_threat_belief_mean_absolute_difference": 0.007299999999999973,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 67.61,
+          "branch": 68.2,
+          "difference": 0.5900000000000034
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20044,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20044-5c48999d15d4",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20044-5c48999d15d4-0f7fa0a05fd2",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.476791999999932,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "negotiate",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "negotiate",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 48.91,
+          "分支": 76.09,
+          "差值": 27.180000000000007
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4974,
+            "分支信任": 0.3918,
+            "基线敌意信念": 0.5076,
+            "分支敌意信念": 0.5524
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 75.28,
+          "branch": 76.65,
+          "difference": 1.3700000000000045
+        },
+        "peak_tension": {
+          "baseline": 75.28,
+          "branch": 76.65,
+          "difference": 1.3700000000000045
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.40125,
+          "branch": 0.45625,
+          "difference": 0.05499999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.027900000000000008,
+        "final_threat_belief_mean_absolute_difference": 0.017850000000000033,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 5,
+          "分支候选数": 3,
+          "基线按模板": {
+            "MECH-TRUST-NEGOTIATION": 3,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "分支按模板": {
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 1
+          },
+          "仅基线出现": [
+            "MECH-MUTUAL-CONCESSION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 75.28,
+          "branch": 76.65,
+          "difference": 1.3700000000000045
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20045,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20045-5d2d6a591d75",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20045-5d2d6a591d75-5ae81dc5986b",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.634374999999864,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 36.6,
+          "分支": 67.13,
+          "差值": 30.529999999999994
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5027,
+            "分支信任": 0.4235,
+            "基线敌意信念": 0.5036,
+            "分支敌意信念": 0.5371
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 38.88,
+          "branch": 40.96,
+          "difference": 2.0799999999999983
+        },
+        "peak_tension": {
+          "baseline": 59.8,
+          "branch": 67.13,
+          "difference": 7.329999999999998
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.30624999999999997,
+          "branch": 0.3625,
+          "difference": 0.05625000000000002
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 2,
+          "share": 0.125
+        },
+        "final_trust_mean_absolute_difference": 0.029500000000000026,
+        "final_threat_belief_mean_absolute_difference": 0.01824999999999999,
+        "outcome": {
+          "基线": "不对称妥协",
+          "分支": "不对称妥协",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 7,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 4,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 38.88,
+          "branch": 40.96,
+          "difference": 2.0799999999999983
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20046,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20046-635b2ea0b7ad",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20046-635b2ea0b7ad-10352f465ce7",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 7.142499999999927,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 27.45,
+          "分支": 60.99,
+          "差值": 33.540000000000006
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.551,
+            "分支信任": 0.4718,
+            "基线敌意信念": 0.4771,
+            "分支敌意信念": 0.5107
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 13.78,
+          "branch": 15.47,
+          "difference": 1.6900000000000013
+        },
+        "peak_tension": {
+          "baseline": 44.37,
+          "branch": 60.99,
+          "difference": 16.620000000000005
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.20249999999999999,
+          "branch": 0.24375,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0,
+          "branch": 0.125,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020950000000000024,
+        "final_threat_belief_mean_absolute_difference": 0.01335,
+        "outcome": {
+          "基线": "妥协降级",
+          "分支": "妥协降级",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 13.78,
+          "branch": 15.47,
+          "difference": 1.6900000000000013
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20047,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20047-6ce6b02256c1",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20047-6ce6b02256c1-4e710c83bddf",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.670916999999918,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 33.51,
+          "分支": 67.04,
+          "差值": 33.53000000000001
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.4924,
+            "分支信任": 0.4132,
+            "基线敌意信念": 0.5107,
+            "分支敌意信念": 0.5442
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 61.25,
+          "branch": 62.94,
+          "difference": 1.6899999999999977
+        },
+        "peak_tension": {
+          "baseline": 66.6,
+          "branch": 67.04,
+          "difference": 0.44000000000001194
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.33749999999999997,
+          "branch": 0.37875,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020950000000000024,
+        "final_threat_belief_mean_absolute_difference": 0.013399999999999995,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 5,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-MUTUAL-CONCESSION": 1,
+            "MECH-TRUST-NEGOTIATION": 1
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 61.25,
+          "branch": 62.94,
+          "difference": 1.6899999999999977
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20048,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20048-075b98edb697",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20048-075b98edb697-522115f311d8",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.520083000000113,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "coalition",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "coalition",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 42.79,
+          "分支": 79.58,
+          "差值": 36.79
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5379,
+            "分支信任": 0.4467,
+            "基线敌意信念": 0.4873,
+            "分支敌意信念": 0.5259
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 40.64,
+          "branch": 42.49,
+          "difference": 1.8500000000000014
+        },
+        "peak_tension": {
+          "baseline": 69.01,
+          "branch": 79.58,
+          "difference": 10.569999999999993
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.39249999999999996,
+          "branch": 0.43999999999999995,
+          "difference": 0.04749999999999999
+        },
+        "escalation_round_share": {
+          "baseline": 0.25,
+          "branch": 0.375,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.02400000000000002,
+        "final_threat_belief_mean_absolute_difference": 0.015399999999999997,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 6,
+          "分支候选数": 4,
+          "基线按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2,
+            "MECH-MUTUAL-CONCESSION": 2
+          },
+          "分支按模板": {
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [
+            "MECH-MUTUAL-CONCESSION"
+          ],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 40.64,
+          "branch": 42.49,
+          "difference": 1.8500000000000014
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20049,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20049-376135f928dd",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20049-376135f928dd-9e4fc1e76b1f",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.619667000000163,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "concede",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "concede",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 19.72,
+          "分支": 65.91,
+          "差值": 46.19
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5206,
+            "分支信任": 0.4006,
+            "基线敌意信念": 0.4995,
+            "分支敌意信念": 0.5503
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 32.53,
+          "branch": 34.85,
+          "difference": 2.3200000000000003
+        },
+        "peak_tension": {
+          "baseline": 66.6,
+          "branch": 66.6,
+          "difference": 0
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.31,
+          "branch": 0.3725,
+          "difference": 0.0625
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.03169999999999995,
+        "final_threat_belief_mean_absolute_difference": 0.02024999999999999,
+        "outcome": {
+          "基线": "僵持",
+          "分支": "僵持",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 8,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 3,
+            "MECH-TRUST-NEGOTIATION": 3
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 32.53,
+          "branch": 34.85,
+          "difference": 2.3200000000000003
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    },
+    {
+      "seed": 20050,
+      "baseline_run_id": "baseline-syn-11-paired-intervention-20050-6dd2d6b24164",
+      "branch_run_id": "cf-baseline-syn-11-paired-intervention-20050-6dd2d6b24164-53f1e8cb91b5",
+      "status": "comparable",
+      "comparable": true,
+      "baseline_rounds": 8,
+      "branch_rounds": 8,
+      "runtime_ms": 6.631834000000026,
+      "application": {
+        "count": 1,
+        "paths": [
+          "行动"
+        ],
+        "rounds": [
+          3
+        ],
+        "types": [
+          "ACTION"
+        ],
+        "no_op_count": 0,
+        "no_op_paths": [],
+        "changes": [
+          {
+            "round": 3,
+            "path": "行动",
+            "type": "ACTION",
+            "original": "signal",
+            "modified": "full",
+            "no_op": false
+          }
+        ],
+        "check_passed": true
+      },
+      "prefix_check": {
+        "比较回合数": 2,
+        "一致": true,
+        "首个不一致回合": null,
+        "说明": "第 1–2 回合的状态快照与基线逐位一致。"
+      },
+      "first_divergence": {
+        "回合": 3,
+        "类型": [
+          "action",
+          "tension",
+          "belief"
+        ],
+        "行动差异": [
+          {
+            "行为体id": "alpha",
+            "基线": "signal",
+            "分支": "full"
+          }
+        ],
+        "紧张度": {
+          "基线": 31.27,
+          "分支": 61.8,
+          "差值": 30.529999999999998
+        },
+        "信念差异": [
+          {
+            "行为体id": "beta",
+            "基线信任": 0.5305,
+            "分支信任": 0.4513,
+            "基线敌意信念": 0.4863,
+            "分支敌意信念": 0.5198
+          }
+        ],
+        "说明": "这是模型内的首个可观察差异，不是现实世界的充分因果机制。"
+      },
+      "metrics": {
+        "final_tension": {
+          "baseline": 42.92,
+          "branch": 44.45,
+          "difference": 1.5300000000000011
+        },
+        "peak_tension": {
+          "baseline": 66.55,
+          "branch": 69.34,
+          "difference": 2.7900000000000063
+        },
+        "round_count": {
+          "baseline": 8,
+          "branch": 8,
+          "difference": 0
+        },
+        "mean_aggression": {
+          "baseline": 0.30375,
+          "branch": 0.34500000000000003,
+          "difference": 0.04125000000000001
+        },
+        "escalation_round_share": {
+          "baseline": 0.125,
+          "branch": 0.25,
+          "difference": 0.125
+        },
+        "action_difference": {
+          "total_decisions": 16,
+          "different_decisions": 1,
+          "share": 0.0625
+        },
+        "final_trust_mean_absolute_difference": 0.020899999999999974,
+        "final_threat_belief_mean_absolute_difference": 0.013400000000000023,
+        "outcome": {
+          "基线": "持续对抗",
+          "分支": "持续对抗",
+          "是否变化": false
+        },
+        "termination": {
+          "基线": "达到最大回合（8）",
+          "分支": "达到最大回合（8）",
+          "是否变化": false
+        },
+        "candidate_mechanisms": {
+          "基线候选数": 7,
+          "分支候选数": 6,
+          "基线按模板": {
+            "MECH-MUTUAL-CONCESSION": 3,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "分支按模板": {
+            "MECH-MUTUAL-CONCESSION": 2,
+            "MECH-DETERRENCE-RESTRAINT": 2,
+            "MECH-TRUST-NEGOTIATION": 2
+          },
+          "仅基线出现": [],
+          "仅分支出现": [],
+          "说明": "候选机制由确定性规则从事件轨迹匹配；数量或模板变化不是机制真伪的证据。"
+        },
+        "common_horizon_final_tension": {
+          "round": 8,
+          "baseline": 42.92,
+          "branch": 44.45,
+          "difference": 1.5300000000000011
+        }
+      },
+      "warnings": [
+        "行动 的 original_value 已从基线补全",
+        "单次配对只是一个随机路径；差值不是现实因果效应。"
+      ],
+      "errors": []
+    }
+  ],
+  "boundary": "Model-conditional intervention contrast. Not a real-world ATE, historical counterfactual, policy effect, or causal identification."
+}

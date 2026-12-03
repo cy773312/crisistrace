@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you refer to this research software, please cite it as below. Citation does not grant a software license."
+title: "CrisisTrace: Operationalizing Epistemic Boundaries in Computational International Relations Research"
+abstract: >-
+  CrisisTrace is a browser-based research workbench for theory-driven crisis
+  analysis. It combines multi-agent simulation, decision provenance,
+  intervention-consistent replay, candidate mechanism extraction, and a
+  researcher-controlled Bayesian process-tracing evidence layer. It maintains
+  an explicit separation between simulated processes and empirical evidence.
+  The research core is licensed under Apache-2.0 (code) and CC BY 4.0 (original
+  documentation and data). It does not predict real-world crises or replace the
+  researcher's causal judgment.
+authors:
+  - family-names: "Yang"
+    given-names: "Chen"
+    alias: "陈扬"
+    affiliation: "School of International Relations, Sun Yat-sen University"
+# Version 2.0.0-prng. The repository is public; the Zenodo DOI is not yet minted.
+# Do not add a DOI until it actually exists.
+version: "2.0.0-prng"
+license: Apache-2.0
+repository-code: "https://github.com/cy773312/crisistrace"
+url: "https://github.com/cy773312/crisistrace"
+type: software
+keywords:
+  - international relations
+  - process tracing
+  - agent-based simulation
+  - Bayesian inference
+  - reproducibility
+  - research software

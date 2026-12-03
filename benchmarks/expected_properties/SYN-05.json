@@ -1,0 +1,50 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-05",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN05-P1",
+      "property": "Observation threat is the maximum Beta hostility belief over opponents.",
+      "assertion": "No separate threat-perception variable exists; threat is computed from the opponent-level Beta beliefs.",
+      "basis": "decision/context.js and agents/actorState.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN05-P2",
+      "property": "A feedback loop is possible, not guaranteed.",
+      "assertion": "High-aggression actions can increase hostility beliefs, which can raise the next observed threat.",
+      "basis": "belief update and score equations; stochastic actions may break the loop.",
+      "guaranteed": false
+    },
+    {
+      "id": "SYN05-P3",
+      "property": "No misperception is claimed.",
+      "assertion": "The model has no true intentions to misperceive; it only records perceived hostility from actions.",
+      "basis": "MECHANISM_EPISTEMIC_BOUNDARIES.md.",
+      "guaranteed": true
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-05-BASE-O1",
+      "hypothesis": "The loop may not activate if both actors sample low-aggression actions.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-05-BASE-O2",
+      "hypothesis": "The outcome label may be conflict escalation or sustained confrontation.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "crisistrace-counterfactual-preregistration-manifest/v1",
+  "version": "1.0.0-phase4.6",
+  "frozen_at": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "artifacts": [
+    {
+      "path": "experiments/counterfactual/PREREGISTRATION.md",
+      "role": "pre-registration text",
+      "sha256": "7c422623932e7c6325e1e6dbc8cbb2ad0926fa502fd84df4c88288ba676205a7"
+    },
+    {
+      "path": "experiments/counterfactual/interventions.json",
+      "role": "frozen intervention definitions",
+      "sha256": "03cab107bcdb5de009e8e88a78cb9c8362dcf418a0c8e3ae3b023dedd3f3f0cc"
+    },
+    {
+      "path": "benchmarks/BENCHMARK_MANIFEST.json",
+      "role": "Phase 4.3 frozen benchmark manifest",
+      "sha256": "cb73bd198efca5640f46d588e47999b0cf31f93f9b07252a6f04d2c35a59ffc4"
+    },
+    {
+      "path": "src/counterfactual/constants.js",
+      "role": "counterfactual interpretation constants",
+      "sha256": "39f5e025144457279dd9fa09ba313ec3f21c9dba1cd605b583c9240811c8448d"
+    },
+    {
+      "path": "src/counterfactual/baseline.js",
+      "role": "baseline implementation",
+      "sha256": "03895cf66391543ed996e8cb3a2efea3dd163a17ae7629e5ac81dfd4f9120ae7"
+    },
+    {
+      "path": "src/counterfactual/branch.js",
+      "role": "branch implementation",
+      "sha256": "0d8f8fe93dcbf69261082eb63ed937b1992a3ef209ec612d75ef4995e5f0990c"
+    },
+    {
+      "path": "src/counterfactual/compare.js",
+      "role": "comparison implementation",
+      "sha256": "cf4a1774550f0f804e40a24604e9441e9ef92d982c2ef9378ca3b983d9f75d8e"
+    },
+    {
+      "path": "src/counterfactual/paired.js",
+      "role": "paired implementation",
+      "sha256": "7d50516ddc06c635af62a73c756f19ce66a6cb52ee2f986e28e9b91046963e84"
+    },
+    {
+      "path": "src/logic/randomStreams.js",
+      "role": "random-stream design",
+      "sha256": "a2511085907b1c9eb7fafb36428334888a37f94133dd9700b40335434233dd0d"
+    }
+  ],
+  "manifest_sha256": "4f1f8eb34ec1f58296944e28287c6358ee0f09e99463bfc72c91ee916ad247c8"
+}

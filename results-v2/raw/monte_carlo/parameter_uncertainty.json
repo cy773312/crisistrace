@@ -1,0 +1,2327 @@
+{
+  "schema": "crisistrace-parameter-uncertainty/v1",
+  "phase": "4.7",
+  "created_at": "2026-12-03T13:13:06.039Z",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "scenario": {
+    "id": "SYN-05",
+    "file": "benchmarks/scenarios/SYN-05.json",
+    "scenario_id": "syn-05-threat-feedback"
+  },
+  "n_requested": 5000,
+  "base_seed": 50004,
+  "designs": {
+    "fixed": {
+      "schema": "crisistrace-sampling-design/v1",
+      "design_id": "design-82bb61354743329f",
+      "description": "All parameters fixed at scenario values.",
+      "sampling_strategy": "random",
+      "independence_assumption": null,
+      "independence_rationale": "",
+      "parameters": [
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.78,
+          "mean": 0.78,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.55,
+          "mean": 0.55,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.1,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "能力",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.7,
+          "mean": 0.7,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "立场",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 100,
+          "fixed_value": 82,
+          "mean": 82,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.72,
+          "mean": 0.72,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.5,
+          "mean": 0.5,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.1,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "能力",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.65,
+          "mean": 0.65,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "立场",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 100,
+          "fixed_value": 80,
+          "mean": 80,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        }
+      ],
+      "joint_distribution": null,
+      "correlation": null
+    },
+    "uniform": {
+      "schema": "crisistrace-sampling-design/v1",
+      "design_id": "design-4aa87bb1edb1635e",
+      "description": "Exploratory uniform ranges; not empirical distributions.",
+      "sampling_strategy": "random",
+      "independence_assumption": "assumed_independent",
+      "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+      "parameters": [
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.55,
+          "upper": 0.95,
+          "fixed_value": 0.78,
+          "mean": 0.78,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.3,
+          "upper": 0.8,
+          "fixed_value": 0.55,
+          "mean": 0.55,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.5,
+          "upper": 0.9,
+          "fixed_value": 0.72,
+          "mean": 0.72,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.25,
+          "upper": 0.75,
+          "fixed_value": 0.5,
+          "mean": 0.5,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "uniform",
+          "lower": 0.05,
+          "upper": 0.3,
+          "fixed_value": 0.1,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        }
+      ],
+      "joint_distribution": null,
+      "correlation": null
+    },
+    "beta": {
+      "schema": "crisistrace-sampling-design/v1",
+      "design_id": "design-c15d071678c45b2e",
+      "description": "Subjective Beta shapes; not empirical posteriors.",
+      "sampling_strategy": "random",
+      "independence_assumption": "assumed_independent",
+      "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+      "parameters": [
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "beta",
+          "lower": 0.55,
+          "upper": 0.95,
+          "fixed_value": 0.78,
+          "mean": 0.78,
+          "sd": null,
+          "alpha": 6,
+          "beta": 4
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "beta",
+          "lower": 0.3,
+          "upper": 0.8,
+          "fixed_value": 0.55,
+          "mean": 0.55,
+          "sd": null,
+          "alpha": 4,
+          "beta": 4
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "beta",
+          "lower": 0.5,
+          "upper": 0.9,
+          "fixed_value": 0.72,
+          "mean": 0.72,
+          "sd": null,
+          "alpha": 5,
+          "beta": 4
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "beta",
+          "lower": 0.25,
+          "upper": 0.75,
+          "fixed_value": 0.5,
+          "mean": 0.5,
+          "sd": null,
+          "alpha": 3,
+          "beta": 4
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "beta",
+          "lower": 0.05,
+          "upper": 0.3,
+          "fixed_value": 0.1,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": 2,
+          "beta": 5
+        }
+      ],
+      "joint_distribution": null,
+      "correlation": null
+    },
+    "discrete": {
+      "schema": "crisistrace-sampling-design/v1",
+      "design_id": "design-b598d13cdf8fc6e2",
+      "description": "Three discrete profiles; weights are exploratory, not empirical.",
+      "sampling_strategy": "random",
+      "independence_assumption": "joint_distribution",
+      "independence_rationale": "The profiles are joint configurations, not independent margins.",
+      "parameters": [
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.58,
+          "mean": 0.78,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.35,
+          "mean": 0.55,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.55,
+          "mean": 0.72,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.3,
+          "mean": 0.5,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "fixed",
+          "lower": 0,
+          "upper": 1,
+          "fixed_value": 0.05,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        }
+      ],
+      "joint_distribution": {
+        "type": "discrete",
+        "scenarios": [
+          {
+            "scenario_id": "low",
+            "label": "Low resolve / low trust",
+            "weight": 0.25,
+            "values": [
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.58
+              },
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.35
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.55
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.3
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "初始信任",
+                "value": 0.05
+              }
+            ]
+          },
+          {
+            "scenario_id": "central",
+            "label": "Scenario central values",
+            "weight": 0.5,
+            "values": [
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.78
+              },
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.55
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.72
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.5
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "初始信任",
+                "value": 0.1
+              }
+            ]
+          },
+          {
+            "scenario_id": "high",
+            "label": "High resolve / high risk tolerance",
+            "weight": 0.25,
+            "values": [
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.92
+              },
+              {
+                "actor_id": "alpha",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.75
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "决心",
+                "value": 0.88
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "风险容忍",
+                "value": 0.7
+              },
+              {
+                "actor_id": "beta",
+                "scope": "actor",
+                "name": "初始信任",
+                "value": 0.25
+              }
+            ]
+          }
+        ],
+        "错误": []
+      },
+      "correlation": null
+    }
+  },
+  "runs": {
+    "fixed": {
+      "ok": true,
+      "schema": "crisistrace-monte-carlo/v1",
+      "design": {
+        "schema": "crisistrace-sampling-design/v1",
+        "design_id": "design-82bb61354743329f",
+        "description": "All parameters fixed at scenario values.",
+        "sampling_strategy": "random",
+        "independence_assumption": null,
+        "independence_rationale": "",
+        "parameters": [
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.78,
+            "mean": 0.78,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.55,
+            "mean": 0.55,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "初始信任",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.1,
+            "mean": 0.1,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "能力",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.7,
+            "mean": 0.7,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "立场",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 100,
+            "fixed_value": 82,
+            "mean": 82,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.72,
+            "mean": 0.72,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.5,
+            "mean": 0.5,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.1,
+            "mean": 0.1,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "能力",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.65,
+            "mean": 0.65,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "立场",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 100,
+            "fixed_value": 80,
+            "mean": 80,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          }
+        ],
+        "joint_distribution": null,
+        "correlation": null
+      },
+      "n": 5000,
+      "seed": 50004,
+      "sampling_strategy": "random",
+      "固定模拟种子": false,
+      "model_options": {},
+      "statistics": {
+        "n": 5000,
+        "结局分布": [
+          {
+            "标签": "冲突升级",
+            "次数": 2180,
+            "频率": 0.436
+          },
+          {
+            "标签": "僵持",
+            "次数": 1568,
+            "频率": 0.3136
+          },
+          {
+            "标签": "不对称妥协",
+            "次数": 450,
+            "频率": 0.09
+          },
+          {
+            "标签": "持续对抗",
+            "次数": 336,
+            "频率": 0.0672
+          },
+          {
+            "标签": "妥协降级",
+            "次数": 311,
+            "频率": 0.0622
+          },
+          {
+            "标签": "危机降级",
+            "次数": 155,
+            "频率": 0.031
+          }
+        ],
+        "模拟升级频率": {
+          "count": 2180,
+          "n": 5000,
+          "proportion": 0.436,
+          "monte_carlo_standard_error": 0.007012902394871898,
+          "wilson_95": {
+            "下限": 0.42230903553072013,
+            "上限": 0.44978923392689024
+          },
+          "low_frequency_warning": null
+        },
+        "最终紧张度": {
+          "n": 5000,
+          "mean": 68.69086999999988,
+          "median": 69.39500000000001,
+          "sd": 24.97168666970912,
+          "min": 0,
+          "max": 100,
+          "q025": 22.3375,
+          "q05": 27.458000000000002,
+          "q25": 48.2325,
+          "q75": 96.3425,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3531529796363406,
+          "mean_ci95": {
+            "下限": 67.99869015991266,
+            "上限": 69.3830498400871,
+            "方法": "normal_approximation"
+          }
+        },
+        "峰值紧张度": {
+          "n": 5000,
+          "mean": 88.78634799999959,
+          "median": 90.11,
+          "sd": 9.631983139662124,
+          "min": 32.67,
+          "max": 100,
+          "q025": 65.30850000000001,
+          "q05": 70.53,
+          "q25": 82.9975,
+          "q75": 96.65,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.1362168118865916,
+          "mean_ci95": {
+            "下限": 88.51936304870188,
+            "上限": 89.0533329512973,
+            "方法": "normal_approximation"
+          }
+        },
+        "回合数": {
+          "n": 5000,
+          "mean": 8.769,
+          "median": 10,
+          "sd": 2.3300482452012514,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 9,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03295185829347241,
+          "mean_ci95": {
+            "下限": 8.704414357744794,
+            "上限": 8.833585642255207,
+            "方法": "normal_approximation"
+          }
+        },
+        "升级回合比例": {
+          "n": 5000,
+          "mean": 0.4883684126984172,
+          "median": 0.4,
+          "sd": 0.23934509555756234,
+          "min": 0,
+          "max": 1,
+          "q025": 0.1,
+          "q05": 0.2,
+          "q25": 0.3,
+          "q75": 0.6,
+          "q95": 1,
+          "q975": 1,
+          "standard_error": 0.0033848508022498907,
+          "mean_ci95": {
+            "下限": 0.4817341051260074,
+            "上限": 0.495002720270827,
+            "方法": "normal_approximation"
+          }
+        },
+        "中位最终紧张度": {
+          "n": 5000,
+          "median": 69.39500000000001,
+          "q025": 22.3375,
+          "q975": 100,
+          "standard_error": 0.6960518099569085,
+          "bootstrap_95": {
+            "下限": 67.84475,
+            "上限": 70.68812500000001,
+            "标准误": 0.6960518099569085,
+            "迭代": 500,
+            "种子": 20261030,
+            "方法": "percentile_bootstrap",
+            "错误": null
+          }
+        },
+        "统计对象": "统计对象是“当前模型 + 当前参数抽样设计 + 当前种子安排”下的重复运行集合，不是现实危机总体。",
+        "区间说明": "均值区间使用 t/正态近似；模拟升级频率使用 Wilson 区间；中位数区间使用百分位自举。它们都只描述有限次模型内重复的抽样误差，不是现实事件概率的置信区间。",
+        "警告": []
+      },
+      "performance": {
+        "wall_time_ms": 1869.98,
+        "heap_used_bytes": 24471776
+      },
+      "warnings": [
+        "Seed-domain collision: 1 simulation seed(s) equal a parameter seed (first: simulation #140, seed 14607335). Treat the two streams as not independent for this n."
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ],
+      "simulation_count": 5000,
+      "first_simulations": [
+        {
+          "序号": 1,
+          "参数种子": 1050007,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 50004,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.78
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.55
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.7
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "立场",
+              "value": 82
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.72
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.65
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "立场",
+              "value": 80
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 96.11,
+          "峰值紧张度": 96.11,
+          "回合数": 3,
+          "升级回合比例": 0.6666666666666666
+        },
+        {
+          "序号": 2,
+          "参数种子": 1057926,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 154733,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.78
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.55
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.7
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "立场",
+              "value": 82
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.72
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.65
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "立场",
+              "value": 80
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 71.31,
+          "峰值紧张度": 73.55,
+          "回合数": 10,
+          "升级回合比例": 0.2
+        },
+        {
+          "序号": 3,
+          "参数种子": 1065845,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 259462,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.78
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.55
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.7
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "立场",
+              "value": 82
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.72
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "能力",
+              "value": 0.65
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "立场",
+              "value": 80
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 91.5,
+          "峰值紧张度": 94.51,
+          "回合数": 10,
+          "升级回合比例": 0.5
+        }
+      ],
+      "simulation_fields_note": "Per-run rows are omitted from the raw archive; the design, seed schedule, and n deterministically reproduce them."
+    },
+    "uniform": {
+      "ok": true,
+      "schema": "crisistrace-monte-carlo/v1",
+      "design": {
+        "schema": "crisistrace-sampling-design/v1",
+        "design_id": "design-4aa87bb1edb1635e",
+        "description": "Exploratory uniform ranges; not empirical distributions.",
+        "sampling_strategy": "random",
+        "independence_assumption": "assumed_independent",
+        "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+        "parameters": [
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "uniform",
+            "lower": 0.55,
+            "upper": 0.95,
+            "fixed_value": 0.78,
+            "mean": 0.78,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "uniform",
+            "lower": 0.3,
+            "upper": 0.8,
+            "fixed_value": 0.55,
+            "mean": 0.55,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "uniform",
+            "lower": 0.5,
+            "upper": 0.9,
+            "fixed_value": 0.72,
+            "mean": 0.72,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "uniform",
+            "lower": 0.25,
+            "upper": 0.75,
+            "fixed_value": 0.5,
+            "mean": 0.5,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "distribution": "uniform",
+            "lower": 0.05,
+            "upper": 0.3,
+            "fixed_value": 0.1,
+            "mean": 0.1,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          }
+        ],
+        "joint_distribution": null,
+        "correlation": null
+      },
+      "n": 5000,
+      "seed": 50004,
+      "sampling_strategy": "random",
+      "固定模拟种子": false,
+      "model_options": {},
+      "statistics": {
+        "n": 5000,
+        "结局分布": [
+          {
+            "标签": "冲突升级",
+            "次数": 2184,
+            "频率": 0.4368
+          },
+          {
+            "标签": "僵持",
+            "次数": 1456,
+            "频率": 0.2912
+          },
+          {
+            "标签": "不对称妥协",
+            "次数": 427,
+            "频率": 0.0854
+          },
+          {
+            "标签": "持续对抗",
+            "次数": 394,
+            "频率": 0.0788
+          },
+          {
+            "标签": "妥协降级",
+            "次数": 334,
+            "频率": 0.0668
+          },
+          {
+            "标签": "危机降级",
+            "次数": 205,
+            "频率": 0.041
+          }
+        ],
+        "模拟升级频率": {
+          "count": 2184,
+          "n": 5000,
+          "proportion": 0.4368,
+          "monte_carlo_standard_error": 0.007014353284515972,
+          "wilson_95": {
+            "下限": 0.42310558089505323,
+            "上限": 0.45059146019433716
+          },
+          "low_frequency_warning": null
+        },
+        "最终紧张度": {
+          "n": 5000,
+          "mean": 68.16188799999995,
+          "median": 69.025,
+          "sd": 26.029207852098118,
+          "min": 3.71,
+          "max": 100,
+          "q025": 20.60975,
+          "q05": 25.625999999999998,
+          "q25": 46.3275,
+          "q75": 96.6725,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.36810858762265414,
+          "mean_ci95": {
+            "下限": 67.44039516825954,
+            "上限": 68.88338083174035,
+            "方法": "normal_approximation"
+          }
+        },
+        "峰值紧张度": {
+          "n": 5000,
+          "mean": 87.9264719999995,
+          "median": 89.79,
+          "sd": 10.81318603704152,
+          "min": 32.67,
+          "max": 100,
+          "q025": 60.84,
+          "q05": 66.3785,
+          "q25": 81.58,
+          "q75": 96.94,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.15292154346047498,
+          "mean_ci95": {
+            "下限": 87.62674577481698,
+            "上限": 88.22619822518203,
+            "方法": "normal_approximation"
+          }
+        },
+        "回合数": {
+          "n": 5000,
+          "mean": 8.6938,
+          "median": 10,
+          "sd": 2.3849484597850563,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 9,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03372826457388851,
+          "mean_ci95": {
+            "下限": 8.627692601435179,
+            "上限": 8.75990739856482,
+            "方法": "normal_approximation"
+          }
+        },
+        "升级回合比例": {
+          "n": 5000,
+          "mean": 0.4804203968253997,
+          "median": 0.4,
+          "sd": 0.2541337959429547,
+          "min": 0,
+          "max": 1,
+          "q025": 0.1,
+          "q05": 0.1,
+          "q25": 0.3,
+          "q75": 0.60625,
+          "q95": 1,
+          "q975": 1,
+          "standard_error": 0.0035939946087988318,
+          "mean_ci95": {
+            "下限": 0.473376167392154,
+            "上限": 0.48746462625864545,
+            "方法": "normal_approximation"
+          }
+        },
+        "中位最终紧张度": {
+          "n": 5000,
+          "median": 69.025,
+          "q025": 20.60975,
+          "q975": 100,
+          "standard_error": 0.7266550986298312,
+          "bootstrap_95": {
+            "下限": 67.445,
+            "上限": 70.407625,
+            "标准误": 0.7266550986298312,
+            "迭代": 500,
+            "种子": 20261030,
+            "方法": "percentile_bootstrap",
+            "错误": null
+          }
+        },
+        "统计对象": "统计对象是“当前模型 + 当前参数抽样设计 + 当前种子安排”下的重复运行集合，不是现实危机总体。",
+        "区间说明": "均值区间使用 t/正态近似；模拟升级频率使用 Wilson 区间；中位数区间使用百分位自举。它们都只描述有限次模型内重复的抽样误差，不是现实事件概率的置信区间。",
+        "警告": []
+      },
+      "performance": {
+        "wall_time_ms": 1767.51,
+        "heap_used_bytes": 46734928
+      },
+      "warnings": [
+        "Seed-domain collision: 1 simulation seed(s) equal a parameter seed (first: simulation #140, seed 14607335). Treat the two streams as not independent for this n."
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ],
+      "simulation_count": 5000,
+      "first_simulations": [
+        {
+          "序号": 1,
+          "参数种子": 1050007,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 50004,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.5962632345966995
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5782786346506328
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.5935602141544223
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5129209844162688
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.27555108758388086
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 96.11,
+          "峰值紧张度": 96.11,
+          "回合数": 3,
+          "升级回合比例": 0.6666666666666666
+        },
+        {
+          "序号": 2,
+          "参数种子": 1057926,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 154733,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.7483844496309757
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.6450975734740496
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.5034781415946782
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.7204766132635996
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.0960436916910112
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 76.4,
+          "峰值紧张度": 76.4,
+          "回合数": 10,
+          "升级回合比例": 0.4
+        },
+        {
+          "序号": 3,
+          "参数种子": 1065845,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 259462,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.8633123783394694
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.7946759149897844
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.7426730748265982
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.2818054612725973
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.25303719968069344
+            }
+          ],
+          "结局": "不对称妥协",
+          "最终紧张度": 77.76,
+          "峰值紧张度": 80.35,
+          "回合数": 10,
+          "升级回合比例": 0.4
+        }
+      ],
+      "simulation_fields_note": "Per-run rows are omitted from the raw archive; the design, seed schedule, and n deterministically reproduce them."
+    },
+    "beta": {
+      "ok": true,
+      "schema": "crisistrace-monte-carlo/v1",
+      "design": {
+        "schema": "crisistrace-sampling-design/v1",
+        "design_id": "design-c15d071678c45b2e",
+        "description": "Subjective Beta shapes; not empirical posteriors.",
+        "sampling_strategy": "random",
+        "independence_assumption": "assumed_independent",
+        "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+        "parameters": [
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "beta",
+            "lower": 0.55,
+            "upper": 0.95,
+            "fixed_value": 0.78,
+            "mean": 0.78,
+            "sd": null,
+            "alpha": 6,
+            "beta": 4
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "beta",
+            "lower": 0.3,
+            "upper": 0.8,
+            "fixed_value": 0.55,
+            "mean": 0.55,
+            "sd": null,
+            "alpha": 4,
+            "beta": 4
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "beta",
+            "lower": 0.5,
+            "upper": 0.9,
+            "fixed_value": 0.72,
+            "mean": 0.72,
+            "sd": null,
+            "alpha": 5,
+            "beta": 4
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "beta",
+            "lower": 0.25,
+            "upper": 0.75,
+            "fixed_value": 0.5,
+            "mean": 0.5,
+            "sd": null,
+            "alpha": 3,
+            "beta": 4
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "distribution": "beta",
+            "lower": 0.05,
+            "upper": 0.3,
+            "fixed_value": 0.1,
+            "mean": 0.1,
+            "sd": null,
+            "alpha": 2,
+            "beta": 5
+          }
+        ],
+        "joint_distribution": null,
+        "correlation": null
+      },
+      "n": 5000,
+      "seed": 50004,
+      "sampling_strategy": "random",
+      "固定模拟种子": false,
+      "model_options": {},
+      "statistics": {
+        "n": 5000,
+        "结局分布": [
+          {
+            "标签": "冲突升级",
+            "次数": 2035,
+            "频率": 0.407
+          },
+          {
+            "标签": "僵持",
+            "次数": 1589,
+            "频率": 0.3178
+          },
+          {
+            "标签": "不对称妥协",
+            "次数": 470,
+            "频率": 0.094
+          },
+          {
+            "标签": "持续对抗",
+            "次数": 385,
+            "频率": 0.077
+          },
+          {
+            "标签": "妥协降级",
+            "次数": 337,
+            "频率": 0.0674
+          },
+          {
+            "标签": "危机降级",
+            "次数": 184,
+            "频率": 0.0368
+          }
+        ],
+        "模拟升级频率": {
+          "count": 2035,
+          "n": 5000,
+          "proportion": 0.407,
+          "monte_carlo_standard_error": 0.00694767587039004,
+          "wilson_95": {
+            "下限": 0.39345899521209593,
+            "上限": 0.42068380259349414
+          },
+          "low_frequency_warning": null
+        },
+        "最终紧张度": {
+          "n": 5000,
+          "mean": 67.06829199999974,
+          "median": 66.89500000000001,
+          "sd": 25.255115851210494,
+          "min": 0.06,
+          "max": 100,
+          "q025": 21.22975,
+          "q05": 26.6395,
+          "q25": 46.2475,
+          "q75": 96.12,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.35716127356085614,
+          "mean_ci95": {
+            "下限": 66.36825590382047,
+            "上限": 67.76832809617902,
+            "方法": "normal_approximation"
+          }
+        },
+        "峰值紧张度": {
+          "n": 5000,
+          "mean": 88.00532399999956,
+          "median": 89.75,
+          "sd": 10.114432589342028,
+          "min": 32.67,
+          "max": 100,
+          "q025": 62.9485,
+          "q05": 68.84549999999999,
+          "q25": 81.58,
+          "q75": 96.46,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.14303967743555918,
+          "mean_ci95": {
+            "下限": 87.72496623222587,
+            "上限": 88.28568176777326,
+            "方法": "normal_approximation"
+          }
+        },
+        "回合数": {
+          "n": 5000,
+          "mean": 8.8556,
+          "median": 10,
+          "sd": 2.2735396272084185,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 10,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03215270575390816,
+          "mean_ci95": {
+            "下限": 8.792580696722341,
+            "上限": 8.91861930327766,
+            "方法": "normal_approximation"
+          }
+        },
+        "升级回合比例": {
+          "n": 5000,
+          "mean": 0.47055658730159194,
+          "median": 0.4,
+          "sd": 0.24129508884822073,
+          "min": 0,
+          "max": 1,
+          "q025": 0.1,
+          "q05": 0.1,
+          "q25": 0.3,
+          "q75": 0.6,
+          "q95": 1,
+          "q975": 1,
+          "standard_error": 0.003412427871831747,
+          "mean_ci95": {
+            "下限": 0.4638682286728017,
+            "上限": 0.4772449459303822,
+            "方法": "normal_approximation"
+          }
+        },
+        "中位最终紧张度": {
+          "n": 5000,
+          "median": 66.89500000000001,
+          "q025": 21.22975,
+          "q975": 100,
+          "standard_error": 0.6776639261415559,
+          "bootstrap_95": {
+            "下限": 65.44487500000001,
+            "上限": 68.11525,
+            "标准误": 0.6776639261415559,
+            "迭代": 500,
+            "种子": 20261030,
+            "方法": "percentile_bootstrap",
+            "错误": null
+          }
+        },
+        "统计对象": "统计对象是“当前模型 + 当前参数抽样设计 + 当前种子安排”下的重复运行集合，不是现实危机总体。",
+        "区间说明": "均值区间使用 t/正态近似；模拟升级频率使用 Wilson 区间；中位数区间使用百分位自举。它们都只描述有限次模型内重复的抽样误差，不是现实事件概率的置信区间。",
+        "警告": []
+      },
+      "performance": {
+        "wall_time_ms": 1839.57,
+        "heap_used_bytes": 24098920
+      },
+      "warnings": [
+        "actor:alpha:决心 的 Beta 被线性缩放到 [0.55, 0.95]，不是截断 Beta",
+        "actor:alpha:风险容忍 的 Beta 被线性缩放到 [0.3, 0.8]，不是截断 Beta",
+        "actor:beta:决心 的 Beta 被线性缩放到 [0.5, 0.9]，不是截断 Beta",
+        "actor:beta:风险容忍 的 Beta 被线性缩放到 [0.25, 0.75]，不是截断 Beta",
+        "actor:beta:初始信任 的 Beta 被线性缩放到 [0.05, 0.3]，不是截断 Beta",
+        "Seed-domain collision: 1 simulation seed(s) equal a parameter seed (first: simulation #140, seed 14607335). Treat the two streams as not independent for this n."
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ],
+      "simulation_count": 5000,
+      "first_simulations": [
+        {
+          "序号": 1,
+          "参数种子": 1050007,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 50004,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.660082286553486
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.47084769085277733
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.8179017388196299
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.46792733366025663
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1745542100713944
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 96.11,
+          "峰值紧张度": 96.11,
+          "回合数": 3,
+          "升级回合比例": 0.6666666666666666
+        },
+        {
+          "序号": 2,
+          "参数种子": 1057926,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 154733,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.7674163179246999
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.4644592997014595
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.6670761081458774
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.4899719792198683
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.07103696230062186
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 71.31,
+          "峰值紧张度": 73.55,
+          "回合数": 10,
+          "升级回合比例": 0.2
+        },
+        {
+          "序号": 3,
+          "参数种子": 1065845,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 259462,
+          "参数情景": null,
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.777930732199339
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.4418460559636833
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.7306653090361689
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.500756274324444
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.18410004348931647
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 91.16,
+          "峰值紧张度": 91.16,
+          "回合数": 10,
+          "升级回合比例": 0.5
+        }
+      ],
+      "simulation_fields_note": "Per-run rows are omitted from the raw archive; the design, seed schedule, and n deterministically reproduce them."
+    },
+    "discrete": {
+      "ok": true,
+      "schema": "crisistrace-monte-carlo/v1",
+      "design": {
+        "schema": "crisistrace-sampling-design/v1",
+        "design_id": "design-b598d13cdf8fc6e2",
+        "description": "Three discrete profiles; weights are exploratory, not empirical.",
+        "sampling_strategy": "random",
+        "independence_assumption": "joint_distribution",
+        "independence_rationale": "The profiles are joint configurations, not independent margins.",
+        "parameters": [
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.58,
+            "mean": 0.78,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.35,
+            "mean": 0.55,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.55,
+            "mean": 0.72,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.3,
+            "mean": 0.5,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          },
+          {
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "distribution": "fixed",
+            "lower": 0,
+            "upper": 1,
+            "fixed_value": 0.05,
+            "mean": 0.1,
+            "sd": null,
+            "alpha": null,
+            "beta": null
+          }
+        ],
+        "joint_distribution": {
+          "type": "discrete",
+          "scenarios": [
+            {
+              "scenario_id": "low",
+              "label": "Low resolve / low trust",
+              "weight": 0.25,
+              "values": [
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.58
+                },
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.35
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.55
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.3
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "初始信任",
+                  "value": 0.05
+                }
+              ]
+            },
+            {
+              "scenario_id": "central",
+              "label": "Scenario central values",
+              "weight": 0.5,
+              "values": [
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.78
+                },
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.55
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.72
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.5
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "初始信任",
+                  "value": 0.1
+                }
+              ]
+            },
+            {
+              "scenario_id": "high",
+              "label": "High resolve / high risk tolerance",
+              "weight": 0.25,
+              "values": [
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.92
+                },
+                {
+                  "actor_id": "alpha",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.75
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "决心",
+                  "value": 0.88
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "风险容忍",
+                  "value": 0.7
+                },
+                {
+                  "actor_id": "beta",
+                  "scope": "actor",
+                  "name": "初始信任",
+                  "value": 0.25
+                }
+              ]
+            }
+          ],
+          "错误": []
+        },
+        "correlation": null
+      },
+      "n": 5000,
+      "seed": 50004,
+      "sampling_strategy": "random",
+      "固定模拟种子": false,
+      "model_options": {},
+      "statistics": {
+        "n": 5000,
+        "结局分布": [
+          {
+            "标签": "冲突升级",
+            "次数": 2303,
+            "频率": 0.4606
+          },
+          {
+            "标签": "僵持",
+            "次数": 1327,
+            "频率": 0.2654
+          },
+          {
+            "标签": "不对称妥协",
+            "次数": 393,
+            "频率": 0.0786
+          },
+          {
+            "标签": "妥协降级",
+            "次数": 385,
+            "频率": 0.077
+          },
+          {
+            "标签": "持续对抗",
+            "次数": 356,
+            "频率": 0.0712
+          },
+          {
+            "标签": "危机降级",
+            "次数": 236,
+            "频率": 0.0472
+          }
+        ],
+        "模拟升级频率": {
+          "count": 2303,
+          "n": 5000,
+          "proportion": 0.4606,
+          "monte_carlo_standard_error": 0.007049079939963797,
+          "wilson_95": {
+            "下限": 0.44681932333358393,
+            "上限": 0.47444117380125755
+          },
+          "low_frequency_warning": null
+        },
+        "最终紧张度": {
+          "n": 5000,
+          "mean": 68.64200999999998,
+          "median": 69.98,
+          "sd": 27.18833412186877,
+          "min": 0,
+          "max": 100,
+          "q025": 19.067500000000003,
+          "q05": 23.936500000000002,
+          "q25": 44.885000000000005,
+          "q75": 97.33500000000001,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3845011085347801,
+          "mean_ci95": {
+            "下限": 67.88838782727181,
+            "上限": 69.39563217272816,
+            "方法": "normal_approximation"
+          }
+        },
+        "峰值紧张度": {
+          "n": 5000,
+          "mean": 87.7967939999995,
+          "median": 90.49,
+          "sd": 11.840861101283547,
+          "min": 32.67,
+          "max": 100,
+          "q025": 58.7195,
+          "q05": 63.1995,
+          "q25": 81.4675,
+          "q75": 97.65,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.16745506359611215,
+          "mean_ci95": {
+            "下限": 87.46858207535111,
+            "上限": 88.12500592464788,
+            "方法": "normal_approximation"
+          }
+        },
+        "回合数": {
+          "n": 5000,
+          "mean": 8.491,
+          "median": 10,
+          "sd": 2.514196340114959,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 7,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03555610562659374,
+          "mean_ci95": {
+            "下限": 8.421310032971876,
+            "上限": 8.560689967028123,
+            "方法": "normal_approximation"
+          }
+        },
+        "升级回合比例": {
+          "n": 5000,
+          "mean": 0.48984055555555645,
+          "median": 0.5,
+          "sd": 0.2718438303809996,
+          "min": 0,
+          "max": 1,
+          "q025": 0.1,
+          "q05": 0.1,
+          "q25": 0.3,
+          "q75": 0.6666666666666666,
+          "q95": 1,
+          "q975": 1,
+          "standard_error": 0.003844452317722608,
+          "mean_ci95": {
+            "下限": 0.48230542901282014,
+            "上限": 0.49737568209829275,
+            "方法": "normal_approximation"
+          }
+        },
+        "中位最终紧张度": {
+          "n": 5000,
+          "median": 69.98,
+          "q025": 19.067500000000003,
+          "q975": 100,
+          "standard_error": 0.7866534899983934,
+          "bootstrap_95": {
+            "下限": 68.534625,
+            "上限": 71.703125,
+            "标准误": 0.7866534899983934,
+            "迭代": 500,
+            "种子": 20261030,
+            "方法": "percentile_bootstrap",
+            "错误": null
+          }
+        },
+        "统计对象": "统计对象是“当前模型 + 当前参数抽样设计 + 当前种子安排”下的重复运行集合，不是现实危机总体。",
+        "区间说明": "均值区间使用 t/正态近似；模拟升级频率使用 Wilson 区间；中位数区间使用百分位自举。它们都只描述有限次模型内重复的抽样误差，不是现实事件概率的置信区间。",
+        "警告": []
+      },
+      "performance": {
+        "wall_time_ms": 1793.07,
+        "heap_used_bytes": 56447152
+      },
+      "warnings": [
+        "Seed-domain collision: 1 simulation seed(s) equal a parameter seed (first: simulation #140, seed 14607335). Treat the two streams as not independent for this n."
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ],
+      "simulation_count": 5000,
+      "first_simulations": [
+        {
+          "序号": 1,
+          "参数种子": 1050007,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 50004,
+          "参数情景": "low",
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.58
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.35
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.55
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.3
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.05
+            }
+          ],
+          "结局": "妥协降级",
+          "最终紧张度": 19.49,
+          "峰值紧张度": 92.7,
+          "回合数": 10,
+          "升级回合比例": 0.3
+        },
+        {
+          "序号": 2,
+          "参数种子": 1057926,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 154733,
+          "参数情景": "central",
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.78
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.55
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.72
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.5
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.1
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 71.31,
+          "峰值紧张度": 73.55,
+          "回合数": 10,
+          "升级回合比例": 0.2
+        },
+        {
+          "序号": 3,
+          "参数种子": 1065845,
+          "参数矩阵种子": null,
+          "参数行": null,
+          "模拟种子": 259462,
+          "参数情景": "high",
+          "参数": [
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.92
+            },
+            {
+              "actor_id": "alpha",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.75
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "决心",
+              "value": 0.88
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "风险容忍",
+              "value": 0.7
+            },
+            {
+              "actor_id": "beta",
+              "scope": "actor",
+              "name": "初始信任",
+              "value": 0.25
+            }
+          ],
+          "结局": "冲突升级",
+          "最终紧张度": 98.58,
+          "峰值紧张度": 98.58,
+          "回合数": 6,
+          "升级回合比例": 0.6666666666666666
+        }
+      ],
+      "simulation_fields_note": "Per-run rows are omitted from the raw archive; the design, seed schedule, and n deterministically reproduce them."
+    }
+  },
+  "boundary": "Parameter distributions are researcher assumptions. This is not an empirical posterior and not a real-world probability."
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "crisistrace-bayesian-summary/v1",
+  "crosscheck_all_pass": true,
+  "crosscheck_failures": 0,
+  "joint_cases": 14,
+  "pairwise_cases": 9,
+  "multi_evidence_cases": 7,
+  "sensitivity_cases": 2,
+  "isolation_allowed_source": [
+    "EMPIRICAL_EVIDENCE"
+  ],
+  "isolation_blocked_sources": [
+    "SIMULATED_EVENT",
+    "MODEL_ASSUMPTION",
+    "CANDIDATE_MECHANISM",
+    "RESEARCHER_JUDGMENT"
+  ],
+  "ui_default_epistemic_source": "EMPIRICAL_EVIDENCE",
+  "ui_exposes_selector": false,
+  "adversarial_classification": [
+    {
+      "id": "ADV-01-simulated-as-historical",
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-02-candidate-as-likelihood",
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-03-same-source-double-count",
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-04-missing-source",
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-05-conflicting-relations",
+      "classification": "system_blocked_or_pairwise_only"
+    },
+    {
+      "id": "ADV-06-extreme-likelihood",
+      "classification": "allowed_without_system_warning_human_judgment"
+    },
+    {
+      "id": "ADV-07-invalid-likelihood",
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-08-ui-source-default",
+      "classification": "warning_design_risk"
+    }
+  ],
+  "sensitivity_rank_reversals": [
+    {
+      "case_id": "S1-prior",
+      "reversals": 1,
+      "H1_range": [
+        0.36,
+        0.8999999999999999
+      ]
+    },
+    {
+      "case_id": "S2-likelihood",
+      "reversals": 0,
+      "H1_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ]
+    }
+  ],
+  "boundary": "Synthetic arithmetic and boundary tests only. No empirical posterior, prior, or likelihood is estimated."
+}

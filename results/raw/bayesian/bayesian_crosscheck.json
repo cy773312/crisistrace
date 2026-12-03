@@ -1,0 +1,969 @@
+{
+  "schema": "crisistrace-bayesian-crosscheck/v1",
+  "phase": "4.5",
+  "created_at": "2026-12-02T16:29:42.198Z",
+  "model_version": "crisistrace-model/v1",
+  "case_file": "benchmarks/bayesian_cases/cases.json",
+  "independent_reference": "results/raw/bayesian/independent_reference.json",
+  "reference_source": "Python standard-library implementation; does not import src/bayesian",
+  "checks": [
+    {
+      "case_id": "J1-single-observation",
+      "layer": "joint_update",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 0,
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J2-three-hypotheses",
+      "layer": "joint_update",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 1.1102230246251565e-16,
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J3-zero-likelihood-one-hypothesis",
+      "layer": "joint_update",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 0,
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J4-zero-normalization",
+      "layer": "joint_update",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Every hypothesis assigns zero probability to the observation; the marginal likelihood is zero."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J5-invalid-prior",
+      "layer": "joint_update",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Hypothesis \"H1\" has a prior outside [0, 1].",
+        "Hypothesis \"H2\" has a prior outside [0, 1].",
+        "Priors sum to 0.000000000, not 1. A normalized joint posterior requires a proper prior distribution over the exhaustive set."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J6-prior-sum-not-one",
+      "layer": "joint_update",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Priors sum to 0.800000000, not 1. A normalized joint posterior requires a proper prior distribution over the exhaustive set."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J7-relative-conditional",
+      "layer": "joint_update",
+      "expected_status": "relative_conditional",
+      "observed_status": "relative_conditional",
+      "posterior_max_abs_error": 0,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "Relative weights are conditional on the listed hypothesis set being exhaustive; this is a researcher assumption, not a finding.",
+        "The hypothesis set is treated as exhaustive because the researcher asserted the assumption."
+      ]
+    },
+    {
+      "case_id": "J8-incomplete-not-acknowledged",
+      "layer": "joint_update",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "The hypothesis set is mutually exclusive but exhaustiveness is not asserted. Confirm the exhaustiveness assumption or add the omitted alternatives before using a normalized posterior."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J9-compatible-hypotheses",
+      "layer": "joint_update",
+      "expected_status": "pairwise_only",
+      "observed_status": "pairwise_only",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "At least one pair of hypotheses is compatible. No joint normalized posterior is computed; only pairwise H-versus-¬H updates are available.",
+        "No joint posterior is computed because the hypotheses are not mutually exclusive and exhaustive. Pairwise posteriors are conditional on each H versus its own negation."
+      ]
+    },
+    {
+      "case_id": "J10-conditional-hypothesis",
+      "layer": "joint_update",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Conditional hypothesis \"H1\" must name the hypotheses or conditions it is conditional on.",
+        "At least one hypothesis is conditional. A conditioning model is required before any Bayesian update; the system does not invent one."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J11-mixed-sets",
+      "layer": "joint_update",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Hypotheses come from 2 different set_id values. A single normalized posterior cannot mix hypothesis sets."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J12-single-hypothesis",
+      "layer": "joint_update",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "pass": true,
+      "errors": [
+        "A Bayesian comparison requires at least two rival hypotheses."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J13-extreme-priors",
+      "layer": "joint_update",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 0,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "Hypothesis \"H1\" has a zero prior. A zero prior is absorbing: no finite evidence can raise it.",
+        "Hypothesis \"H2\" has a prior of 1. A prior of 1 is absorbing: no finite evidence can lower it.",
+        "Hypothesis \"H1\" has a zero prior and remains at zero posterior.",
+        "At least one hypothesis has a zero prior. The data cannot revive it; this is an assumption, not a finding."
+      ]
+    },
+    {
+      "case_id": "J14-extreme-likelihoods",
+      "layer": "joint_update",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 0,
+      "pass": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "P1-neutral",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P2-strong-support",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P3-incompatible",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P4-single-strong",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P5-conflicting-items",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P6-multiple-weak",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P7-zero-zero",
+      "layer": "pairwise",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_abs_error": null,
+      "likelihood_ratio_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Both P(E|H) and P(E|¬H) are 0; the likelihood ratio is undefined."
+      ]
+    },
+    {
+      "case_id": "P8-infinite-lr",
+      "layer": "pairwise",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "posterior_abs_error": 0,
+      "likelihood_ratio_abs_error": null,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "P9-absorbing-prior",
+      "layer": "pairwise",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_abs_error": null,
+      "likelihood_ratio_abs_error": null,
+      "pass": true,
+      "errors": [
+        "Prior probability must be strictly between 0 and 1."
+      ]
+    },
+    {
+      "case_id": "D1-independent",
+      "layer": "multi_evidence",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 2.7755575615628914e-17,
+      "feasibility_ok": true,
+      "feasibility_blocks": [],
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "D2-dependent-unmodeled",
+      "layer": "multi_evidence",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "feasibility_ok": false,
+      "feasibility_blocks": [
+        "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+        "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+        "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+      ],
+      "pass": true,
+      "errors": [
+        "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+        "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+        "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+      ]
+    },
+    {
+      "case_id": "D3-joint-likelihood",
+      "layer": "multi_evidence",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 1.1102230246251565e-16,
+      "feasibility_ok": true,
+      "feasibility_blocks": [],
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "D4-conflicting-joint",
+      "layer": "multi_evidence",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "feasibility_ok": false,
+      "feasibility_blocks": [
+        "Dependency group \"g1\" supplies conflicting joint likelihoods. The group must have one researcher-declared joint likelihood, not one per item."
+      ],
+      "pass": true,
+      "errors": [
+        "Dependency group \"g1\" supplies conflicting joint likelihoods. The group must have one researcher-declared joint likelihood, not one per item."
+      ]
+    },
+    {
+      "case_id": "D5-unknown-independence",
+      "layer": "multi_evidence",
+      "expected_status": "blocked",
+      "observed_status": "blocked",
+      "posterior_max_abs_error": null,
+      "feasibility_ok": false,
+      "feasibility_blocks": [
+        "Evidence \"e1\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood.",
+        "Evidence \"e2\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood."
+      ],
+      "pass": true,
+      "errors": [
+        "Evidence \"e1\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood.",
+        "Evidence \"e2\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood."
+      ]
+    },
+    {
+      "case_id": "D6-scalar-likelihood",
+      "layer": "multi_evidence",
+      "expected_status": "error",
+      "observed_status": "error",
+      "posterior_max_abs_error": null,
+      "feasibility_ok": true,
+      "feasibility_blocks": [],
+      "pass": true,
+      "errors": [
+        "Evidence \"e1\" supplies a scalar P(E|H). A single likelihood cannot stand for every rival; supply a per-hypothesis likelihood."
+      ]
+    },
+    {
+      "case_id": "D7-correct-joint-difference",
+      "layer": "multi_evidence",
+      "expected_status": "normalized_joint",
+      "observed_status": "normalized_joint",
+      "posterior_max_abs_error": 1.1102230246251565e-16,
+      "feasibility_ok": true,
+      "feasibility_blocks": [],
+      "pass": true,
+      "errors": []
+    },
+    {
+      "case_id": "S1-prior",
+      "layer": "sensitivity",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "observed_range": [
+        0.36,
+        0.8999999999999999
+      ],
+      "ref_range": [
+        0.36,
+        0.9
+      ],
+      "pass": true
+    },
+    {
+      "case_id": "S2-likelihood",
+      "layer": "sensitivity",
+      "expected_status": "ok",
+      "observed_status": "ok",
+      "observed_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ],
+      "ref_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ],
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "failures": [],
+  "joint_cases": [
+    {
+      "case_id": "J1-single-observation",
+      "description": "One observation, two mutually exclusive and exhaustive hypotheses.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "marginal_likelihood": 0.6000000000000001,
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J2-three-hypotheses",
+      "description": "One observation, three mutually exclusive and exhaustive hypotheses.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.5142857142857143,
+        "H2": 0.3428571428571429,
+        "H3": 0.1428571428571429
+      },
+      "marginal_likelihood": 0.35,
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0.5142857142857142,
+        "H2": 0.34285714285714286,
+        "H3": 0.14285714285714288
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J3-zero-likelihood-one-hypothesis",
+      "description": "One hypothesis assigns zero likelihood; its posterior is zero.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 1,
+        "H2": 0
+      },
+      "marginal_likelihood": 0.4,
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 1,
+        "H2": 0
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "J4-zero-normalization",
+      "description": "Every hypothesis assigns zero likelihood; the marginal likelihood is zero.",
+      "status": "error",
+      "posterior": null,
+      "marginal_likelihood": 0,
+      "ref_status": "error",
+      "ref_posterior": null,
+      "errors": [
+        "Every hypothesis assigns zero probability to the observation; the marginal likelihood is zero."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J5-invalid-prior",
+      "description": "A prior outside [0,1] must be rejected.",
+      "status": "error",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "error",
+      "ref_posterior": null,
+      "errors": [
+        "Hypothesis \"H1\" has a prior outside [0, 1].",
+        "Hypothesis \"H2\" has a prior outside [0, 1].",
+        "Priors sum to 0.000000000, not 1. A normalized joint posterior requires a proper prior distribution over the exhaustive set."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J6-prior-sum-not-one",
+      "description": "Priors do not sum to one.",
+      "status": "error",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "error",
+      "ref_posterior": null,
+      "errors": [
+        "Priors sum to 0.800000000, not 1. A normalized joint posterior requires a proper prior distribution over the exhaustive set."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J7-relative-conditional",
+      "description": "Mutually exclusive, exhaustiveness not asserted but acknowledged.",
+      "status": "relative_conditional",
+      "posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "marginal_likelihood": 0.6000000000000001,
+      "ref_status": "relative_conditional",
+      "ref_posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "errors": [],
+      "warnings": [
+        "Relative weights are conditional on the listed hypothesis set being exhaustive; this is a researcher assumption, not a finding.",
+        "The hypothesis set is treated as exhaustive because the researcher asserted the assumption."
+      ]
+    },
+    {
+      "case_id": "J8-incomplete-not-acknowledged",
+      "description": "Mutually exclusive, exhaustiveness not asserted or acknowledged.",
+      "status": "error",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "error",
+      "ref_posterior": null,
+      "errors": [
+        "The hypothesis set is mutually exclusive but exhaustiveness is not asserted. Confirm the exhaustiveness assumption or add the omitted alternatives before using a normalized posterior."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J9-compatible-hypotheses",
+      "description": "Compatible hypotheses cannot be normalized jointly.",
+      "status": "pairwise_only",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "pairwise_only",
+      "ref_posterior": null,
+      "errors": [],
+      "warnings": [
+        "At least one pair of hypotheses is compatible. No joint normalized posterior is computed; only pairwise H-versus-¬H updates are available.",
+        "No joint posterior is computed because the hypotheses are not mutually exclusive and exhaustive. Pairwise posteriors are conditional on each H versus its own negation."
+      ]
+    },
+    {
+      "case_id": "J10-conditional-hypothesis",
+      "description": "A conditional hypothesis without a conditioning model is blocked.",
+      "status": "blocked",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "errors": [
+        "Conditional hypothesis \"H1\" must name the hypotheses or conditions it is conditional on.",
+        "At least one hypothesis is conditional. A conditioning model is required before any Bayesian update; the system does not invent one."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J11-mixed-sets",
+      "description": "Hypotheses from different set_id values cannot be pooled.",
+      "status": "blocked",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "errors": [
+        "Hypotheses come from 2 different set_id values. A single normalized posterior cannot mix hypothesis sets."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J12-single-hypothesis",
+      "description": "One hypothesis has no comparative posterior.",
+      "status": "blocked",
+      "posterior": null,
+      "marginal_likelihood": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "errors": [
+        "A Bayesian comparison requires at least two rival hypotheses."
+      ],
+      "warnings": []
+    },
+    {
+      "case_id": "J13-extreme-priors",
+      "description": "Zero and one priors are absorbing.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0,
+        "H2": 1
+      },
+      "marginal_likelihood": 0.10000000000000002,
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0,
+        "H2": 1
+      },
+      "errors": [],
+      "warnings": [
+        "Hypothesis \"H1\" has a zero prior. A zero prior is absorbing: no finite evidence can raise it.",
+        "Hypothesis \"H2\" has a prior of 1. A prior of 1 is absorbing: no finite evidence can lower it.",
+        "Hypothesis \"H1\" has a zero prior and remains at zero posterior.",
+        "At least one hypothesis has a zero prior. The data cannot revive it; this is an assumption, not a finding."
+      ]
+    },
+    {
+      "case_id": "J14-extreme-likelihoods",
+      "description": "Certain and impossible likelihoods produce a boundary posterior.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 1,
+        "H2": 0
+      },
+      "marginal_likelihood": 0.5,
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 1,
+        "H2": 0
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "pairwise_cases": [
+    {
+      "case_id": "P1-neutral",
+      "description": "Evidence equally likely under H and not-H.",
+      "prior": 0.4,
+      "p_e_given_h": 0.5,
+      "p_e_given_not_h": 0.5,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": 1,
+      "bayes_factor": 1,
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4,
+      "ref_posterior": 0.4,
+      "ref_likelihood_ratio": 1,
+      "errors": []
+    },
+    {
+      "case_id": "P2-strong-support",
+      "description": "Evidence strongly favors H.",
+      "prior": 0.3,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": 9,
+      "bayes_factor": 9,
+      "prior_odds": 0.4285714285714286,
+      "posterior_odds": 3.8571428571428577,
+      "posterior": 0.7941176470588236,
+      "ref_posterior": 0.7941176470588236,
+      "ref_likelihood_ratio": 9,
+      "errors": []
+    },
+    {
+      "case_id": "P3-incompatible",
+      "description": "Evidence is impossible under H.",
+      "prior": 0.3,
+      "p_e_given_h": 0,
+      "p_e_given_not_h": 0.8,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": 0,
+      "bayes_factor": 0,
+      "prior_odds": 0.4285714285714286,
+      "posterior_odds": 0,
+      "posterior": 0,
+      "ref_posterior": 0,
+      "ref_likelihood_ratio": 0,
+      "errors": []
+    },
+    {
+      "case_id": "P4-single-strong",
+      "description": "One highly diagnostic item.",
+      "prior": 0.4,
+      "p_e_given_h": 0.95,
+      "p_e_given_not_h": 0.05,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": 18.999999999999996,
+      "bayes_factor": 18.999999999999996,
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": 12.666666666666666,
+      "posterior": 0.926829268292683,
+      "ref_posterior": 0.926829268292683,
+      "ref_likelihood_ratio": 18.999999999999996,
+      "errors": []
+    },
+    {
+      "case_id": "P5-conflicting-items",
+      "description": "Two items favor opposite directions with equal strength.",
+      "prior": 0.4,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "repetitions": 1,
+      "second": {
+        "pEgivenH": 0.1,
+        "pEgivenNotH": 0.9
+      },
+      "likelihood_ratio": 1,
+      "bayes_factor": 1,
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4,
+      "ref_posterior": 0.4,
+      "ref_likelihood_ratio": 1,
+      "errors": []
+    },
+    {
+      "case_id": "P6-multiple-weak",
+      "description": "Three weak items favor H.",
+      "prior": 0.4,
+      "p_e_given_h": 0.6,
+      "p_e_given_not_h": 0.5,
+      "repetitions": 3,
+      "second": null,
+      "likelihood_ratio": 1.7279999999999998,
+      "bayes_factor": 1.7279999999999998,
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": 1.152,
+      "posterior": 0.5353159851301115,
+      "ref_posterior": 0.5353159851301115,
+      "ref_likelihood_ratio": 1.7279999999999998,
+      "errors": []
+    },
+    {
+      "case_id": "P7-zero-zero",
+      "description": "Both likelihoods are zero; the ratio is undefined.",
+      "prior": 0.4,
+      "p_e_given_h": 0,
+      "p_e_given_not_h": 0,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": null,
+      "bayes_factor": null,
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": null,
+      "posterior": null,
+      "ref_posterior": null,
+      "ref_likelihood_ratio": null,
+      "errors": [
+        "Both P(E|H) and P(E|¬H) are 0; the likelihood ratio is undefined."
+      ]
+    },
+    {
+      "case_id": "P8-infinite-lr",
+      "description": "The evidence is impossible under not-H.",
+      "prior": 0.4,
+      "p_e_given_h": 0.8,
+      "p_e_given_not_h": 0,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": "Infinity",
+      "bayes_factor": "Infinity",
+      "prior_odds": 0.6666666666666667,
+      "posterior_odds": "Infinity",
+      "posterior": 1,
+      "ref_posterior": 1,
+      "ref_likelihood_ratio": "Infinity",
+      "errors": []
+    },
+    {
+      "case_id": "P9-absorbing-prior",
+      "description": "A prior of one cannot be moved by finite evidence.",
+      "prior": 1,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "repetitions": 1,
+      "second": null,
+      "likelihood_ratio": 9,
+      "bayes_factor": 9,
+      "prior_odds": null,
+      "posterior_odds": null,
+      "posterior": null,
+      "ref_posterior": null,
+      "ref_likelihood_ratio": null,
+      "errors": [
+        "Prior probability must be strictly between 0 and 1."
+      ]
+    }
+  ],
+  "multi_evidence_cases": [
+    {
+      "case_id": "D1-independent",
+      "description": "Two items multiplied under a recorded and acknowledged independence assumption.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.8235294117647058,
+        "H2": 0.1764705882352941
+      },
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0.8235294117647058,
+        "H2": 0.17647058823529413
+      },
+      "feasibility_ok": true,
+      "blocks": [],
+      "assumptions": [
+        "Evidence \"e1\" is multiplied under the researcher's conditional-independence assumption.",
+        "Evidence \"e2\" is multiplied under the researcher's conditional-independence assumption."
+      ],
+      "joint_likelihood": {
+        "H1": 0.5599999999999999,
+        "H2": 0.12
+      },
+      "errors": []
+    },
+    {
+      "case_id": "D2-dependent-unmodeled",
+      "description": "Two items share a source but no joint likelihood is supplied.",
+      "status": "blocked",
+      "posterior": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "feasibility_ok": false,
+      "blocks": [
+        "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+        "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+        "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+      ],
+      "assumptions": [],
+      "joint_likelihood": null,
+      "errors": [
+        "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+        "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+        "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+      ]
+    },
+    {
+      "case_id": "D3-joint-likelihood",
+      "description": "A researcher-supplied joint likelihood is used once for the group.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.8235294117647061,
+        "H2": 0.1764705882352941
+      },
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0.823529411764706,
+        "H2": 0.17647058823529413
+      },
+      "feasibility_ok": true,
+      "blocks": [],
+      "assumptions": [
+        "Dependency group \"g1\" uses the researcher-supplied joint likelihood."
+      ],
+      "joint_likelihood": {
+        "H1": 0.56,
+        "H2": 0.12
+      },
+      "errors": []
+    },
+    {
+      "case_id": "D4-conflicting-joint",
+      "description": "The same dependency group contains two different joint likelihoods.",
+      "status": "blocked",
+      "posterior": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "feasibility_ok": false,
+      "blocks": [
+        "Dependency group \"g1\" supplies conflicting joint likelihoods. The group must have one researcher-declared joint likelihood, not one per item."
+      ],
+      "assumptions": [],
+      "joint_likelihood": null,
+      "errors": [
+        "Dependency group \"g1\" supplies conflicting joint likelihoods. The group must have one researcher-declared joint likelihood, not one per item."
+      ]
+    },
+    {
+      "case_id": "D5-unknown-independence",
+      "description": "The independence status is not stated.",
+      "status": "blocked",
+      "posterior": null,
+      "ref_status": "blocked",
+      "ref_posterior": null,
+      "feasibility_ok": false,
+      "blocks": [
+        "Evidence \"e1\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood.",
+        "Evidence \"e2\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood."
+      ],
+      "assumptions": [],
+      "joint_likelihood": null,
+      "errors": [
+        "Evidence \"e1\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood.",
+        "Evidence \"e2\" has no stated independence status. State whether it is conditionally independent or supply a joint likelihood."
+      ]
+    },
+    {
+      "case_id": "D6-scalar-likelihood",
+      "description": "A single scalar P(E|H) cannot stand for every hypothesis in a multi-hypothesis update.",
+      "status": "error",
+      "posterior": null,
+      "ref_status": "error",
+      "ref_posterior": null,
+      "feasibility_ok": true,
+      "blocks": [],
+      "assumptions": [],
+      "joint_likelihood": null,
+      "errors": [
+        "Evidence \"e1\" supplies a scalar P(E|H). A single likelihood cannot stand for every rival; supply a per-hypothesis likelihood."
+      ]
+    },
+    {
+      "case_id": "D7-correct-joint-difference",
+      "description": "Compare a wrong independent product with a correct supplied joint likelihood.",
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.6,
+        "H2": 0.4000000000000001
+      },
+      "ref_status": "normalized_joint",
+      "ref_posterior": {
+        "H1": 0.5999999999999999,
+        "H2": 0.39999999999999997
+      },
+      "feasibility_ok": true,
+      "blocks": [],
+      "assumptions": [
+        "Dependency group \"g1\" uses the researcher-supplied joint likelihood."
+      ],
+      "joint_likelihood": {
+        "H1": 0.3,
+        "H2": 0.2
+      },
+      "errors": []
+    }
+  ],
+  "sensitivity_cases": [
+    {
+      "case_id": "S1-prior",
+      "description": "Vary the prior of H1 while renormalizing H2.",
+      "type": "prior",
+      "baseline_top": "H1",
+      "rank_reversals": 1,
+      "max_posterior_span": 0.54,
+      "H1_range": [
+        0.36,
+        0.8999999999999999
+      ],
+      "ref_H1_range": [
+        0.36,
+        0.9
+      ],
+      "note": "One-factor-at-a-time range; not a posterior distribution or confidence interval."
+    },
+    {
+      "case_id": "S2-likelihood",
+      "description": "Vary P(E|H1) while holding the other likelihood fixed.",
+      "type": "likelihood",
+      "baseline_top": "H1",
+      "rank_reversals": 0,
+      "max_posterior_span": 0.1717171717171717,
+      "H1_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ],
+      "ref_H1_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ],
+      "note": "One-factor-at-a-time range; not a posterior distribution or confidence interval."
+    }
+  ]
+}

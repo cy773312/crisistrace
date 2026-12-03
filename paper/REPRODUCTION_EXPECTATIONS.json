@@ -1,0 +1,90 @@
+{
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "generated_from": "results-v2 and cases/cuban_missile_crisis/v2",
+  "tolerances": {
+    "absolute_mean": 0.01,
+    "absolute_frequency": 0.001,
+    "exact": 0
+  },
+  "case": {
+    "seed": 31016,
+    "outcome": "不对称妥协",
+    "final_tension": 57.92,
+    "peak_tension": 83.7,
+    "candidate_count": 12,
+    "matched_count": 5,
+    "matches_historical_label": false
+  },
+  "counterfactual": {
+    "CF-01": {
+      "mean_final_tension_difference": -5.068,
+      "outcome_changed": 12,
+      "n_comparable": 50
+    },
+    "CF-02": {
+      "mean_final_tension_difference": -5.4176,
+      "outcome_changed": 6,
+      "n_comparable": 50
+    },
+    "CF-03": {
+      "mean_final_tension_difference": 2.7154,
+      "outcome_changed": 4,
+      "n_comparable": 50
+    },
+    "CF-04": {
+      "mean_final_tension_difference": 0.7628000000000003,
+      "outcome_changed": 1,
+      "n_comparable": 50
+    },
+    "CF-05": {
+      "mean_final_tension_difference": -16.50859999999999,
+      "outcome_changed": 20,
+      "n_comparable": 50
+    }
+  },
+  "randomness": {
+    "syn-05-threat-feedback": {
+      "escalation_frequency": 0.4264,
+      "mean_final_tension": 68.18198600000022
+    },
+    "syn-07-repeated-escalation": {
+      "escalation_frequency": 0.4894,
+      "mean_final_tension": 74.48189200000014
+    }
+  },
+  "parameter": {
+    "fixed": {
+      "escalation_frequency": 0.436,
+      "mean_final_tension": 68.69086999999988
+    },
+    "uniform": {
+      "escalation_frequency": 0.4368,
+      "mean_final_tension": 68.16188799999995
+    },
+    "beta": {
+      "escalation_frequency": 0.407,
+      "mean_final_tension": 67.06829199999974
+    },
+    "discrete": {
+      "escalation_frequency": 0.4606,
+      "mean_final_tension": 68.64200999999998
+    }
+  },
+  "sensitivity": {
+    "local_top1": "actor:alpha:风险容忍",
+    "morris_top1": "actor:alpha:风险容忍"
+  },
+  "workflow_conformance": {
+    "task_count": 10,
+    "integrated_correct": 10,
+    "baseline_correct": 3
+  },
+  "pilot": {
+    "runs": 44,
+    "problems": 0
+  },
+  "trace": {
+    "runs": 15,
+    "failures": []
+  }
+}

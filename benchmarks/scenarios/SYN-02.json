@@ -1,0 +1,182 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-02",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Capability asymmetry",
+  "research_purpose": "Isolate a capability difference without claiming that capability causes a crisis outcome.",
+  "theoretical_motivation": "Capability is a standard component of coercive bargaining, but the model represents it only through score terms.",
+  "initial_conditions": [
+    "Actor alpha is highly capable; actor beta is much less capable.",
+    "Resolve, risk tolerance, trust, stance, interests, and the action set are otherwise equal.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "High-Capability Actor",
+        "角色": "现状维护者",
+        "能力": 0.9,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 60
+      },
+      {
+        "id": "beta",
+        "名称": "Low-Capability Actor",
+        "角色": "现状维护者",
+        "能力": 0.3,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 60
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN02-P1",
+    "SYN02-P2"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN02-P1",
+      "property": "Capability enters only through specified score terms.",
+      "assertion": "The difference is limited to security benefit scaling and opponent-capability cost scaling; no separate coercion-success term exists.",
+      "basis": "docs/MATHEMATICAL_MODEL.md and decision/scoring.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN02-P2",
+      "property": "Capability does not determine the outcome label.",
+      "assertion": "The label is computed from actions and tension, not directly from capability.",
+      "basis": "Outcome partition code.",
+      "guaranteed": true
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "The high-capability actor may still choose low-aggression actions because score weights and sampling matter.",
+    "The low-capability actor may escalate because resolve and risk tolerance are unchanged."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "No alliance, coercion-success, or bargaining-leverage mechanism is implemented."
+  ],
+  "scenario": {
+    "id": "syn-02-capability-asymmetry",
+    "name": "SYN-02 Capability Asymmetry",
+    "shortName": "SYN-02 Capability",
+    "era": "Synthetic benchmark",
+    "tag": "Asymmetry",
+    "background": "Two actors differ only in capability. The model uses capability in security benefit and action-cost terms; it does not model coercion success or bargaining leverage beyond those terms.",
+    "question": "How does a capability difference enter the six-term score when other parameters are held equal?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–8",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Actor alpha is highly capable; actor beta is much less capable.",
+      "Resolve, risk tolerance, trust, stance, interests, and the action set are otherwise equal.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "High-Capability Actor",
+        "简称": "HC",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.9,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 60,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Low-Capability Actor",
+        "简称": "LC",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.3,
+        "决心": 0.6,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 60,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.3
+          },
+          {
+            "名称": "Reputation",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 8,
+      "温度": 0.3,
+      "学习率": 0.12,
+      "初始紧张度": 30,
+      "初始合作度": 0.5,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

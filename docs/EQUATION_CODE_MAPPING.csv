@@ -1,0 +1,33 @@
+eq_id,equation_name,mathematical_expression,code_location,code_symbols,status,notes
+EQ-01,Perceived hostility,theta_i(t)=max_j beta_ij/(alpha_ij+beta_ij),src/decision/context.js 计算上下文,"威胁, 信念敌意",implemented,Intentions-only; not composite threat
+EQ-02,Average opponent capability,bar_kappa=mean_{j!=i} kappa_j,src/decision/context.js 计算上下文,平均对手能力,implemented,Simple mean; no alliance aggregation
+EQ-03,Previous cooperation,bar_c_i=mean_{j!=i}(1-h_a_j),src/decision/context.js 计算上下文,上轮合作度,implemented,Low aggression treated as cooperation
+EQ-04,Interest salience,"s_i=clamp(sum_k w_ik,0.2,1.5)",src/decision/scoring.js 计算效用分解,利益权重和,implemented,Only sum; no dimension-specific utility
+EQ-05,Interest term,I=gain*(0.35+0.65*position/100)*(1+0.15*(1-trust))*(0.7+0.3*salience),src/decision/scoring.js 计算效用分解,利益收益,implemented,Functional form arbitrary
+EQ-06,Security term,S=h*theta*(0.45+0.55*capability),src/decision/scoring.js 计算效用分解,安全收益,implemented,Threat excludes opponent capability
+EQ-07,Reputation term,R=h*resolve*0.7,src/decision/scoring.js 计算效用分解,信誉收益,implemented,Not credibility; conflates resolve/reputation
+EQ-08,Cooperation term,C=(1-h)*(0.35+0.65*prev_coop)*(0.3+0.7*trust),src/decision/scoring.js 计算效用分解,合作收益,implemented,Trust scalar
+EQ-09,Action cost,K=cost*(1-risk)*(0.5+0.5*opp_cap)*(1+0.25*theta),src/decision/scoring.js 计算效用分解,行动成本,implemented,No audience costs
+EQ-10,Escalation risk,E=h^2*(1-risk)*0.9,src/decision/scoring.js 计算效用分解,升级风险,implemented,Quadratic form arbitrary
+EQ-11,Total score,U=w_int*I+w_sec*S+w_rep*R+w_coop*C-w_cost*K-w_esc*E,src/decision/scoring.js 计算效用分解,效用,implemented,"Heuristic score, not axiomatic utility"
+EQ-12,Softmax choice,pi(a)=exp(U_a/tau)/sum_b exp(U_b/tau),src/logic/rng.js softmax,softmax,implemented,Stable max subtraction; tau bounds
+EQ-13,Gumbel-max,a=argmax_a(U_a+tau*G_a),src/decision/selection.js 选择行动,甘贝尔,implemented,Equivalent to softmax sampling
+EQ-14,Beta initialization,alpha=2+4*trust0; beta=2+4*(1-trust0),src/agents/actorState.js 初始化信念,信念矩阵,implemented,Pseudo-counts arbitrary
+EQ-15,Beta update,alpha+=(1-h)*4*lr; beta+=h*4*lr,src/beliefs/betaBelief.js 更新信念,更新信念,implemented,Independence assumption
+EQ-16,Trust update,trust+=lr*(mean_coop-trust),src/beliefs/trust.js 更新信任,更新信任,implemented,"Scalar, not dyadic"
+EQ-17,Tension update,"x=clamp(0.55*x+0.45*100*(0.55*mean+0.45*max)+r,0,100)",src/dynamics/tension.js 计算紧张度,紧张度,implemented,Coefficients arbitrary
+EQ-18,Resonance,"r in {+9,-7,-3,0}",src/dynamics/tension.js 计算紧张度,共振,implemented,Piecewise thresholds
+EQ-19,Termination,T or x>=96 and t>=3,src/logic/simulation.js 运行推演,提前终止,implemented,Hard threshold
+EQ-20,Outcome classification,"ordered thresholds on x_T, A_end, trend, negotiation",src/dynamics/outcome.js 判定结局,判定结局,implemented,"Descriptive, not predictive"
+EQ-21,Intervention replay,draw normally then override a_i(t*),src/logic/simulation.js 运行推演,干预,implemented,"Conditional replay, not causal"
+EQ-22,Multi-hypothesis Bayes,P(H_k|E)=P(H_k)P(E|H_k)/sum_j P(H_j)P(E|H_j),src/logic/bayes.js 计算多假说后验,计算多假说后验,implemented,Prior sum validated (|sum-1|<=1e-6)
+EQ-23,Pairwise LR,LR=P(E|H)/P(E|not H),src/logic/evidence.js 计算似然比,计算似然比,implemented,"Handles 0/0, x/0"
+EQ-24,Posterior probability,P=O/(1+O); O=prior odds*LR,src/logic/evidence.js 计算后验概率,计算后验概率,implemented,Infinity handled
+EQ-25,Sequential update,repeat posterior-as-prior,src/logic/evidence.js 顺序更新,顺序更新,partial,Conditional independence; LR^w weighting available
+EQ-26,Wilson interval,Wilson score interval z=1.96,src/logic/statistics.js 威尔逊区间,威尔逊区间,implemented,Binomial proportion only
+EQ-27,MC perturbation,"theta_m=clamp(theta+sigma*Z,bounds)",src/logic/simulation.js 运行蒙特卡洛,"抖动, 正态",implemented,Normal; parameter ranges arbitrary
+EQ-28,Sensitivity,theta_i +/-0.1; delta p,src/logic/simulation.js 敏感性分析,敏感性分析,implemented,OFAT only
+EQ-29,Mechanism score,score=|delta tension|+30*max_aggression+12*interaction_count,src/logic/mechanism.js 选取关键回合,选取关键回合,implemented,Weights arbitrary
+EQ-30,Action library,"h,g,c per action",src/decision/actionSpace.js 行动库,行动库,implemented,No empirical calibration
+EQ-31,Capability observation,kappa_hat_ij = kappa_j (complete) or 0.5 (incomplete),src/information/structure.js 观察对手能力,观察对手能力,implemented,Configurable complete/capability-incomplete mode; not a Bayesian game
+EQ-32,Termination rule,stop if t=T or (x_t>=96 and t>=3),src/dynamics/termination.js 是否提前终止,是否提前终止,implemented,No formal absorbing state

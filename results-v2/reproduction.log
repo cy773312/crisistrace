@@ -1,0 +1,264 @@
+== Paper-level reproduction ==
+root: <repo-root>/pro
+work: /var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T//crisistrace-paper-repro.iGkZAE
+model: crisistrace-model/v2.0.0-prng
+2026年12月 3日 星期四 13时12分14秒 UTC
+== Pilot ==
+{
+  "ok": true,
+  "output": "/private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/results/pilot/phase4.3-pilot",
+  "scenario_files": 14,
+  "conditions": 22,
+  "runs": 44,
+  "problems": 0,
+  "trace_files": 8
+}
+== Trace evaluation ==
+{
+  "ok": true,
+  "runs": 15,
+  "all_checks_pass": true,
+  "all_non_interference": true,
+  "all_trace_integrity": true,
+  "failures": 0
+}
+== Mechanism evaluation ==
+{
+  "ok": true,
+  "templates": 6,
+  "micro": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "macro": {
+    "template_count": 5,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "leakage_pass": true,
+  "repeated_escalation_invariance": true,
+  "pathway_runs": 140,
+  "traceability_samples": 12
+}
+== Counterfactual first pass (formal results; summary waits for checks) ==
+CF-01 n= 50 blocked= 0 meanD= -5.068 outcome changed= 12 cross= 50
+CF-02 n= 50 blocked= 0 meanD= -5.4176 outcome changed= 6 cross= 50
+CF-03 n= 50 blocked= 0 meanD= 2.7154 outcome changed= 4 cross= 50
+CF-04 n= 50 blocked= 0 meanD= 0.7628000000000003 outcome changed= 1 cross= 50
+CF-05 n= 50 blocked= 0 meanD= -16.50859999999999 outcome changed= 20 cross= 50
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/results/raw/counterfactual/randomness_checks.json'
+    at Object.readFileSync (node:fs:440:20)
+    at 读取JSON (file:///private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/experiments/counterfactual/run-counterfactual-experiments.mjs:48:24)
+    at 主流程 (file:///private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/experiments/counterfactual/run-counterfactual-experiments.mjs:573:15)
+    at file:///private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/experiments/counterfactual/run-counterfactual-experiments.mjs:667:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/private/var/folders/4y/s7lhjhtn3q92q7dnw8q5b2x40000gn/T/crisistrace-paper-repro.iGkZAE/results/raw/counterfactual/randomness_checks.json'
+}
+
+Node.js v24.14.1
+First counterfactual pass stopped at the summary stage (expected: checks not yet generated).
+== Counterfactual randomness checks ==
+{
+  "experiments": 5,
+  "modes": [
+    "actor_round",
+    "single_shared"
+  ],
+  "paired_pairs": 500,
+  "independent_pairs": 500,
+  "draw_mismatches_actor_round": 0,
+  "draw_mismatches_single_shared": 0,
+  "pre_intervention_mismatches_actor_round": 0,
+  "pre_intervention_mismatches_single_shared": 0,
+  "same_seed_cross_mode_different_draws": 5
+}
+CF-01 actor_round paired n= 50 blocked= 0 meanD= -5.068 ind meanD= -6.473199999999999 sd ratio= 0.30583750839818874 mismatch= 0
+CF-01 single_shared paired n= 50 blocked= 0 meanD= -5.014799999999999 ind meanD= -4.4196 sd ratio= 0.3085998501917242 mismatch= 0
+CF-02 actor_round paired n= 50 blocked= 0 meanD= -5.4176 ind meanD= -7.007799999999999 sd ratio= 0.38794298260462884 mismatch= 0
+CF-02 single_shared paired n= 50 blocked= 0 meanD= -4.0056 ind meanD= -4.2066 sd ratio= 0.23640281454020312 mismatch= 0
+CF-03 actor_round paired n= 50 blocked= 0 meanD= 2.7154 ind meanD= 2.3782 sd ratio= 0.13174363543734088 mismatch= 0
+CF-03 single_shared paired n= 50 blocked= 0 meanD= 5.2324 ind meanD= 1.4547999999999988 sd ratio= 0.4790482587818051 mismatch= 0
+CF-04 actor_round paired n= 50 blocked= 0 meanD= 0.7628000000000003 ind meanD= 1.0077999999999998 sd ratio= 0.0810947556332373 mismatch= 0
+CF-04 single_shared paired n= 50 blocked= 0 meanD= 1.0226 ind meanD= -0.6252000000000009 sd ratio= 0.2118450728316116 mismatch= 0
+CF-05 actor_round paired n= 50 blocked= 0 meanD= -16.50859999999999 ind meanD= -10.862200000000003 sd ratio= 0.5856397303063103 mismatch= 0
+CF-05 single_shared paired n= 50 blocked= 0 meanD= -17.033200000000004 ind meanD= -14.129399999999992 sd ratio= 0.5631311692172931 mismatch= 0
+== Counterfactual protocol checks ==
+Protocol checks: 30/30 passed
+== Counterfactual final pass ==
+CF-01 n= 50 blocked= 0 meanD= -5.068 outcome changed= 12 cross= 50
+CF-02 n= 50 blocked= 0 meanD= -5.4176 outcome changed= 6 cross= 50
+CF-03 n= 50 blocked= 0 meanD= 2.7154 outcome changed= 4 cross= 50
+CF-04 n= 50 blocked= 0 meanD= 0.7628000000000003 outcome changed= 1 cross= 50
+CF-05 n= 50 blocked= 0 meanD= -16.50859999999999 outcome changed= 20 cross= 50
+Formal experiments complete in 3730.8 ms
+Processed summary -> results/processed/counterfactual/summary.json
+== Workflow conformance benchmark ==
+{
+  "task_count": 10,
+  "integrated_correct": 10,
+  "baseline_correct": 3,
+  "output": "results/phase7r/workflow_benchmark.json"
+}
+== Randomness experiment ==
+SYN-05 {
+  '僵持': 1513,
+  '妥协降级': 330,
+  '不对称妥协': 424,
+  '冲突升级': 2132,
+  '危机降级': 164,
+  '持续对抗': 437
+} 68.18198600000022 0.4264 1
+SYN-07 {
+  '僵持': 996,
+  '不对称妥协': 1054,
+  '冲突升级': 2447,
+  '持续对抗': 306,
+  '妥协降级': 166,
+  '危机降级': 31
+} 74.48189200000014 0.4894 1
+== Parameter uncertainty ==
+parameter uncertainty complete {
+  fixed: { ok: true, n: 5000, esc: 0.436, mean: 68.69086999999988 },
+  uniform: { ok: true, n: 5000, esc: 0.4368, mean: 68.16188799999995 },
+  beta: { ok: true, n: 5000, esc: 0.407, mean: 67.06829199999974 },
+  discrete: { ok: true, n: 5000, esc: 0.4606, mean: 68.64200999999998 }
+}
+nested decomposition {
+  m: 300,
+  r: 10,
+  grand_mean: 74.08647666666664,
+  SSB: 258330.3103283664,
+  SSW: 1059661.51473,
+  MSB: 863.980970997881,
+  MSW: 392.46722767777777,
+  sigma2_within: 392.46722767777777,
+  sigma2_between: 47.15137433201032,
+  total_component_sum: 439.6186020097881,
+  total_sample_variance: 439.4771007196903,
+  between_share_raw: 0.10725518464516771,
+  within_share_raw: 0.8927448153548323,
+  negative_between_component: false,
+  conditional_means: {
+    n: 300,
+    mean: 74.08647666666664,
+    variance: 86.39809709978809,
+    sd: 9.29505767060044,
+    min: 46.042,
+    max: 94.123,
+    q025: 57.629,
+    q975: 91.42699999999999
+  },
+  conditional_variances: {
+    n: 300,
+    mean: 392.4672276777775,
+    variance: 23193.693159015154,
+    sd: 152.2947574902536,
+    min: 73.66675111111111,
+    max: 677.9682988888887,
+    q025: 114.01363999999997,
+    q975: 623.1591344444446
+  }
+}
+structural [
+  { id: 'base', ok: true, esc: 0.436, mean: 68.69086999999988 },
+  {
+    id: 'capability-incomplete',
+    ok: true,
+    esc: 0.4756,
+    mean: 70.9776519999997
+  },
+  {
+    id: 'strict-bernoulli',
+    ok: true,
+    esc: 0.4334,
+    mean: 68.37655799999986
+  },
+  { id: 'dyad-trust', ok: true, esc: 0.436, mean: 68.69086999999988 }
+]
+== Local and Morris sensitivity (Sobol skipped) ==
+sobol skipped by CRISISTRACE_SKIP_SOBOL=1
+== Cuban case ==
+{
+  "seed_block": {
+    "start": 31001,
+    "end": 31020,
+    "count": 20
+  },
+  "selected_seed": 31016,
+  "selected_outcome": "不对称妥协",
+  "selected_final_tension": 57.92,
+  "matches_historical_label": false,
+  "candidate_count": 12,
+  "matched_count": 5,
+  "counterfactual_status": "comparable",
+  "counterfactual_comparable": true,
+  "final_tension_difference": 0,
+  "action_difference_share": 0,
+  "posterior": 0.6956521739130435,
+  "isolation_errors": 2
+}
+== Copy v2 outputs ==
+== Numerical audit ==
+PASS  case.seed: actual=31016 expected=31016 (exact)
+PASS  case.outcome: actual=不对称妥协 expected=不对称妥协 (exact)
+PASS  case.final_tension: actual=57.92 expected=57.92 (exact)
+PASS  case.peak_tension: actual=83.7 expected=83.7 (exact)
+PASS  case.candidate_count: actual=12 expected=12 (exact)
+PASS  case.matched_count: actual=5 expected=5 (exact)
+PASS  case.matches_historical_label: actual=false expected=false (exact)
+PASS  CF-01.mean_D: actual=-5.068 expected=-5.068 (mean)
+PASS  CF-01.outcome_changed: actual=12 expected=12 (exact)
+PASS  CF-01.n_comparable: actual=50 expected=50 (exact)
+PASS  CF-02.mean_D: actual=-5.4176 expected=-5.4176 (mean)
+PASS  CF-02.outcome_changed: actual=6 expected=6 (exact)
+PASS  CF-02.n_comparable: actual=50 expected=50 (exact)
+PASS  CF-03.mean_D: actual=2.7154 expected=2.7154 (mean)
+PASS  CF-03.outcome_changed: actual=4 expected=4 (exact)
+PASS  CF-03.n_comparable: actual=50 expected=50 (exact)
+PASS  CF-04.mean_D: actual=0.7628000000000003 expected=0.7628000000000003 (mean)
+PASS  CF-04.outcome_changed: actual=1 expected=1 (exact)
+PASS  CF-04.n_comparable: actual=50 expected=50 (exact)
+PASS  CF-05.mean_D: actual=-16.50859999999999 expected=-16.50859999999999 (mean)
+PASS  CF-05.outcome_changed: actual=20 expected=20 (exact)
+PASS  CF-05.n_comparable: actual=50 expected=50 (exact)
+PASS  randomness.syn-05-threat-feedback.escalation: actual=0.4264 expected=0.4264 (frequency)
+PASS  randomness.syn-05-threat-feedback.mean_tension: actual=68.18198600000022 expected=68.18198600000022 (mean)
+PASS  randomness.syn-07-repeated-escalation.escalation: actual=0.4894 expected=0.4894 (frequency)
+PASS  randomness.syn-07-repeated-escalation.mean_tension: actual=74.48189200000014 expected=74.48189200000014 (mean)
+PASS  parameter.fixed.escalation: actual=0.436 expected=0.436 (frequency)
+PASS  parameter.fixed.mean_tension: actual=68.69086999999988 expected=68.69086999999988 (mean)
+PASS  parameter.uniform.escalation: actual=0.4368 expected=0.4368 (frequency)
+PASS  parameter.uniform.mean_tension: actual=68.16188799999995 expected=68.16188799999995 (mean)
+PASS  parameter.beta.escalation: actual=0.407 expected=0.407 (frequency)
+PASS  parameter.beta.mean_tension: actual=67.06829199999974 expected=67.06829199999974 (mean)
+PASS  parameter.discrete.escalation: actual=0.4606 expected=0.4606 (frequency)
+PASS  parameter.discrete.mean_tension: actual=68.64200999999998 expected=68.64200999999998 (mean)
+PASS  sensitivity.local_top1: actual=actor:alpha:风险容忍 expected=actor:alpha:风险容忍 (exact)
+PASS  sensitivity.morris_top1: actual=actor:alpha:风险容忍 expected=actor:alpha:风险容忍 (exact)
+PASS  workflow.task_count: actual=10 expected=10 (exact)
+PASS  workflow.integrated_correct: actual=10 expected=10 (exact)
+PASS  workflow.baseline_correct: actual=3 expected=3 (exact)
+PASS  pilot.runs: actual=44 expected=44 (exact)
+PASS  pilot.problems: actual=0 expected=0 (exact)
+PASS  trace.runs: actual=15 expected=15 (exact)
+PASS  trace.failures: actual=0 expected=0 (exact)
+
+43 passed, 0 failed.
+Paper-level numerical audit PASSED for the retained v2 checks.
+== Paper-level reproduction complete ==
+2026年12月 3日 星期四 13时13分33秒 UTC

@@ -1,0 +1,160 @@
+{
+  "schema": "crisistrace-nested-decomposition/v1",
+  "phase": "4.7",
+  "created_at": "2026-12-03T05:16:00.644Z",
+  "model_version": "crisistrace-model/v1",
+  "scenario": {
+    "id": "SYN-05",
+    "file": "benchmarks/scenarios/SYN-05.json",
+    "scenario_id": "syn-05-threat-feedback"
+  },
+  "design": {
+    "schema": "crisistrace-sampling-design/v1",
+    "design_id": "design-4aa87bb1edb1635e",
+    "description": "Exploratory uniform ranges; not empirical distributions.",
+    "sampling_strategy": "random",
+    "independence_assumption": "assumed_independent",
+    "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+    "parameters": [
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.55,
+        "upper": 0.95,
+        "fixed_value": 0.78,
+        "mean": 0.78,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.3,
+        "upper": 0.8,
+        "fixed_value": 0.55,
+        "mean": 0.55,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.5,
+        "upper": 0.9,
+        "fixed_value": 0.72,
+        "mean": 0.72,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.25,
+        "upper": 0.75,
+        "fixed_value": 0.5,
+        "mean": 0.5,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "初始信任",
+        "distribution": "uniform",
+        "lower": 0.05,
+        "upper": 0.3,
+        "fixed_value": 0.1,
+        "mean": 0.1,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      }
+    ],
+    "joint_distribution": null,
+    "correlation": null
+  },
+  "outer_parameter_samples": 300,
+  "inner_random_replications": 10,
+  "base_seed": 50004,
+  "inner_seed_rule": "模拟种子(base, k) for k=0..9, shared across outer samples as common random numbers",
+  "原始": {
+    "m": 300,
+    "r": 10,
+    "grand_mean": 63.029390000000056,
+    "SSB": 358068.39421370014,
+    "SSW": 2127331.7693700003,
+    "MSB": 1197.5531579053516,
+    "MSW": 787.9006553222224,
+    "sigma2_within": 787.9006553222224,
+    "sigma2_between": 40.96525025831291,
+    "total_component_sum": 828.8659055805354,
+    "total_sample_variance": 828.7429688508622,
+    "between_share_raw": 0.04942325409032353,
+    "within_share_raw": 0.9505767459096764,
+    "negative_between_component": false,
+    "conditional_means": {
+      "n": 300,
+      "mean": 63.029390000000056,
+      "variance": 119.75531579053516,
+      "sd": 10.943277196093279,
+      "min": 37.018,
+      "max": 89.465,
+      "q025": 44.777,
+      "q975": 80.64599999999999
+    },
+    "conditional_variances": {
+      "n": 300,
+      "mean": 787.900655322223,
+      "variance": 8399.240537228967,
+      "sd": 91.64737059637318,
+      "min": 362.42001000000005,
+      "max": 1075.25709,
+      "q025": 539.361738888889,
+      "q975": 948.7071344444446
+    }
+  },
+  "bootstrap_intervals": {
+    "sigma2_between": {
+      "lower": 25.395386940854713,
+      "upper": 55.553735213474376,
+      "method": "cluster_bootstrap_over_outer_parameter_samples",
+      "iterations": 1000,
+      "seed": 20261204
+    },
+    "sigma2_within": {
+      "lower": 777.5684409407407,
+      "upper": 798.6279102814815,
+      "method": "cluster_bootstrap_over_outer_parameter_samples",
+      "iterations": 1000,
+      "seed": 20261204
+    },
+    "between_share_raw": {
+      "lower": 0.03106519087942517,
+      "upper": 0.06593929802099242,
+      "method": "cluster_bootstrap_over_outer_parameter_samples",
+      "iterations": 1000,
+      "seed": 20261204
+    },
+    "within_share_raw": {
+      "lower": 0.9340228873735974,
+      "upper": 0.968885609474611,
+      "method": "cluster_bootstrap_over_outer_parameter_samples",
+      "iterations": 1000,
+      "seed": 20261204
+    }
+  },
+  "estimator_note": "Balanced one-way random-effects ANOVA. sigma2_within=MSW; sigma2_between=(MSB-MSW)/r. Raw negative components are reported, not truncated. The cluster bootstrap resamples outer parameter rows; it is an estimator-error diagnostic, not a population interval.",
+  "boundary": "Nested model-internal decomposition. It is not an empirical variance decomposition and does not identify real-world causal contributions."
+}

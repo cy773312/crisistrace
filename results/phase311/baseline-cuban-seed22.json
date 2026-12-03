@@ -1,0 +1,114 @@
+{
+  "seed": 22,
+  "outcome": "妥协降级",
+  "finalTension": 26.8,
+  "peakTension": 88.11,
+  "rounds": [
+    {
+      "round": 1,
+      "tension": 26.38,
+      "delta": -7.62,
+      "actions": [
+        "us:signal",
+        "ussr:negotiate",
+        "cuba:concede"
+      ]
+    },
+    {
+      "round": 2,
+      "tension": 39.02,
+      "delta": 12.64,
+      "actions": [
+        "us:negotiate",
+        "ussr:limited",
+        "cuba:limited"
+      ]
+    },
+    {
+      "round": 3,
+      "tension": 55.96,
+      "delta": 16.94,
+      "actions": [
+        "us:coalition",
+        "ussr:limited",
+        "cuba:limited"
+      ]
+    },
+    {
+      "round": 4,
+      "tension": 81.81,
+      "delta": 25.85,
+      "actions": [
+        "us:limited",
+        "ussr:full",
+        "cuba:full"
+      ]
+    },
+    {
+      "round": 5,
+      "tension": 88.11,
+      "delta": 6.3,
+      "actions": [
+        "us:signal",
+        "ussr:full",
+        "cuba:signal"
+      ]
+    },
+    {
+      "round": 6,
+      "tension": 80.76,
+      "delta": -7.35,
+      "actions": [
+        "us:negotiate",
+        "ussr:signal",
+        "cuba:full"
+      ]
+    },
+    {
+      "round": 7,
+      "tension": 52.22,
+      "delta": -28.54,
+      "actions": [
+        "us:coalition",
+        "ussr:coalition",
+        "cuba:coalition"
+      ]
+    },
+    {
+      "round": 8,
+      "tension": 42.37,
+      "delta": -9.85,
+      "actions": [
+        "us:coalition",
+        "ussr:signal",
+        "cuba:coalition"
+      ]
+    },
+    {
+      "round": 9,
+      "tension": 32.96,
+      "delta": -9.41,
+      "actions": [
+        "us:signal",
+        "ussr:coalition",
+        "cuba:negotiate"
+      ]
+    },
+    {
+      "round": 10,
+      "tension": 26.8,
+      "delta": -6.16,
+      "actions": [
+        "us:signal",
+        "ussr:coalition",
+        "cuba:concede"
+      ]
+    }
+  ],
+  "eventCount": 0,
+  "mc": {
+    "escalation": 0.2,
+    "meanFinal": 59.3,
+    "meanPeak": 80.75
+  }
+}

@@ -1,0 +1,28 @@
+
+ RUN  v2.1.9 /private/tmp/crisistrace-baseline-2026-12-02/pro
+
+ ✓ tests/llmClient.protest.js (8 tests) 3ms
+ ✓ tests/agentModel.protest.js (11 tests) 3ms
+ ✓ tests/vanEvera.protest.js (12 tests) 2ms
+ ✓ tests/evidence.protest.js (20 tests) 4ms
+ ✓ tests/sessionStore.protest.js (7 tests) 17ms
+ ✓ tests/validation.protest.js (20 tests) 15ms
+ ✓ tests/exportRecord.protest.js (10 tests) 35ms
+ ✓ tests/importRecord.protest.js (8 tests) 38ms
+ ✓ tests/simulation.protest.js (20 tests) 148ms
+ ✓ tests/bayes.protest.js (8 tests) 6ms
+ ✓ tests/mechanism.protest.js (9 tests) 15ms
+ ✓ tests/diagnostics.protest.js (7 tests) 14ms
+ ✓ tests/monteCarlo.protest.js (11 tests) 445ms
+ ✓ tests/evidencePanel.protest.jsx (2 tests) 82ms
+stderr | tests/uiResilience.protest.jsx > 自动保存落盘 > pagehide 时立即写入，不等 600ms 防抖
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+ ✓ tests/uiResilience.protest.jsx (13 tests) 310ms
+
+ Test Files  15 passed (15)
+      Tests  166 passed (166)
+   Start at  22:36:15
+   Duration  1.31s (transform 357ms, setup 0ms, collect 947ms, tests 1.14s, environment 622ms, prepare 720ms)
+

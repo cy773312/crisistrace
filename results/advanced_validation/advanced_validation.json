@@ -1,0 +1,254 @@
+{
+  "schema": "crisistrace-advanced-validation/v1",
+  "generated_at": "2026-12-02T14:49:20.021Z",
+  "boundary": [
+    "All results are synthetic or model-internal software checks.",
+    "No empirical calibration or empirical posterior is claimed.",
+    "Sobol indices are variance shares under the declared input distribution."
+  ],
+  "beta": {
+    "cdf_at_0_5": 0.8906249999999996,
+    "quantile_at_0_5": 0.26444998329543523,
+    "round_trip_abs_error": 2.8738122992422177e-13,
+    "sample_mean": 0.28493844640910027,
+    "theoretical_mean": 0.2857142857142857,
+    "sample_variance": 0.02557393571044825,
+    "theoretical_variance": 0.025510204081632654
+  },
+  "copula": {
+    "target_correlation": 0.8,
+    "empirical_correlation": 0.8077616458375615,
+    "n": 5000
+  },
+  "sobol_ishigami": {
+    "N": 4096,
+    "cost": 32768,
+    "first_order": [
+      {
+        "key": "scenario::x1",
+        "name": "x1",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.3269855128946299,
+        "ci95": {
+          "下限": 0.2828085794163351,
+          "上限": 0.37049023245920976
+        }
+      },
+      {
+        "key": "scenario::x2",
+        "name": "x2",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.47779905896518254,
+        "ci95": {
+          "下限": 0.4419382095278061,
+          "上限": 0.5201688943721615
+        }
+      },
+      {
+        "key": "scenario::x3",
+        "name": "x3",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": -0.024220266077761794,
+        "ci95": {
+          "下限": -0.05329182063294447,
+          "上限": 0.019620659330238356
+        }
+      }
+    ],
+    "total_effect": [
+      {
+        "key": "scenario::x1",
+        "name": "x1",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.5678821278819423,
+        "ci95": {
+          "下限": 0.52686330206203,
+          "上限": 0.6097413594767594
+        }
+      },
+      {
+        "key": "scenario::x2",
+        "name": "x2",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.44450977172789014,
+        "ci95": {
+          "下限": 0.42414074076969976,
+          "上限": 0.46589597562188545
+        }
+      },
+      {
+        "key": "scenario::x3",
+        "name": "x3",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.25516054169057145,
+        "ci95": {
+          "下限": 0.2408413856546229,
+          "上限": 0.27013870233962134
+        }
+      }
+    ],
+    "analytic_first_order": [
+      0.3139,
+      0.4424,
+      0
+    ],
+    "analytic_total_effect": [
+      0.5576,
+      0.4424,
+      0.2437
+    ],
+    "max_abs_first_order_error": 0.03539905896518253,
+    "converged": false
+  },
+  "sobol_linear": {
+    "N": 8192,
+    "cost": 49152,
+    "first_order": [
+      {
+        "key": "scenario::x1",
+        "name": "x1",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.18487515353609246,
+        "ci95": {
+          "下限": 0.15623405529421885,
+          "上限": 0.22474155314109157
+        }
+      },
+      {
+        "key": "scenario::x2",
+        "name": "x2",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.8338543485095071,
+        "ci95": {
+          "下限": 0.7608447951903893,
+          "上限": 0.8856989075837719
+        }
+      }
+    ],
+    "total_effect": [
+      {
+        "key": "scenario::x1",
+        "name": "x1",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.2016994862601136,
+        "ci95": {
+          "下限": 0.19609311544953018,
+          "上限": 0.20837040235710508
+        }
+      },
+      {
+        "key": "scenario::x2",
+        "name": "x2",
+        "actor_id": null,
+        "scope": "scenario",
+        "estimate": 0.8138028520591088,
+        "ci95": {
+          "下限": 0.7926030880379139,
+          "上限": 0.8336940845816914
+        }
+      }
+    ],
+    "analytic_first_order": [
+      0.2,
+      0.8
+    ]
+  },
+  "mcmc": {
+    "posterior": [
+      {
+        "name": "x",
+        "mean": 0.0035437538326956244,
+        "sd": 1.040788033823803,
+        "median": 0.0199804476582226,
+        "q025": -2.0557094737158677,
+        "q975": 1.9816049582076067
+      },
+      {
+        "name": "y",
+        "mean": 0.0029302646847361373,
+        "sd": 0.9548298410386923,
+        "median": -0.007770709843331839,
+        "q025": -1.920236629106827,
+        "q975": 1.937788312840414
+      }
+    ],
+    "rhat": [
+      1.0049880633890111,
+      1.00121728921004
+    ],
+    "ess": [
+      882.3070970927632,
+      1026.8543468300809
+    ],
+    "acceptance": [
+      0.757,
+      0.754125,
+      0.76075,
+      0.761875
+    ],
+    "warnings": []
+  },
+  "calibration": {
+    "best": {
+      "values": [
+        {
+          "key": "a",
+          "value": 1.9916757515049541
+        },
+        {
+          "key": "b",
+          "value": 1.0251675822946709
+        }
+      ],
+      "metrics": {
+        "y": 5.008519085304579,
+        "a_value": 1.9916757515049541
+      },
+      "loss": 0.000020226270828886203,
+      "residuals": [
+        {
+          "name": "y",
+          "target": 5,
+          "simulated": 5.008519085304579,
+          "relative_error": 0.0017038170609158243,
+          "squared_error": 0.0000029029925770678377,
+          "weight": 1,
+          "tolerance": 0.0001,
+          "within_tolerance": false
+        },
+        {
+          "name": "a_value",
+          "target": 2,
+          "simulated": 1.9916757515049541,
+          "relative_error": -0.004162124247522936,
+          "squared_error": 0.000017323278251818366,
+          "weight": 1,
+          "tolerance": 0.0001,
+          "within_tolerance": false
+        }
+      ],
+      "seeds": [
+        25461492
+      ],
+      "iteration": 244
+    },
+    "usedEvaluations": 250,
+    "budget": 400,
+    "warnings": [
+      "Targets are empirical inputs supplied by the researcher; the system does not generate or infer targets.",
+      "Calibration is not causal identification; matching target values does not establish a causal mechanism.",
+      "Synthetic model recovery is not empirical validation.",
+      "Fewer than three empirical targets were supplied; the calibration is weakly constrained.",
+      "The best candidate did not satisfy all target tolerances within the evaluation budget."
+    ]
+  }
+}

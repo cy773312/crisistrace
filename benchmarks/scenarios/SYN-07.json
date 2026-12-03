@@ -1,0 +1,227 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-07",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Repeated escalation feedback",
+  "research_purpose": "Exercise escalation loops, interaction events, and the early-termination rule.",
+  "theoretical_motivation": "Spiral models predict repeated escalation when threat and resolve are high and trust is low.",
+  "initial_conditions": [
+    "All actors have high resolve and low trust.",
+    "Initial tension is high but below 96.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "角色": "修正主义者",
+        "能力": 0.8,
+        "决心": 0.9,
+        "风险容忍": 0.65,
+        "初始信任": 0.1,
+        "立场": 86
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "角色": "修正主义者",
+        "能力": 0.72,
+        "决心": 0.86,
+        "风险容忍": 0.6,
+        "初始信任": 0.12,
+        "立场": 84
+      },
+      {
+        "id": "gamma",
+        "名称": "Actor Gamma",
+        "角色": "修正主义者",
+        "能力": 0.62,
+        "决心": 0.82,
+        "风险容忍": 0.58,
+        "初始信任": 0.14,
+        "立场": 82
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN07-P1",
+    "SYN07-P2",
+    "SYN07-P3"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN07-P1",
+      "property": "Early termination is a rule, not a finding.",
+      "assertion": "If tension ≥ 96 at round ≥ 3, the run stops with a Termination event.",
+      "basis": "dynamics/termination.js.",
+      "guaranteed": false
+    },
+    {
+      "id": "SYN07-P2",
+      "property": "High-aggression actions are available.",
+      "assertion": "The action set includes limited and full escalation.",
+      "basis": "Scenario action set.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN07-P3",
+      "property": "Repeated escalation is not guaranteed across seeds.",
+      "assertion": "Softmax sampling can produce restraint even under escalation-favoring parameters.",
+      "basis": "Frozen decision rule.",
+      "guaranteed": false
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "Early termination may not occur.",
+    "The run may end at maximum rounds in sustained confrontation."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "The scenario is designed to exercise a path; it does not estimate the frequency of real escalation."
+  ],
+  "scenario": {
+    "id": "syn-07-repeated-escalation",
+    "name": "SYN-07 Repeated Escalation Feedback",
+    "shortName": "SYN-07 Escalation",
+    "era": "Synthetic benchmark",
+    "tag": "Escalation",
+    "background": "Three actors have high resolve, low trust, and permissive risk tolerance. The scenario is designed to exercise repeated high-aggression interaction and possible early termination.",
+    "question": "Can the model generate repeated escalation and early termination under high-resolve, low-trust parameters?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–10",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "delay",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "All actors have high resolve and low trust.",
+      "Initial tension is high but below 96.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "简称": "AL",
+        "角色": "修正主义者",
+        "颜色": "#5B8DEF",
+        "能力": 0.8,
+        "决心": 0.9,
+        "风险容忍": 0.65,
+        "初始信任": 0.1,
+        "立场": 86,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.35
+          },
+          {
+            "名称": "Regime",
+            "权重": 0.15
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "简称": "BE",
+        "角色": "修正主义者",
+        "颜色": "#E0677A",
+        "能力": 0.72,
+        "决心": 0.86,
+        "风险容忍": 0.6,
+        "初始信任": 0.12,
+        "立场": 84,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.35
+          },
+          {
+            "名称": "Regime",
+            "权重": 0.15
+          }
+        ]
+      },
+      {
+        "id": "gamma",
+        "名称": "Actor Gamma",
+        "简称": "GA",
+        "角色": "修正主义者",
+        "颜色": "#E3B45C",
+        "能力": 0.62,
+        "决心": 0.82,
+        "风险容忍": 0.58,
+        "初始信任": 0.14,
+        "立场": 82,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.35
+          },
+          {
+            "名称": "Regime",
+            "权重": 0.15
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 10,
+      "温度": 0.45,
+      "学习率": 0.12,
+      "初始紧张度": 60,
+      "初始合作度": 0.12,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-03",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Resolve asymmetry",
+  "research_purpose": "Test the score-level effect of a resolve difference without treating resolve as an empirical measurement.",
+  "theoretical_motivation": "Resolve and credibility are central to crisis bargaining, but the model operationalizes resolve as a score input.",
+  "initial_conditions": [
+    "Actor alpha has high resolve; actor beta has low resolve.",
+    "Capability, risk tolerance, trust, stance, interests, and the action set are equal.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "High-Resolve Actor",
+        "角色": "现状维护者",
+        "能力": 0.6,
+        "决心": 0.9,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 70
+      },
+      {
+        "id": "beta",
+        "名称": "Low-Resolve Actor",
+        "角色": "现状维护者",
+        "能力": 0.6,
+        "决心": 0.25,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 70
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN03-P1",
+    "SYN03-P2"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN03-P1",
+      "property": "Resolve affects the credibility term only.",
+      "assertion": "The utility decomposition includes action.aggression × resolve × 0.7 in the credibility term.",
+      "basis": "decision/scoring.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN03-P2",
+      "property": "Resolve asymmetry does not guarantee asymmetric outcomes.",
+      "assertion": "Softmax sampling, risk, and interaction feedback can produce many paths.",
+      "basis": "Frozen stochastic decision rule.",
+      "guaranteed": false
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "The low-resolve actor can still choose high-aggression actions.",
+    "The outcome label may be identical across seeds despite different action paths."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "Resolve is a fixed scenario parameter, not a belief or a learning outcome."
+  ],
+  "scenario": {
+    "id": "syn-03-resolve-asymmetry",
+    "name": "SYN-03 Resolve Asymmetry",
+    "shortName": "SYN-03 Resolve",
+    "era": "Synthetic benchmark",
+    "tag": "Asymmetry",
+    "background": "Two actors differ only in resolve. Resolve increases the reputational benefit of high-aggression actions; it is not a direct measure of real-world determination.",
+    "question": "How does resolve asymmetry alter action scores when capability is equal?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–8",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Actor alpha has high resolve; actor beta has low resolve.",
+      "Capability, risk tolerance, trust, stance, interests, and the action set are equal.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "High-Resolve Actor",
+        "简称": "HR",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.6,
+        "决心": 0.9,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 70,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.45
+          },
+          {
+            "名称": "Credibility",
+            "权重": 0.35
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.2
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Low-Resolve Actor",
+        "简称": "LR",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.6,
+        "决心": 0.25,
+        "风险容忍": 0.4,
+        "初始信任": 0.5,
+        "立场": 70,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.45
+          },
+          {
+            "名称": "Credibility",
+            "权重": 0.35
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 8,
+      "温度": 0.3,
+      "学习率": 0.12,
+      "初始紧张度": 38,
+      "初始合作度": 0.5,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

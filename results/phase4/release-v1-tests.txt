@@ -1,0 +1,99 @@
+
+ RUN  v2.1.9 /private/tmp/crisistrace-release-v1/pro
+
+ ✓ tests/evidence.protest.js (31 tests) 4ms
+ ✓ tests/agents/decision.protest.js (14 tests) 9ms
+ ✓ tests/uncertainty/design.protest.js (24 tests) 37ms
+ ✓ tests/agents/interaction.protest.js (21 tests) 5ms
+ ✓ tests/mechanisms/matching.protest.js (15 tests) 22ms
+ ✓ tests/bayesian/multievidence.protest.js (14 tests) 8ms
+ ✓ tests/uncertainty/sobol.protest.js (14 tests) 289ms
+ ✓ tests/uncertainty/mcmc.protest.js (18 tests) 185ms
+ ✓ tests/counterfactual/branch.protest.js (14 tests) 76ms
+ ✓ tests/validation.protest.js (23 tests) 79ms
+ ✓ tests/uncertainty/morris.protest.js (18 tests) 98ms
+ ✓ tests/agents/engine.protest.js (10 tests) 49ms
+ ✓ tests/simulation.protest.js (20 tests) 213ms
+ ✓ tests/exportRecord.protest.js (17 tests) 361ms
+ ✓ tests/counterfactual/intervention.protest.js (13 tests) 26ms
+ ✓ tests/uncertainty/calibration.protest.js (12 tests) 22ms
+ ✓ tests/uncertainty/monteCarlo.protest.js (15 tests) 611ms
+ ✓ tests/dynamics/belief.protest.js (12 tests) 3ms
+ ✓ tests/bayesian/update.protest.js (14 tests) 6ms
+ ✓ tests/bayesian/hypothesis.protest.js (12 tests) 3ms
+ ✓ tests/dynamics/dynamics.protest.js (13 tests) 222ms
+ ✓ tests/bayesian/adapters.protest.js (10 tests) 6ms
+ ✓ tests/agents/actorState.protest.js (11 tests) 9ms
+ ✓ tests/counterfactual/extreme.protest.js (8 tests) 62ms
+ ✓ tests/dynamics/information.protest.js (7 tests) 16ms
+ ✓ tests/agentModel.protest.js (11 tests) 9ms
+ ✓ tests/bayesian/evidence.protest.js (12 tests) 3ms
+ ✓ tests/integration/provenance.protest.js (9 tests) 81ms
+ ✓ tests/bayesian/core.protest.js (14 tests) 5ms
+ ✓ tests/uncertainty/statistics.protest.js (11 tests) 13ms
+ ✓ tests/counterfactual/compare.protest.js (9 tests) 88ms
+ ✓ tests/integration/bundle.protest.js (11 tests) 963ms
+ ✓ tests/agents/scheduler.protest.js (7 tests) 8ms
+ ✓ tests/importRecord.protest.js (9 tests) 351ms
+ ✓ tests/integration/replay.protest.js (12 tests) 377ms
+ ✓ tests/mechanisms/integration.protest.js (6 tests) 89ms
+ ✓ tests/tracing/tracing.protest.js (6 tests) 31ms
+ ✓ tests/llmClient.protest.js (8 tests) 4ms
+ ✓ tests/end_to_end/workflow.protest.js (6 tests) 1225ms
+   ✓ 端到端研究工作流 > 场景 → 推演 → 事件 → 候选机制 → 证据 → 贝叶斯 → 反事实 → 不确定性 → 研究包 417ms
+ ✓ tests/sessionStore.protest.js (8 tests) 37ms
+ ✓ tests/counterfactual/randomness.protest.js (8 tests) 279ms
+ ✓ tests/tracing/integrity.protest.js (9 tests) 65ms
+ ✓ tests/bayesian/schema.protest.js (4 tests) 4ms
+ ✓ tests/mechanisms/template.protest.js (7 tests) 6ms
+ ✓ tests/vanEvera.protest.js (13 tests) 5ms
+ ✓ tests/bayes.protest.js (10 tests) 7ms
+ ✓ tests/mechanism.protest.js (10 tests) 27ms
+ ✓ tests/tracing/query.protest.js (5 tests) 19ms
+ ✓ tests/uncertainty/beta.protest.js (9 tests) 822ms
+   ✓ Beta · 分位数与逆变换抽样 > 逆变换抽样大样本均值/方差接近解析值 808ms
+ ✓ tests/uncertainty/copula.protest.js (9 tests) 1506ms
+   ✓ Copula · 抽样 > 单位相关矩阵产生近似独立的抽样 690ms
+   ✓ Copula · 抽样 > 2×2 相关 0.8 的经验 Pearson 相关接近 0.8 343ms
+   ✓ Copula · 抽样 > 各边缘分布的 ppf 被正确应用 459ms
+ ✓ tests/uncertainty/uncertainty.protest.js (6 tests) 460ms
+ ✓ tests/mechanisms/review.protest.js (8 tests) 2ms
+ ✓ tests/bayesian/sensitivity.protest.js (5 tests) 4ms
+ ✓ tests/tracing/eventSchema.protest.js (4 tests) 65ms
+ ✓ tests/counterfactual/baseline.protest.js (7 tests) 197ms
+ ✓ tests/integration/boundary.protest.js (9 tests) 5ms
+ ✓ tests/bayesSensitivity.protest.js (7 tests) 6ms
+ ✓ tests/diagnostics.protest.js (7 tests) 29ms
+ ✓ tests/uncertainty/distributions.protest.js (7 tests) 129ms
+ ✓ tests/bayesian/vanEvera.protest.js (9 tests) 4ms
+ ✓ tests/counterfactual/schema.protest.js (4 tests) 27ms
+ ✓ tests/mechanisms/compare.protest.js (6 tests) 6ms
+ ✓ tests/exportRecordEnglish.protest.js (7 tests) 419ms
+ ✓ tests/monteCarlo.protest.js (11 tests) 949ms
+ ✓ tests/dynamics/signals.protest.js (4 tests) 9ms
+ ✓ tests/tracing/performance.protest.js (2 tests) 32ms
+ ✓ tests/counterfactual/paired.protest.js (5 tests) 583ms
+ ✓ tests/counterfactual/serialization.protest.js (3 tests) 51ms
+ ✓ tests/reproducibility.protest.js (6 tests) 316ms
+ ✓ tests/integration/schema.protest.js (3 tests) 84ms
+ ✓ tests/uncertainty/localSensitivity.protest.js (5 tests) 533ms
+ ✓ tests/bayesPanel.protest.jsx (1 test) 62ms
+ ✓ tests/evidencePanel.protest.jsx (2 tests) 101ms
+ ✓ tests/counterfactualPanel.protest.jsx (3 tests) 132ms
+ ✓ tests/mechanisms/ui.protest.jsx (2 tests) 234ms
+ ✓ tests/integration/exportPanel.protest.jsx (3 tests) 426ms
+stderr | tests/uiResilience.protest.jsx > 自动保存落盘 > pagehide 时立即写入，不等 600ms 防抖
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+ ✓ tests/uiResilience.protest.jsx (13 tests) 388ms
+ ✓ tests/uncertaintyPanel.protest.jsx (10 tests) 3244ms
+   ✓ 不确定性面板 > 切换到均匀设计后可运行分解 337ms
+   ✓ 不确定性面板 > 可运行校准（研究者输入目标） 788ms
+   ✓ 不确定性面板 > 可运行局部敏感性 1339ms
+
+ Test Files  78 passed (78)
+      Tests  762 passed (762)
+   Start at  23:49:24
+   Duration  7.46s (transform 1.63s, setup 0ms, collect 8.34s, tests 16.94s, environment 4.13s, prepare 3.35s)
+

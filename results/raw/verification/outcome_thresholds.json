@@ -1,0 +1,391 @@
+{
+  "generated_at": "2026-12-02T16:07:31.234Z",
+  "n_cases": 5000,
+  "default_labels": {
+    "危机降级": 1363,
+    "冲突升级": 1203,
+    "僵持": 826,
+    "不对称妥协": 814,
+    "妥协降级": 465,
+    "持续对抗": 329
+  },
+  "thresholds": {
+    "冲突升级最终紧张度": 82,
+    "冲突升级末端平均": 0.62,
+    "冲突升级趋势": 0.08,
+    "冲突升级峰值": 90,
+    "冲突升级峰值最终": 70,
+    "妥协降级末端平均": 0.22,
+    "危机降级最终紧张度": 32,
+    "持续对抗趋势": 0.12,
+    "强硬方攻击性": 0.6,
+    "让步方攻击性": 0.12
+  },
+  "variants": {
+    "escalation_final_low": {
+      "patch": {
+        "冲突升级最终紧张度": 78
+      },
+      "changed": 134,
+      "rate": 0.0268,
+      "transitions": {
+        "持续对抗->冲突升级": 18,
+        "不对称妥协->冲突升级": 47,
+        "僵持->冲突升级": 53,
+        "妥协降级->冲突升级": 16
+      }
+    },
+    "escalation_final_high": {
+      "patch": {
+        "冲突升级最终紧张度": 86
+      },
+      "changed": 130,
+      "rate": 0.026,
+      "transitions": {
+        "冲突升级->持续对抗": 20,
+        "冲突升级->僵持": 44,
+        "冲突升级->不对称妥协": 42,
+        "冲突升级->妥协降级": 24
+      }
+    },
+    "escalation_end_low": {
+      "patch": {
+        "冲突升级末端平均": 0.56
+      },
+      "changed": 84,
+      "rate": 0.0168,
+      "transitions": {
+        "危机降级->冲突升级": 38,
+        "持续对抗->冲突升级": 44,
+        "僵持->冲突升级": 2
+      }
+    },
+    "escalation_end_high": {
+      "patch": {
+        "冲突升级末端平均": 0.68
+      },
+      "changed": 56,
+      "rate": 0.0112,
+      "transitions": {
+        "冲突升级->持续对抗": 31,
+        "冲突升级->危机降级": 23,
+        "冲突升级->僵持": 2
+      }
+    },
+    "escalation_trend_low": {
+      "patch": {
+        "冲突升级趋势": 0.04
+      },
+      "changed": 11,
+      "rate": 0.0022,
+      "transitions": {
+        "僵持->冲突升级": 2,
+        "危机降级->冲突升级": 8,
+        "不对称妥协->冲突升级": 1
+      }
+    },
+    "escalation_trend_high": {
+      "patch": {
+        "冲突升级趋势": 0.12
+      },
+      "changed": 4,
+      "rate": 0.0008,
+      "transitions": {
+        "冲突升级->危机降级": 2,
+        "冲突升级->僵持": 2
+      }
+    },
+    "escalation_peak_low": {
+      "patch": {
+        "冲突升级峰值": 85
+      },
+      "changed": 86,
+      "rate": 0.0172,
+      "transitions": {
+        "不对称妥协->冲突升级": 21,
+        "持续对抗->冲突升级": 21,
+        "僵持->冲突升级": 37,
+        "妥协降级->冲突升级": 7
+      }
+    },
+    "escalation_peak_high": {
+      "patch": {
+        "冲突升级峰值": 95
+      },
+      "changed": 94,
+      "rate": 0.0188,
+      "transitions": {
+        "冲突升级->妥协降级": 9,
+        "冲突升级->不对称妥协": 33,
+        "冲突升级->僵持": 33,
+        "冲突升级->持续对抗": 19
+      }
+    },
+    "peak_final_low": {
+      "patch": {
+        "冲突升级峰值最终": 65
+      },
+      "changed": 83,
+      "rate": 0.0166,
+      "transitions": {
+        "不对称妥协->冲突升级": 30,
+        "僵持->冲突升级": 29,
+        "妥协降级->冲突升级": 11,
+        "持续对抗->冲突升级": 13
+      }
+    },
+    "peak_final_high": {
+      "patch": {
+        "冲突升级峰值最终": 75
+      },
+      "changed": 96,
+      "rate": 0.0192,
+      "transitions": {
+        "冲突升级->妥协降级": 15,
+        "冲突升级->不对称妥协": 29,
+        "冲突升级->僵持": 34,
+        "冲突升级->持续对抗": 18
+      }
+    },
+    "compromise_end_low": {
+      "patch": {
+        "妥协降级末端平均": 0.16
+      },
+      "changed": 277,
+      "rate": 0.0554,
+      "transitions": {
+        "妥协降级->僵持": 111,
+        "妥协降级->危机降级": 129,
+        "妥协降级->不对称妥协": 36,
+        "妥协降级->持续对抗": 1
+      }
+    },
+    "compromise_end_high": {
+      "patch": {
+        "妥协降级末端平均": 0.28
+      },
+      "changed": 574,
+      "rate": 0.1148,
+      "transitions": {
+        "危机降级->妥协降级": 229,
+        "僵持->妥协降级": 179,
+        "不对称妥协->妥协降级": 156,
+        "持续对抗->妥协降级": 10
+      }
+    },
+    "crisis_final_low": {
+      "patch": {
+        "危机降级最终紧张度": 26
+      },
+      "changed": 225,
+      "rate": 0.045,
+      "transitions": {
+        "危机降级->不对称妥协": 88,
+        "危机降级->僵持": 88,
+        "危机降级->持续对抗": 49
+      }
+    },
+    "crisis_final_high": {
+      "patch": {
+        "危机降级最终紧张度": 38
+      },
+      "changed": 259,
+      "rate": 0.0518,
+      "transitions": {
+        "僵持->危机降级": 115,
+        "持续对抗->危机降级": 38,
+        "不对称妥协->危机降级": 106
+      }
+    },
+    "sustained_trend_low": {
+      "patch": {
+        "持续对抗趋势": 0.06
+      },
+      "changed": 244,
+      "rate": 0.0488,
+      "transitions": {
+        "不对称妥协->持续对抗": 108,
+        "僵持->持续对抗": 136
+      }
+    },
+    "sustained_trend_high": {
+      "patch": {
+        "持续对抗趋势": 0.18
+      },
+      "changed": 154,
+      "rate": 0.0308,
+      "transitions": {
+        "持续对抗->不对称妥协": 72,
+        "持续对抗->僵持": 82
+      }
+    },
+    "hard_low": {
+      "patch": {
+        "强硬方攻击性": 0.5
+      },
+      "changed": 0,
+      "rate": 0,
+      "transitions": {}
+    },
+    "hard_high": {
+      "patch": {
+        "强硬方攻击性": 0.7
+      },
+      "changed": 496,
+      "rate": 0.0992,
+      "transitions": {
+        "不对称妥协->僵持": 496
+      }
+    },
+    "concession_low": {
+      "patch": {
+        "让步方攻击性": 0.06
+      },
+      "changed": 210,
+      "rate": 0.042,
+      "transitions": {
+        "不对称妥协->僵持": 210
+      }
+    },
+    "concession_high": {
+      "patch": {
+        "让步方攻击性": 0.18
+      },
+      "changed": 136,
+      "rate": 0.0272,
+      "transitions": {
+        "僵持->不对称妥协": 136
+      }
+    }
+  },
+  "boundary_cases": [
+    {
+      "label": "final=81.99",
+      "actions": [
+        [
+          "signal"
+        ],
+        [
+          "signal"
+        ]
+      ],
+      "tensions": [
+        10,
+        81.99
+      ],
+      "actual": "僵持"
+    },
+    {
+      "label": "final=82",
+      "actions": [
+        [
+          "signal"
+        ],
+        [
+          "signal"
+        ]
+      ],
+      "tensions": [
+        10,
+        82
+      ],
+      "actual": "冲突升级"
+    },
+    {
+      "label": "end=0.22; negotiate",
+      "actions": [
+        [
+          "negotiate"
+        ],
+        [
+          "negotiate"
+        ]
+      ],
+      "tensions": [
+        40,
+        30
+      ],
+      "actual": "妥协降级"
+    },
+    {
+      "label": "end=0.2201; negotiate",
+      "actions": [
+        [
+          "signal"
+        ],
+        [
+          "signal"
+        ]
+      ],
+      "tensions": [
+        40,
+        30
+      ],
+      "actual": "危机降级"
+    },
+    {
+      "label": "final=31.99",
+      "actions": [
+        [
+          "signal"
+        ],
+        [
+          "signal"
+        ]
+      ],
+      "tensions": [
+        50,
+        31.99
+      ],
+      "actual": "危机降级"
+    },
+    {
+      "label": "final=32",
+      "actions": [
+        [
+          "signal"
+        ],
+        [
+          "signal"
+        ]
+      ],
+      "tensions": [
+        50,
+        32
+      ],
+      "actual": "危机降级"
+    },
+    {
+      "label": "peak=90 final=70",
+      "actions": [
+        [
+          "full"
+        ],
+        [
+          "full"
+        ]
+      ],
+      "tensions": [
+        90,
+        70
+      ],
+      "actual": "冲突升级"
+    },
+    {
+      "label": "peak=89.99 final=70",
+      "actions": [
+        [
+          "full"
+        ],
+        [
+          "full"
+        ]
+      ],
+      "tensions": [
+        89.99,
+        70
+      ],
+      "actual": "僵持"
+    }
+  ]
+}

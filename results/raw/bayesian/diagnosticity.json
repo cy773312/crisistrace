@@ -1,0 +1,105 @@
+{
+  "schema": "crisistrace-diagnosticity/v1",
+  "cases": [
+    {
+      "case_id": "P1-neutral",
+      "prior": 0.4,
+      "p_e_given_h": 0.5,
+      "p_e_given_not_h": 0.5,
+      "likelihood_ratio": 1,
+      "bayes_factor": 1,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P2-strong-support",
+      "prior": 0.3,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "likelihood_ratio": 9,
+      "bayes_factor": 9,
+      "posterior_odds": 3.8571428571428577,
+      "posterior": 0.7941176470588236,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P3-incompatible",
+      "prior": 0.3,
+      "p_e_given_h": 0,
+      "p_e_given_not_h": 0.8,
+      "likelihood_ratio": 0,
+      "bayes_factor": 0,
+      "posterior_odds": 0,
+      "posterior": 0,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P4-single-strong",
+      "prior": 0.4,
+      "p_e_given_h": 0.95,
+      "p_e_given_not_h": 0.05,
+      "likelihood_ratio": 18.999999999999996,
+      "bayes_factor": 18.999999999999996,
+      "posterior_odds": 12.666666666666666,
+      "posterior": 0.926829268292683,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P5-conflicting-items",
+      "prior": 0.4,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "likelihood_ratio": 1,
+      "bayes_factor": 1,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P6-multiple-weak",
+      "prior": 0.4,
+      "p_e_given_h": 0.6,
+      "p_e_given_not_h": 0.5,
+      "likelihood_ratio": 1.7279999999999998,
+      "bayes_factor": 1.7279999999999998,
+      "posterior_odds": 1.152,
+      "posterior": 0.5353159851301115,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P7-zero-zero",
+      "prior": 0.4,
+      "p_e_given_h": 0,
+      "p_e_given_not_h": 0,
+      "likelihood_ratio": null,
+      "bayes_factor": null,
+      "posterior_odds": null,
+      "posterior": null,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P8-infinite-lr",
+      "prior": 0.4,
+      "p_e_given_h": 0.8,
+      "p_e_given_not_h": 0,
+      "likelihood_ratio": "Infinity",
+      "bayes_factor": "Infinity",
+      "posterior_odds": "Infinity",
+      "posterior": 1,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    },
+    {
+      "case_id": "P9-absorbing-prior",
+      "prior": 1,
+      "p_e_given_h": 0.9,
+      "p_e_given_not_h": 0.1,
+      "likelihood_ratio": 9,
+      "bayes_factor": 9,
+      "posterior_odds": null,
+      "posterior": null,
+      "note": "P(E|H), P(H|E), LR, BF, and posterior odds are distinct quantities."
+    }
+  ],
+  "boundary": "These are synthetic researcher-set values, not fixed probabilities for Van Evera test types."
+}

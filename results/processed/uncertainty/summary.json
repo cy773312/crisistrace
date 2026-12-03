@@ -1,0 +1,1915 @@
+{
+  "schema": "crisistrace-phase47-summary/v1",
+  "phase": "4.7",
+  "version": "1.0.0-phase4.7",
+  "created_at": "2026-12-03T05:16:10.185Z",
+  "model_version": "crisistrace-model/v1",
+  "rng": {
+    "generator": {
+      "file": "src/logic/rng.js",
+      "type": "32-bit xorshift variant with arithmetic right shift (s >> 17)",
+      "seed_handling": "Number(seed), truncate, >>> 0; zero state replaced with 0x9e3779b9",
+      "output": "s / 2^32",
+      "frozen": true,
+      "note": "Not canonical xorshift32. No published period, equidistribution, or cryptographic guarantee."
+    },
+    "pooled": {
+      "n": 160000,
+      "mean": 0.4990790842372633,
+      "variance": 0.08342605437943261,
+      "chi_square": {
+        "bins": 20,
+        "counts": [
+          8111,
+          7968,
+          8228,
+          8076,
+          7943,
+          7904,
+          7951,
+          7912,
+          7970,
+          7882,
+          7905,
+          8209,
+          8089,
+          8149,
+          7976,
+          7966,
+          7937,
+          7967,
+          7895,
+          7962
+        ],
+        "expected": 8000,
+        "chi_square": 26.328249999999997,
+        "df": 19,
+        "critical_0_05": 30.144,
+        "pass": true
+      },
+      "ks": {
+        "D": 0.0029052044119685927,
+        "n": 160000,
+        "critical_0_05": 0.0034000000000000002,
+        "pass": true
+      },
+      "autocorrelation": {
+        "n": 160000,
+        "bound_0_05": 0.0049,
+        "lags": [
+          {
+            "lag": 1,
+            "r": -0.0011516933144252502,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 2,
+            "r": 0.0034568286701399955,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 3,
+            "r": 0.00040092288354362277,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 4,
+            "r": 0.0008387457203495598,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 5,
+            "r": -0.0027791006377668216,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 6,
+            "r": -0.004053477921311901,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 7,
+            "r": 0.004330991838851578,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 8,
+            "r": 0.002314034950381095,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 9,
+            "r": 0.00020022375372377358,
+            "bound_0_05": 0.0049,
+            "within": true
+          },
+          {
+            "lag": 10,
+            "r": 0.0007463846526795223,
+            "bound_0_05": 0.0049,
+            "within": true
+          }
+        ],
+        "all_within": true
+      }
+    },
+    "seed_behavior": [
+      {
+        "label": "zero",
+        "input": 0,
+        "first": [
+          0.31659353361465037,
+          0.8755162502638996,
+          0.5401453890372068,
+          0.7620056800078601,
+          0.8105081440880895
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "zero-replacement",
+        "input": 2654435769,
+        "first": [
+          0.31659353361465037,
+          0.8755162502638996,
+          0.5401453890372068,
+          0.7620056800078601,
+          0.8105081440880895
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "one",
+        "input": 1,
+        "first": [
+          0.00006295018829405308,
+          0.015739798778668046,
+          0.42266560392454267,
+          0.8155057488474995,
+          0.6551597700454295
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "negative",
+        "input": -1,
+        "first": [
+          0.00005913502536714077,
+          0.9844969508703798,
+          0.4559874690603465,
+          0.9445271999575198,
+          0.4771870712283999
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "non-integer",
+        "input": 12345.9,
+        "first": [
+          0.776938705239445,
+          0.3951726963277906,
+          0.6557702794671059,
+          0.45510494196787477,
+          0.8560839416459203
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "NaN",
+        "input": null,
+        "first": [
+          0.00006295018829405308,
+          0.015739798778668046,
+          0.42266560392454267,
+          0.8155057488474995,
+          0.6551597700454295
+        ],
+        "finite_in_unit_interval": true
+      },
+      {
+        "label": "Infinity",
+        "input": null,
+        "first": [
+          0.00006295018829405308,
+          0.015739798778668046,
+          0.42266560392454267,
+          0.8155057488474995,
+          0.6551597700454295
+        ],
+        "finite_in_unit_interval": true
+      }
+    ],
+    "seed_domain_overlap": [
+      {
+        "n": 200,
+        "parameter_seed_count": 200,
+        "collisions": 0,
+        "first_collision": null
+      },
+      {
+        "n": 1000,
+        "parameter_seed_count": 1000,
+        "collisions": 0,
+        "first_collision": null
+      },
+      {
+        "n": 5000,
+        "parameter_seed_count": 5000,
+        "collisions": 1,
+        "first_collision": {
+          "simulation_index": 139,
+          "seed": 34818361
+        }
+      }
+    ],
+    "derived_stream_collisions": {
+      "requests": 600,
+      "unique_derived_seeds": 600,
+      "collisions": 0,
+      "examples": []
+    },
+    "duplicate_seed_signatures": {
+      "checked": 1000,
+      "duplicate_signatures": 0
+    },
+    "autocorrelation_failures": [
+      {
+        "seed": 20002,
+        "lags": [
+          {
+            "lag": 5,
+            "r": -0.006341710486752944,
+            "bound_0_05": 0.006198064213930023,
+            "within": false
+          },
+          {
+            "lag": 7,
+            "r": -0.006599804921048537,
+            "bound_0_05": 0.006198064213930023,
+            "within": false
+          },
+          {
+            "lag": 10,
+            "r": 0.007922681441156631,
+            "bound_0_05": 0.006198064213930023,
+            "within": false
+          }
+        ]
+      },
+      {
+        "seed": 20004,
+        "lags": [
+          {
+            "lag": 6,
+            "r": 0.009264314605491843,
+            "bound_0_05": 0.006198064213930023,
+            "within": false
+          }
+        ]
+      }
+    ],
+    "boundary": "Basic empirical checks only. They do not certify the generator, establish independence, or license a period claim."
+  },
+  "randomness": [
+    {
+      "benchmark_id": "SYN-05",
+      "primary": {
+        "escalation": {
+          "count": 2102,
+          "n": 5000,
+          "proportion": 0.4204,
+          "monte_carlo_standard_error": 0.006980885903665809,
+          "wilson_95": {
+            "下限": 0.40678369167927003,
+            "上限": 0.4341385309586329
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.05793000000013,
+          "median": 68.025,
+          "sd": 24.66812193546684,
+          "min": 4.47,
+          "max": 100,
+          "q025": 23.149749999999997,
+          "q05": 27.718,
+          "q25": 47.887499999999996,
+          "q75": 96.11,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3488599259941045,
+          "mean_ci95": {
+            "下限": 67.37416454505168,
+            "上限": 68.74169545494857,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 88.45960199999958,
+          "median": 89.995,
+          "sd": 9.67434297117793,
+          "min": 45.33,
+          "max": 100,
+          "q025": 64.33,
+          "q05": 69.6895,
+          "q25": 82.52,
+          "q75": 96.46,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.13681587036888654,
+          "mean_ci95": {
+            "下限": 88.19144289407656,
+            "上限": 88.7277611059226,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.8328,
+          "median": 10,
+          "sd": 2.296148649309054,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 10,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03247244561077528,
+          "mean_ci95": {
+            "下限": 8.76915400660288,
+            "上限": 8.896445993397121,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13217,
+          "MECH-TRUST-NEGOTIATION": 9098,
+          "MECH-MUTUAL-CONCESSION": 7975,
+          "MECH-DETERRENCE-RESTRAINT": 5901
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        }
+      },
+      "stability_seed": {
+        "escalation": {
+          "count": 2174,
+          "n": 5000,
+          "proportion": 0.4348,
+          "monte_carlo_standard_error": 0.007010691264062339,
+          "wilson_95": {
+            "下限": 0.4211142856052168,
+            "上限": 0.4485858264047239
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.36208600000008,
+          "median": 68.61,
+          "sd": 24.90498156293098,
+          "min": 8.37,
+          "max": 100,
+          "q025": 22.129,
+          "q05": 27.347,
+          "q25": 47.447500000000005,
+          "q75": 96.16,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.35220962696948876,
+          "mean_ci95": {
+            "下限": 67.67175513113988,
+            "上限": 69.05241686886028,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      "diagnostic_single_shared": {
+        "escalation": {
+          "count": 2162,
+          "n": 5000,
+          "proportion": 0.4324,
+          "monte_carlo_standard_error": 0.007006143589736082,
+          "wilson_95": {
+            "下限": 0.41872503127514493,
+            "上限": 0.44617876583945604
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.85182200000008,
+          "median": 68.72999999999999,
+          "sd": 24.727078073608396,
+          "min": 4.47,
+          "max": 100,
+          "q025": 23.60825,
+          "q05": 28.1475,
+          "q25": 48.6675,
+          "q75": 96.38,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.34969369169555375,
+          "mean_ci95": {
+            "下限": 68.1664223642768,
+            "上限": 69.53722163572337,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      "comparison": {
+        "escalation_frequency_difference": 0.01200000000000001,
+        "final_tension_mean_difference": 0.793891999999957,
+        "stability_escalation_frequency_difference": 0.014400000000000024,
+        "stability_final_tension_mean_difference": 0.30415599999994924,
+        "note": "The stream designs and base-seed runs are not pooled. Differences are design-dependent model-internal differences, not random-sample tests."
+      }
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "primary": {
+        "escalation": {
+          "count": 2488,
+          "n": 5000,
+          "proportion": 0.4976,
+          "monte_carlo_standard_error": 0.007070986352695075,
+          "wilson_95": {
+            "下限": 0.48374803023713775,
+            "上限": 0.5114556548675228
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.62416000000015,
+          "median": 76.00999999999999,
+          "sd": 21.028776251140282,
+          "min": 9,
+          "max": 100,
+          "q025": 32.159749999999995,
+          "q05": 37.047,
+          "q25": 58.38,
+          "q75": 96.55,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.29739180574471835,
+          "mean_ci95": {
+            "下限": 74.0412720607405,
+            "上限": 75.2070479392598,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 90.0874400000002,
+          "median": 91.77,
+          "sd": 8.22045537569037,
+          "min": 47.86,
+          "max": 100,
+          "q025": 70.61900000000001,
+          "q05": 74.9295,
+          "q25": 85.25750000000001,
+          "q75": 96.63,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.11625479481184138,
+          "mean_ci95": {
+            "下限": 89.85958060216899,
+            "上限": 90.31529939783141,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.7372,
+          "median": 10,
+          "sd": 2.2879648416492055,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 8,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.032356709092931174,
+          "mean_ci95": {
+            "下限": 8.673780850177854,
+            "上限": 8.800619149822145,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13874,
+          "MECH-DETERRENCE-RESTRAINT": 14195,
+          "MECH-TRUST-NEGOTIATION": 11241,
+          "MECH-MUTUAL-CONCESSION": 9662
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        }
+      },
+      "stability_seed": {
+        "escalation": {
+          "count": 2522,
+          "n": 5000,
+          "proportion": 0.5044,
+          "monte_carlo_standard_error": 0.007070794014818986,
+          "wilson_95": {
+            "下限": 0.4905431862203844,
+            "上限": 0.5182500577544049
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.90489599999982,
+          "median": 76.36,
+          "sd": 21.06158555347601,
+          "min": 12.3,
+          "max": 100,
+          "q025": 32.23375000000001,
+          "q05": 37.977999999999994,
+          "q25": 58.41,
+          "q75": 96.61,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.2978557993480702,
+          "mean_ci95": {
+            "下限": 74.3210986332776,
+            "上限": 75.48869336672205,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      "diagnostic_single_shared": {
+        "escalation": {
+          "count": 2489,
+          "n": 5000,
+          "proportion": 0.4978,
+          "monte_carlo_standard_error": 0.007070999363597765,
+          "wilson_95": {
+            "下限": 0.4839478512191028,
+            "上限": 0.5116555267935027
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.79047800000025,
+          "median": 76.34,
+          "sd": 20.902059495890597,
+          "min": 11.39,
+          "max": 100,
+          "q025": 32.789249999999996,
+          "q05": 37.8095,
+          "q25": 58.60249999999999,
+          "q75": 96.49,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.2955997602061782,
+          "mean_ci95": {
+            "下限": 74.21110246999613,
+            "上限": 75.36985353000436,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      "comparison": {
+        "escalation_frequency_difference": 0.00020000000000003348,
+        "final_tension_mean_difference": 0.16631800000010344,
+        "stability_escalation_frequency_difference": 0.006799999999999973,
+        "stability_final_tension_mean_difference": 0.2807359999996777,
+        "note": "The stream designs and base-seed runs are not pooled. Differences are design-dependent model-internal differences, not random-sample tests."
+      }
+    }
+  ],
+  "parameter": {
+    "fixed": {
+      "label": "fixed",
+      "n": 5000,
+      "seed": 50004,
+      "escalation": {
+        "count": 2183,
+        "n": 5000,
+        "proportion": 0.4366,
+        "monte_carlo_standard_error": 0.007013992301107837,
+        "wilson_95": {
+          "下限": 0.42290644114951303,
+          "上限": 0.4503909070319323
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 5000,
+        "mean": 68.51124600000001,
+        "median": 68.69,
+        "sd": 24.756762853993756,
+        "min": 2.64,
+        "max": 100,
+        "q025": 22.788999999999998,
+        "q05": 26.87,
+        "q25": 48.575,
+        "q75": 96.16,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.3501134978857242,
+        "mean_ci95": {
+          "下限": 67.82502354414399,
+          "上限": 69.19746845585604,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 5000,
+        "mean": 88.56692999999962,
+        "median": 90.03,
+        "sd": 9.789289986244576,
+        "min": 40.58,
+        "max": 100,
+        "q025": 64.49725,
+        "q05": 69.2195,
+        "q25": 83.01,
+        "q75": 96.52,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.13844146664550208,
+        "mean_ci95": {
+          "下限": 88.29558472537443,
+          "上限": 88.8382752746248,
+          "方法": "normal_approximation"
+        }
+      },
+      "round_count": {
+        "n": 5000,
+        "mean": 8.8302,
+        "median": 10,
+        "sd": 2.294083809302663,
+        "min": 3,
+        "max": 10,
+        "q025": 3,
+        "q05": 3,
+        "q25": 10,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.03244324436336359,
+        "mean_ci95": {
+          "下限": 8.766611241047807,
+          "上限": 8.893788758952192,
+          "方法": "normal_approximation"
+        }
+      }
+    },
+    "uniform": {
+      "label": "uniform",
+      "n": 5000,
+      "seed": 50004,
+      "escalation": {
+        "count": 2136,
+        "n": 5000,
+        "proportion": 0.4272,
+        "monte_carlo_standard_error": 0.006995715260071696,
+        "wilson_95": {
+          "下限": 0.4135494393066426,
+          "上限": 0.44096234220138925
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 5000,
+        "mean": 67.58016000000025,
+        "median": 67.61,
+        "sd": 26.105337184190837,
+        "min": 3.81,
+        "max": 100,
+        "q025": 20.479,
+        "q05": 25.17,
+        "q25": 45.7325,
+        "q75": 96.52,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.3691852189620535,
+        "mean_ci95": {
+          "下限": 66.85655697083462,
+          "上限": 68.30376302916588,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 5000,
+        "mean": 87.4947279999997,
+        "median": 89.75,
+        "sd": 11.219866534278708,
+        "min": 40.58,
+        "max": 100,
+        "q025": 59.6,
+        "q05": 64.919,
+        "q25": 81.39250000000001,
+        "q75": 96.7625,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.15867287420792964,
+        "mean_ci95": {
+          "下限": 87.18372916655215,
+          "上限": 87.80572683344724,
+          "方法": "normal_approximation"
+        }
+      },
+      "round_count": {
+        "n": 5000,
+        "mean": 8.744,
+        "median": 10,
+        "sd": 2.3660903779728493,
+        "min": 3,
+        "max": 10,
+        "q025": 3,
+        "q05": 3,
+        "q25": 9,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.03346157102329686,
+        "mean_ci95": {
+          "下限": 8.678415320794338,
+          "上限": 8.809584679205662,
+          "方法": "normal_approximation"
+        }
+      }
+    },
+    "beta": {
+      "label": "beta",
+      "n": 5000,
+      "seed": 50004,
+      "escalation": {
+        "count": 2016,
+        "n": 5000,
+        "proportion": 0.4032,
+        "monte_carlo_standard_error": 0.006937287077813632,
+        "wilson_95": {
+          "下限": 0.38968225088386554,
+          "上限": 0.41686638167077017
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 5000,
+        "mean": 66.68008200000007,
+        "median": 66.43,
+        "sd": 25.137661899676186,
+        "min": 0.95,
+        "max": 100,
+        "q025": 21.02,
+        "q05": 25.619000000000003,
+        "q25": 46.32,
+        "q75": 94.0425,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.3555002238487148,
+        "mean_ci95": {
+          "下限": 65.98330156125658,
+          "上限": 67.37686243874356,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 5000,
+        "mean": 87.65566599999933,
+        "median": 89.625,
+        "sd": 10.300140423071536,
+        "min": 40.58,
+        "max": 100,
+        "q025": 62.437,
+        "q05": 67.367,
+        "q25": 81.58,
+        "q75": 96.15,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.14566598280655116,
+        "mean_ci95": {
+          "下限": 87.37016067369849,
+          "上限": 87.94117132630016,
+          "方法": "normal_approximation"
+        }
+      },
+      "round_count": {
+        "n": 5000,
+        "mean": 8.9082,
+        "median": 10,
+        "sd": 2.2442771923322886,
+        "min": 3,
+        "max": 10,
+        "q025": 3,
+        "q05": 3,
+        "q25": 10,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.03173887243120933,
+        "mean_ci95": {
+          "下限": 8.84599181003483,
+          "上限": 8.970408189965172,
+          "方法": "normal_approximation"
+        }
+      }
+    },
+    "discrete": {
+      "label": "discrete",
+      "n": 5000,
+      "seed": 50004,
+      "escalation": {
+        "count": 2283,
+        "n": 5000,
+        "proportion": 0.4566,
+        "monte_carlo_standard_error": 0.007044379887541557,
+        "wilson_95": {
+          "下限": 0.442831595725864,
+          "上限": 0.47043504325007807
+        },
+        "low_frequency_warning": null
+      },
+      "final_tension": {
+        "n": 5000,
+        "mean": 68.53267799999995,
+        "median": 69.49,
+        "sd": 27.08185956746388,
+        "min": 0.06,
+        "max": 100,
+        "q025": 19.829749999999997,
+        "q05": 24.04,
+        "q25": 44.857499999999995,
+        "q75": 97.3625,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.3829953309459098,
+        "mean_ci95": {
+          "下限": 67.78200715134597,
+          "上限": 69.28334884865393,
+          "方法": "normal_approximation"
+        }
+      },
+      "peak_tension": {
+        "n": 5000,
+        "mean": 87.49216599999967,
+        "median": 90.03,
+        "sd": 12.150841394642802,
+        "min": 32.67,
+        "max": 100,
+        "q025": 58.12,
+        "q05": 61.9975,
+        "q25": 80.6875,
+        "q75": 97.69,
+        "q95": 100,
+        "q975": 100,
+        "standard_error": 0.17183884694548263,
+        "mean_ci95": {
+          "下限": 87.15536185998653,
+          "上限": 87.82897014001281,
+          "方法": "normal_approximation"
+        }
+      },
+      "round_count": {
+        "n": 5000,
+        "mean": 8.5074,
+        "median": 10,
+        "sd": 2.5271372191681234,
+        "min": 3,
+        "max": 10,
+        "q025": 3,
+        "q05": 3,
+        "q25": 7,
+        "q75": 10,
+        "q95": 10,
+        "q975": 10,
+        "standard_error": 0.03573911729325389,
+        "mean_ci95": {
+          "下限": 8.437351330105223,
+          "上限": 8.577448669894778,
+          "方法": "normal_approximation"
+        }
+      }
+    }
+  },
+  "sample_size": {
+    "pilot": [
+      {
+        "n": 200,
+        "模拟升级频率": 0.365,
+        "升级频率MCSE": 0.0340422531569225,
+        "升级频率相对MCSE": 0.09326644700526712,
+        "最终紧张度均值": 65.27315,
+        "最终紧张度MCSE": 1.7315090995129017,
+        "最终紧张度相对MCSE": 0.02652712638371063
+      },
+      {
+        "n": 500,
+        "模拟升级频率": 0.42,
+        "升级频率MCSE": 0.02207260745811423,
+        "升级频率相对MCSE": 0.05255382728122436,
+        "最终紧张度均值": 68.00147999999997,
+        "最终紧张度MCSE": 1.1219636234584112,
+        "最终紧张度相对MCSE": 0.016499105952670613
+      },
+      {
+        "n": 1000,
+        "模拟升级频率": 0.422,
+        "升级频率MCSE": 0.01561781034588396,
+        "升级频率相对MCSE": 0.037009029255649195,
+        "最终紧张度均值": 67.9694800000001,
+        "最终紧张度MCSE": 0.8082784776467985,
+        "最终紧张度相对MCSE": 0.011891785513833521
+      },
+      {
+        "n": 2000,
+        "模拟升级频率": 0.4215,
+        "升级频率MCSE": 0.01104168805029376,
+        "升级频率相对MCSE": 0.02619617568278472,
+        "最终紧张度均值": 67.55190500000008,
+        "最终紧张度MCSE": 0.5785144493826924,
+        "最终紧张度相对MCSE": 0.00856399903722466
+      }
+    ],
+    "recommendation": {
+      "目标相对MCSE": 0.05,
+      "比例所需n": 696,
+      "均值所需n": 57,
+      "说明": "建议样本量基于初始点的比例/标准差估计，并假设目标 MCSE 是绝对或相对精度。它不保证低频结局的区间足够窄。"
+    },
+    "formal_n": 5000,
+    "rule": "Formal n is 5000 (the module maximum) because low-frequency outcomes may occur; the pilot is not merged into formal estimates. If the observed count is zero, report the Wilson upper bound, not a zero probability."
+  },
+  "decomposition": {
+    "outer_parameter_samples": 300,
+    "inner_random_replications": 10,
+    "components": {
+      "m": 300,
+      "r": 10,
+      "grand_mean": 63.029390000000056,
+      "SSB": 358068.39421370014,
+      "SSW": 2127331.7693700003,
+      "MSB": 1197.5531579053516,
+      "MSW": 787.9006553222224,
+      "sigma2_within": 787.9006553222224,
+      "sigma2_between": 40.96525025831291,
+      "total_component_sum": 828.8659055805354,
+      "total_sample_variance": 828.7429688508622,
+      "between_share_raw": 0.04942325409032353,
+      "within_share_raw": 0.9505767459096764,
+      "negative_between_component": false,
+      "conditional_means": {
+        "n": 300,
+        "mean": 63.029390000000056,
+        "variance": 119.75531579053516,
+        "sd": 10.943277196093279,
+        "min": 37.018,
+        "max": 89.465,
+        "q025": 44.777,
+        "q975": 80.64599999999999
+      },
+      "conditional_variances": {
+        "n": 300,
+        "mean": 787.900655322223,
+        "variance": 8399.240537228967,
+        "sd": 91.64737059637318,
+        "min": 362.42001000000005,
+        "max": 1075.25709,
+        "q025": 539.361738888889,
+        "q975": 948.7071344444446
+      }
+    },
+    "bootstrap_intervals": {
+      "sigma2_between": {
+        "lower": 25.395386940854713,
+        "upper": 55.553735213474376,
+        "method": "cluster_bootstrap_over_outer_parameter_samples",
+        "iterations": 1000,
+        "seed": 20261204
+      },
+      "sigma2_within": {
+        "lower": 777.5684409407407,
+        "upper": 798.6279102814815,
+        "method": "cluster_bootstrap_over_outer_parameter_samples",
+        "iterations": 1000,
+        "seed": 20261204
+      },
+      "between_share_raw": {
+        "lower": 0.03106519087942517,
+        "upper": 0.06593929802099242,
+        "method": "cluster_bootstrap_over_outer_parameter_samples",
+        "iterations": 1000,
+        "seed": 20261204
+      },
+      "within_share_raw": {
+        "lower": 0.9340228873735974,
+        "upper": 0.968885609474611,
+        "method": "cluster_bootstrap_over_outer_parameter_samples",
+        "iterations": 1000,
+        "seed": 20261204
+      }
+    },
+    "estimator_note": "Balanced one-way random-effects ANOVA. sigma2_within=MSW; sigma2_between=(MSB-MSW)/r. Raw negative components are reported, not truncated. The cluster bootstrap resamples outer parameter rows; it is an estimator-error diagnostic, not a population interval."
+  },
+  "local": [
+    {
+      "magnitude": 0.05,
+      "top5": [
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "standardized_effect": 26.916199999999968,
+          "metric_delta": -1.3458099999999995,
+          "ci95": {
+            "下限": -1.7453324493447324,
+            "上限": -0.9462875506552666,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "standardized_effect": 25.861599999999978,
+          "metric_delta": -1.29308,
+          "ci95": {
+            "下限": -1.7004075590571994,
+            "上限": -0.8857524409428006,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "standardized_effect": 24.575399999999977,
+          "metric_delta": 1.22877,
+          "ci95": {
+            "下限": 0.8410337780776254,
+            "上限": 1.6165062219223745,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "standardized_effect": 23.327799999999986,
+          "metric_delta": 1.1663900000000003,
+          "ci95": {
+            "下限": 0.8201094825222328,
+            "上限": 1.5126705174777677,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 5,
+          "standardized_effect": 6.81079999999999,
+          "metric_delta": -0.3405399999999999,
+          "ci95": {
+            "下限": -0.58785625417333,
+            "上限": -0.09322374582666978,
+            "方法": "normal_approximation"
+          }
+        }
+      ]
+    },
+    {
+      "magnitude": 0.1,
+      "top5": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "standardized_effect": 28.92589999999994,
+          "metric_delta": -2.8925899999999967,
+          "ci95": {
+            "下限": -3.4764970320238673,
+            "上限": -2.308682967976126,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "standardized_effect": 24.77279999999998,
+          "metric_delta": 2.47728,
+          "ci95": {
+            "下限": 1.9528460842214694,
+            "上限": 3.0017139157785304,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "standardized_effect": 24.364400000000003,
+          "metric_delta": -2.4364399999999997,
+          "ci95": {
+            "下限": -2.9544433617460353,
+            "上限": -1.918436638253964,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "standardized_effect": 22.923299999999966,
+          "metric_delta": 2.2923299999999984,
+          "ci95": {
+            "下限": 1.753231685167432,
+            "上限": 2.8314283148325647,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 5,
+          "standardized_effect": 5.613699999999998,
+          "metric_delta": -0.5613700000000003,
+          "ci95": {
+            "下限": -0.8116260207861579,
+            "上限": -0.3111139792138427,
+            "方法": "normal_approximation"
+          }
+        }
+      ]
+    },
+    {
+      "magnitude": 0.2,
+      "top5": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "standardized_effect": 28.778150000000025,
+          "metric_delta": 5.755630000000004,
+          "ci95": {
+            "下限": 4.9328867761699,
+            "上限": 6.578373223830107,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "standardized_effect": 26.767549999999996,
+          "metric_delta": 5.353509999999998,
+          "ci95": {
+            "下限": 4.529587324934145,
+            "上限": 6.177432675065852,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "standardized_effect": 25.969950000000004,
+          "metric_delta": -5.193989999999999,
+          "ci95": {
+            "下限": -5.970373001867541,
+            "上限": -4.417606998132458,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "standardized_effect": 25.497800000000037,
+          "metric_delta": -5.0995600000000065,
+          "ci95": {
+            "下限": -5.853431902534502,
+            "上限": -4.345688097465511,
+            "方法": "normal_approximation"
+          }
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 5,
+          "standardized_effect": 5.77305,
+          "metric_delta": -1.1546099999999997,
+          "ci95": {
+            "下限": -1.5464567479156976,
+            "上限": -0.7627632520843017,
+            "方法": "normal_approximation"
+          }
+        }
+      ]
+    }
+  ],
+  "morris": [
+    {
+      "seed": 50009,
+      "top5": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "mu_star": 21.245250000000006,
+          "sigma": 23.449950469872505
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "mu_star": 13.584,
+          "sigma": 22.73772655626258
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 3,
+          "mu_star": 8.829,
+          "sigma": 17.832566276338355
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 4,
+          "mu_star": 4.229249999999999,
+          "sigma": 11.46912643796379
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 5,
+          "mu_star": 2.0565000000000007,
+          "sigma": 5.173192819465405
+        }
+      ]
+    },
+    {
+      "seed": 50008,
+      "top5": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "mu_star": 28.718250000000005,
+          "sigma": 30.73554903378
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "mu_star": 16.81275,
+          "sigma": 29.154977343184118
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 3,
+          "mu_star": 4.780500000000001,
+          "sigma": 10.716171485926747
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 4,
+          "mu_star": 1.1640000000000008,
+          "sigma": 3.8687984670886353
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 5,
+          "mu_star": 0.24824999999999992,
+          "sigma": 0.6055299440637884
+        }
+      ]
+    },
+    {
+      "seed": 50007,
+      "top5": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "mu_star": 28.591500000000003,
+          "sigma": 29.92606543413987
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "mu_star": 21.072,
+          "sigma": 23.16742293098561
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 3,
+          "mu_star": 6.733499999999999,
+          "sigma": 18.54597125353219
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 4,
+          "mu_star": 0.7124999999999989,
+          "sigma": 1.8026395120839651
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 5,
+          "mu_star": 0.40275000000000033,
+          "sigma": 1.7765930397666716
+        }
+      ]
+    }
+  ],
+  "sobol": {
+    "feasibility": {
+      "ok": true,
+      "assessment_completed": true,
+      "schema": "crisistrace-sobol-feasibility/v1",
+      "status": "FEASIBLE_IN_PRINCIPLE",
+      "feasible_in_principle": true,
+      "k": 5,
+      "N": 16384,
+      "required_runs": 196608,
+      "budget": 393216,
+      "conditions": {
+        "independent_inputs": true,
+        "dimension_at_most_5": true,
+        "finite_bounds": true,
+        "continuous_output": true,
+        "stochastic_model_seed_fixed": true,
+        "budget_sufficient": true
+      },
+      "reasons": [
+        "固定模拟种子/CRN 只是必要条件，不是充分条件；Sobol 指数条件于该随机流，随机模型的期望输出通常需要重复平均或随机敏感性设计。"
+      ],
+      "recommendations": [
+        "先用 Morris 筛选降维；仅对少数参数做 Sobol。",
+        "为每次模型评估固定模拟种子，或使用共同随机数。",
+        "报告输入分布、变换方式和 Sobol 估计器；不要把指数解释为现实因果贡献。",
+        "当前版本不实现 Sobol；需要时单独设计并做收敛诊断。"
+      ],
+      "warnings": [
+        "非均匀输入（截断正态/Beta）通常需要先变换到独立均匀空间；Sobol 指数解释的是变换后输入。"
+      ],
+      "boundary": [
+        "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+        "模拟升级频率不是现实国际危机发生战争的客观概率。",
+        "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+        "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+        "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+        "结构不确定性不能通过加大参数扰动来代表。",
+        "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+      ]
+    },
+    "runs": [
+      {
+        "seed": 50007,
+        "ok": true,
+        "status": "COMPLETED",
+        "N": 16384,
+        "k": 5,
+        "replications": 2,
+        "variance": 76.16434996171219,
+        "first_order": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.022747684108288774,
+            "ci95": {
+              "下限": -0.06060139873160493,
+              "上限": 0.10097379765264891
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.31547981314333434,
+            "ci95": {
+              "下限": 0.16889373387452605,
+              "上限": 0.44364766918740445
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": -0.005835652066402084,
+            "ci95": {
+              "下限": -0.03263057973609392,
+              "上限": 0.025189445516026
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.24787248441903179,
+            "ci95": {
+              "下限": 0.1532921388959574,
+              "上限": 0.3533443935674242
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": -0.005168534539101103,
+            "ci95": {
+              "下限": -0.03749805910477396,
+              "上限": 0.02662748759898944
+            }
+          }
+        ],
+        "total_effect": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.30303810824298305,
+            "ci95": {
+              "下限": 0.278661970524645,
+              "上限": 0.33040847704236964
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.7736037185122572,
+            "ci95": {
+              "下限": 0.7440827040247007,
+              "上限": 0.8055662935692974
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.04413615400156848,
+            "ci95": {
+              "下限": 0.034808670730448306,
+              "上限": 0.052573496762979614
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.48936089225013024,
+            "ci95": {
+              "下限": 0.4567144302420446,
+              "上限": 0.5180093165989358
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03986974255778967,
+            "ci95": {
+              "下限": 0.03042033546857409,
+              "上限": 0.04824636683327511
+            }
+          }
+        ],
+        "convergence": false,
+        "max_relative_change": 10.862526623192077,
+        "warnings": [
+          "重复种子数为 2：每个设计点用 2 个模拟种子平均；指数条件于该种子安排。",
+          "Sobol 指数是给定设计下的方差分解，不表示现实因果贡献。"
+        ]
+      },
+      {
+        "seed": 50008,
+        "ok": true,
+        "status": "COMPLETED",
+        "N": 16384,
+        "k": 5,
+        "replications": 2,
+        "variance": 20.47640518133578,
+        "first_order": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.05130806637496008,
+            "ci95": {
+              "下限": -0.05155847376472268,
+              "上限": 0.14637902841728323
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.7610602700087503,
+            "ci95": {
+              "下限": 0.5424673252391462,
+              "上限": 0.9877997149741019
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.017744174264858224,
+            "ci95": {
+              "下限": -0.021418856555904878,
+              "上限": 0.057295483478796906
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.06047731597203321,
+            "ci95": {
+              "下限": -0.027446224556484298,
+              "上限": 0.1532138264529702
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.013968707090769765,
+            "ci95": {
+              "下限": -0.025789705340470533,
+              "上限": 0.05614669845776748
+            }
+          }
+        ],
+        "total_effect": [
+          {
+            "key": "actor:alpha:决心",
+            "name": "决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.20327014611738653,
+            "ci95": {
+              "下限": 0.19218111054247225,
+              "上限": 0.2156185720766573
+            }
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "estimate": 0.913522418908401,
+            "ci95": {
+              "下限": 0.8929894075393346,
+              "上限": 0.934868036119063
+            }
+          },
+          {
+            "key": "actor:beta:决心",
+            "name": "决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03730870366755003,
+            "ci95": {
+              "下限": 0.03266821759563884,
+              "上限": 0.041687859058119905
+            }
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "name": "风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.13939831614816978,
+            "ci95": {
+              "下限": 0.1298608640969746,
+              "上限": 0.15049864965553011
+            }
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "name": "初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "estimate": 0.03829192790886224,
+            "ci95": {
+              "下限": 0.03354004655217456,
+              "上限": 0.04205541199498818
+            }
+          }
+        ],
+        "convergence": false,
+        "max_relative_change": 13.072571543969222,
+        "warnings": [
+          "重复种子数为 2：每个设计点用 2 个模拟种子平均；指数条件于该种子安排。",
+          "Sobol 指数是给定设计下的方差分解，不表示现实因果贡献。"
+        ]
+      }
+    ],
+    "comparison": {
+      "first_order": [
+        {
+          "key": "actor:alpha:决心",
+          "run_a": 0.022747684108288774,
+          "run_b": 0.05130806637496008,
+          "difference": 0.02856038226667131
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "run_a": 0.31547981314333434,
+          "run_b": 0.7610602700087503,
+          "difference": 0.445580456865416
+        },
+        {
+          "key": "actor:beta:决心",
+          "run_a": -0.005835652066402084,
+          "run_b": 0.017744174264858224,
+          "difference": 0.02357982633126031
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "run_a": 0.24787248441903179,
+          "run_b": 0.06047731597203321,
+          "difference": -0.18739516844699858
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "run_a": -0.005168534539101103,
+          "run_b": 0.013968707090769765,
+          "difference": 0.01913724162987087
+        }
+      ],
+      "total_effect": [
+        {
+          "key": "actor:alpha:决心",
+          "run_a": 0.30303810824298305,
+          "run_b": 0.20327014611738653,
+          "difference": -0.09976796212559652
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "run_a": 0.7736037185122572,
+          "run_b": 0.913522418908401,
+          "difference": 0.13991870039614385
+        },
+        {
+          "key": "actor:beta:决心",
+          "run_a": 0.04413615400156848,
+          "run_b": 0.03730870366755003,
+          "difference": -0.006827450334018451
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "run_a": 0.48936089225013024,
+          "run_b": 0.13939831614816978,
+          "difference": -0.34996257610196047
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "run_a": 0.03986974255778967,
+          "run_b": 0.03829192790886224,
+          "difference": -0.0015778146489274295
+        }
+      ],
+      "note": "Two independent two-seed Sobol runs at N=16384. Differences are seed-arrangement and finite-sample variation, not a formal test."
+    },
+    "stability": {
+      "max_abs_index_difference": 0.445580456865416,
+      "mean_abs_index_difference": 0.13023075791468636,
+      "stable": false,
+      "note": "Stability is a descriptive comparison between two independent two-seed runs at N=16384; it is not a formal test."
+    }
+  },
+  "structural": {
+    "settings": [
+      {
+        "id": "base",
+        "label": "Full information / fractional pseudo-count / scalar trust",
+        "options": {}
+      },
+      {
+        "id": "capability-incomplete",
+        "label": "Capability-incomplete information",
+        "options": {
+          "信息模式": "能力不完全信息"
+        }
+      },
+      {
+        "id": "strict-bernoulli",
+        "label": "Strict Bernoulli belief update",
+        "options": {
+          "信念更新模式": "严格伯努利"
+        }
+      },
+      {
+        "id": "dyad-trust",
+        "label": "Dyad trust state",
+        "options": {
+          "信任模式": "dyad"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": "Full information / fractional pseudo-count / scalar trust",
+        "ok": true,
+        "escalation": {
+          "count": 2183,
+          "n": 5000,
+          "proportion": 0.4366,
+          "monte_carlo_standard_error": 0.007013992301107837,
+          "wilson_95": {
+            "下限": 0.42290644114951303,
+            "上限": 0.4503909070319323
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.51124600000001,
+          "median": 68.69,
+          "sd": 24.756762853993756,
+          "min": 2.64,
+          "max": 100,
+          "q025": 22.788999999999998,
+          "q05": 26.87,
+          "q25": 48.575,
+          "q75": 96.16,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3501134978857242,
+          "mean_ci95": {
+            "下限": 67.82502354414399,
+            "上限": 69.19746845585604,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      {
+        "id": "capability-incomplete",
+        "label": "Capability-incomplete information",
+        "ok": true,
+        "escalation": {
+          "count": 2365,
+          "n": 5000,
+          "proportion": 0.473,
+          "monte_carlo_standard_error": 0.00706075066830716,
+          "wilson_95": {
+            "下限": 0.4591869552297932,
+            "上限": 0.4868545021976362
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 70.61055399999982,
+          "median": 71.895,
+          "sd": 24.718256674686746,
+          "min": 4.54,
+          "max": 100,
+          "q025": 23.489,
+          "q05": 28.167,
+          "q25": 50.61,
+          "q75": 96.8125,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.34956893827561275,
+          "mean_ci95": {
+            "下限": 69.92539888097963,
+            "上限": 71.29570911902002,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      {
+        "id": "strict-bernoulli",
+        "label": "Strict Bernoulli belief update",
+        "ok": true,
+        "escalation": {
+          "count": 2147,
+          "n": 5000,
+          "proportion": 0.4294,
+          "monte_carlo_standard_error": 0.007000223425005805,
+          "wilson_95": {
+            "下限": 0.4157389245417623,
+            "上限": 0.4431694789536642
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.12024199999995,
+          "median": 68.205,
+          "sd": 24.946012501187127,
+          "min": 4.54,
+          "max": 100,
+          "q025": 22.50875,
+          "q05": 26.579,
+          "q25": 47.947500000000005,
+          "q75": 96.15,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3527898920630761,
+          "mean_ci95": {
+            "下限": 67.42877381155631,
+            "上限": 68.81171018844358,
+            "方法": "normal_approximation"
+          }
+        }
+      },
+      {
+        "id": "dyad-trust",
+        "label": "Dyad trust state",
+        "ok": true,
+        "escalation": {
+          "count": 2183,
+          "n": 5000,
+          "proportion": 0.4366,
+          "monte_carlo_standard_error": 0.007013992301107837,
+          "wilson_95": {
+            "下限": 0.42290644114951303,
+            "上限": 0.4503909070319323
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.51124600000001,
+          "median": 68.69,
+          "sd": 24.756762853993756,
+          "min": 2.64,
+          "max": 100,
+          "q025": 22.788999999999998,
+          "q05": 26.87,
+          "q25": 48.575,
+          "q75": 96.16,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3501134978857242,
+          "mean_ci95": {
+            "下限": 67.82502354414399,
+            "上限": 69.19746845585604,
+            "方法": "normal_approximation"
+          }
+        }
+      }
+    ]
+  },
+  "mcmc": {
+    "use": "not used",
+    "reason": "No empirical data, likelihood, or identified parameter. MCMC remains a synthetic diagnostic, not a formal-experiment default."
+  },
+  "boundary": "All results are model-internal, conditional on declared parameter designs, seeds, and stream arrangements. No result is a real-world probability, empirical posterior, or causal effect."
+}

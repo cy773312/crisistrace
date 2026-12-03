@@ -1,0 +1,11 @@
+{
+  "fixed": 96.4,
+  "uniform": 86.9,
+  "truncated": 80.5,
+  "decomposition": 228.1,
+  "stability": 302.9,
+  "local": 394.7,
+  "morris": 14.4,
+  "sobol": "FEASIBLE_IN_PRINCIPLE",
+  "mcmc": "MCMC_NOT_REQUIRED"
+}

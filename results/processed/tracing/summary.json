@@ -1,0 +1,28 @@
+{
+  "schema": "crisistrace-trace-evaluation-summary/v1",
+  "run_count": 15,
+  "all_checks_pass": true,
+  "all_non_interference": true,
+  "all_trace_integrity": true,
+  "event_count_range": [
+    44,
+    181
+  ],
+  "event_bytes_range": [
+    43171,
+    215565
+  ],
+  "trace_ms_range": [
+    0.138,
+    0.739
+  ],
+  "no_trace_ms_range": [
+    0.09,
+    0.502
+  ],
+  "export_bytes_range": [
+    129729,
+    746947
+  ],
+  "boundary": "Event counts, state recomputation, and timing are model-internal software checks. They do not validate the model against real crises or establish general efficiency."
+}

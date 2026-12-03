@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/hypothesis.schema.json",
+  "title": "CrisisTrace hypothesis",
+  "description": "A researcher-specified hypothesis for Bayesian process tracing. A normalized joint posterior requires a mutually exclusive and exhaustive set; compatible or conditional hypotheses are not forced into that structure.",
+  "type": "object",
+  "required": [
+    "schema",
+    "hypothesis_id",
+    "hypothesis_statement",
+    "prior_probability",
+    "prior_justification",
+    "hypothesis_relationships"
+  ],
+  "properties": {
+    "schema": {
+      "const": "crisistrace-hypothesis/v1"
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis_statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "theoretical_source": {
+      "type": "string"
+    },
+    "scope_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "expected_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "description"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "observable_implication": {
+            "type": "string"
+          },
+          "evidential_test_type": {
+            "enum": [
+              "straw",
+              "hoop",
+              "smoking_gun",
+              "doubly_decisive",
+              "unspecified"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "competing_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "prior_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "prior_justification": {
+      "type": "string",
+      "description": "Why this prior was chosen: theory, previous evidence, scope conditions, or explicit subjective judgment."
+    },
+    "hypothesis_relationships": {
+      "type": "object",
+      "required": [
+        "relation"
+      ],
+      "properties": {
+        "set_id": {
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "mutually_exclusive",
+            "compatible",
+            "conditional",
+            "unspecified"
+          ]
+        },
+        "exhaustive": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True only when the researcher asserts that the set includes all relevant alternatives. Null means not asserted."
+        },
+        "conditional_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        },
+        "assumption_acknowledged": {
+          "type": "boolean",
+          "description": "Whether the researcher explicitly acknowledged the exhaustiveness assumption for this set."
+        }
+      },
+      "additionalProperties": false
+    },
+    "epistemic_source": {
+      "const": "RESEARCHER_JUDGMENT"
+    },
+    "p_e_given_h": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Optional convenience field: P(E|H) for the observation currently under comparison. It is not a property of the hypothesis."
+    },
+    "p_e_given_not_h": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

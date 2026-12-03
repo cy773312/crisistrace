@@ -1,0 +1,20 @@
+{
+  "package": "crisistrace-research-core",
+  "package_version": "2.0.0-prng",
+  "source_commit": "9eed3edcb40390e3346f74992957d9fae6070861",
+  "source_branch": "research/jcss-phase8.2",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "ui_model_version": "crisistrace-model/v2.0.0-prng",
+  "built_at": "2026-12-03T15:35:04.008956+00:00",
+  "repository": "https://github.com/cy773312/crisistrace",
+  "release_tag": "v2.0.0-prng",
+  "zenodo_doi": null,
+  "license": {
+    "code": "Apache-2.0",
+    "documentation_and_data": "CC BY 4.0",
+    "activated": "2026-12-03",
+    "public_release": "https://github.com/cy773312/crisistrace"
+  },
+  "license_status": "Apache-2.0 (code); CC BY 4.0 (original documentation/data); activated 2026-12-03; repository public; Zenodo DOI pending",
+  "public_release": true
+}

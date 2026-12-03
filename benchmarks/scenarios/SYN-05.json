@@ -1,0 +1,190 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-05",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Threat-perception feedback",
+  "research_purpose": "Exercise the model-internal action–belief–observation feedback loop.",
+  "theoretical_motivation": "Security-dilemma and spiral arguments link perceived threat, action, and further threat.",
+  "initial_conditions": [
+    "Both actors begin with low trust and high stakes.",
+    "Initial tension is elevated but below the early-termination threshold.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "角色": "现状维护者",
+        "能力": 0.7,
+        "决心": 0.78,
+        "风险容忍": 0.55,
+        "初始信任": 0.1,
+        "立场": 82
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "角色": "现状维护者",
+        "能力": 0.65,
+        "决心": 0.72,
+        "风险容忍": 0.5,
+        "初始信任": 0.1,
+        "立场": 80
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN05-P1",
+    "SYN05-P2",
+    "SYN05-P3"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN05-P1",
+      "property": "Observation threat is the maximum Beta hostility belief over opponents.",
+      "assertion": "No separate threat-perception variable exists; threat is computed from the opponent-level Beta beliefs.",
+      "basis": "decision/context.js and agents/actorState.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN05-P2",
+      "property": "A feedback loop is possible, not guaranteed.",
+      "assertion": "High-aggression actions can increase hostility beliefs, which can raise the next observed threat.",
+      "basis": "belief update and score equations; stochastic actions may break the loop.",
+      "guaranteed": false
+    },
+    {
+      "id": "SYN05-P3",
+      "property": "No misperception is claimed.",
+      "assertion": "The model has no true intentions to misperceive; it only records perceived hostility from actions.",
+      "basis": "MECHANISM_EPISTEMIC_BOUNDARIES.md.",
+      "guaranteed": true
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "The loop may not activate if both actors sample low-aggression actions.",
+    "The outcome label may be conflict escalation or sustained confrontation."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "No intention, misperception, or audience-cost mechanism is implemented."
+  ],
+  "scenario": {
+    "id": "syn-05-threat-feedback",
+    "name": "SYN-05 Threat-Perception Feedback",
+    "shortName": "SYN-05 Threat Feedback",
+    "era": "Synthetic benchmark",
+    "tag": "Feedback",
+    "background": "Low initial trust creates high prior hostility, and observed high-aggression actions update Beta hostility. The loop is model-internal; it does not prove that real actors perceive threat.",
+    "question": "Can the frozen model produce an action → hostility belief → next observation → action feedback sequence?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–10",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Both actors begin with low trust and high stakes.",
+      "Initial tension is elevated but below the early-termination threshold.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "简称": "AL",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.7,
+        "决心": 0.78,
+        "风险容忍": 0.55,
+        "初始信任": 0.1,
+        "立场": 82,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.6
+          },
+          {
+            "名称": "Credibility",
+            "权重": 0.25
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.15
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "简称": "BE",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.65,
+        "决心": 0.72,
+        "风险容忍": 0.5,
+        "初始信任": 0.1,
+        "立场": 80,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.55
+          },
+          {
+            "名称": "Credibility",
+            "权重": 0.3
+          },
+          {
+            "名称": "Autonomy",
+            "权重": 0.15
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 10,
+      "温度": 0.4,
+      "学习率": 0.12,
+      "初始紧张度": 65,
+      "初始合作度": 0.1,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

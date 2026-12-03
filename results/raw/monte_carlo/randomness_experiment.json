@@ -1,0 +1,1181 @@
+{
+  "schema": "crisistrace-randomness-experiment/v1",
+  "phase": "4.7",
+  "version": "1.0.0-phase4.7",
+  "created_at": "2026-12-03T05:07:48.176Z",
+  "model_version": "crisistrace-model/v1",
+  "design": {
+    "primary_stream": "actor_round",
+    "diagnostic_stream": "single_shared",
+    "base_seed": 50001,
+    "replications": 5000,
+    "split_half": {
+      "first": [
+        0,
+        2499
+      ],
+      "second": [
+        2500,
+        4999
+      ]
+    },
+    "metrics": [
+      "outcome frequencies with Wilson intervals",
+      "final tension distribution",
+      "peak tension distribution",
+      "round-count distribution",
+      "candidate-mechanism frequency"
+    ],
+    "stability_base_seed": 60001,
+    "stability_note": "Diagnostic base seed outside the primary MC-BASE block; not pooled into formal estimates."
+  },
+  "experiments": [
+    {
+      "benchmark_id": "SYN-05",
+      "scenario_id": "syn-05-threat-feedback",
+      "scenario_file": "benchmarks/scenarios/SYN-05.json",
+      "fixed_parameters": {
+        "最大回合": 10,
+        "温度": 0.4,
+        "学习率": 0.12,
+        "初始紧张度": 65,
+        "初始合作度": 0.1,
+        "信息模式": "完全信息",
+        "信念更新模式": "分数伪计数",
+        "信任模式": "标量",
+        "随机流模式": "actor_round"
+      },
+      "actor_parameters": [
+        {
+          "id": "alpha",
+          "决心": 0.78,
+          "风险容忍": 0.55,
+          "初始信任": 0.1,
+          "能力": 0.7,
+          "立场": 82
+        },
+        {
+          "id": "beta",
+          "决心": 0.72,
+          "风险容忍": 0.5,
+          "初始信任": 0.1,
+          "能力": 0.65,
+          "立场": 80
+        }
+      ],
+      "primary": {
+        "stream_mode": "actor_round",
+        "n": 5000,
+        "base_seed": 50001,
+        "outcome_counts": {
+          "妥协降级": 317,
+          "僵持": 1546,
+          "持续对抗": 424,
+          "冲突升级": 2102,
+          "危机降级": 176,
+          "不对称妥协": 435
+        },
+        "outcome_frequencies": {
+          "妥协降级": 0.0634,
+          "僵持": 0.3092,
+          "持续对抗": 0.0848,
+          "冲突升级": 0.4204,
+          "危机降级": 0.0352,
+          "不对称妥协": 0.087
+        },
+        "escalation": {
+          "count": 2102,
+          "n": 5000,
+          "proportion": 0.4204,
+          "monte_carlo_standard_error": 0.006980885903665809,
+          "wilson_95": {
+            "下限": 0.40678369167927003,
+            "上限": 0.4341385309586329
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.05793000000013,
+          "median": 68.025,
+          "sd": 24.66812193546684,
+          "min": 4.47,
+          "max": 100,
+          "q025": 23.149749999999997,
+          "q05": 27.718,
+          "q25": 47.887499999999996,
+          "q75": 96.11,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.3488599259941045,
+          "mean_ci95": {
+            "下限": 67.37416454505168,
+            "上限": 68.74169545494857,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 88.45960199999958,
+          "median": 89.995,
+          "sd": 9.67434297117793,
+          "min": 45.33,
+          "max": 100,
+          "q025": 64.33,
+          "q05": 69.6895,
+          "q25": 82.52,
+          "q75": 96.46,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.13681587036888654,
+          "mean_ci95": {
+            "下限": 88.19144289407656,
+            "上限": 88.7277611059226,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.8328,
+          "median": 10,
+          "sd": 2.296148649309054,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 10,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03247244561077528,
+          "mean_ci95": {
+            "下限": 8.76915400660288,
+            "上限": 8.896445993397121,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 7.2382,
+          "median": 8,
+          "sd": 3.3514336009290173,
+          "min": 1,
+          "max": 17,
+          "q025": 1,
+          "q05": 1,
+          "q25": 5,
+          "q75": 10,
+          "q95": 12,
+          "q975": 13,
+          "standard_error": 0.04739642851826715,
+          "mean_ci95": {
+            "下限": 7.145303000104196,
+            "上限": 7.331096999895804,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13217,
+          "MECH-TRUST-NEGOTIATION": 9098,
+          "MECH-MUTUAL-CONCESSION": 7975,
+          "MECH-DETERRENCE-RESTRAINT": 5901
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 67.84463599999992,
+            "median": 67.455,
+            "sd": 24.620960595959136,
+            "min": 4.47,
+            "max": 100,
+            "q025": 23.81,
+            "q05": 27.85,
+            "q25": 47.23,
+            "q75": 96.0125,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.49241921191918275,
+            "mean_ci95": {
+              "下限": 66.87949434463833,
+              "上限": 68.80977765536151,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 68.27122399999983,
+            "median": 68.925,
+            "sd": 24.718277808232184,
+            "min": 7.23,
+            "max": 100,
+            "q025": 22.80025,
+            "q05": 27.334,
+            "q25": 48.622499999999995,
+            "q75": 96.16,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.49436555616464367,
+            "mean_ci95": {
+              "下限": 67.30226750991713,
+              "上限": 69.24018049008254,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": 0.42658799999991004,
+          "final_tension_difference_mcse": 0.6977635583699442,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "stability_seed": {
+        "stream_mode": "actor_round",
+        "n": 5000,
+        "base_seed": 60001,
+        "outcome_counts": {
+          "不对称妥协": 437,
+          "妥协降级": 315,
+          "冲突升级": 2174,
+          "僵持": 1527,
+          "持续对抗": 378,
+          "危机降级": 169
+        },
+        "outcome_frequencies": {
+          "不对称妥协": 0.0874,
+          "妥协降级": 0.063,
+          "冲突升级": 0.4348,
+          "僵持": 0.3054,
+          "持续对抗": 0.0756,
+          "危机降级": 0.0338
+        },
+        "escalation": {
+          "count": 2174,
+          "n": 5000,
+          "proportion": 0.4348,
+          "monte_carlo_standard_error": 0.007010691264062339,
+          "wilson_95": {
+            "下限": 0.4211142856052168,
+            "上限": 0.4485858264047239
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.36208600000008,
+          "median": 68.61,
+          "sd": 24.90498156293098,
+          "min": 8.37,
+          "max": 100,
+          "q025": 22.129,
+          "q05": 27.347,
+          "q25": 47.447500000000005,
+          "q75": 96.16,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.35220962696948876,
+          "mean_ci95": {
+            "下限": 67.67175513113988,
+            "上限": 69.05241686886028,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 88.48152399999934,
+          "median": 90.185,
+          "sd": 10.004250648780907,
+          "min": 42.07,
+          "max": 100,
+          "q025": 63.6285,
+          "q05": 69.179,
+          "q25": 82.67,
+          "q75": 96.5,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.14148146948885792,
+          "mean_ci95": {
+            "下限": 88.20422031980118,
+            "上限": 88.7588276801975,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.8194,
+          "median": 10,
+          "sd": 2.2876691906971565,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 10,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.032352527957070006,
+          "mean_ci95": {
+            "下限": 8.755989045204142,
+            "上限": 8.882810954795858,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 7.2126,
+          "median": 8,
+          "sd": 3.408771800082379,
+          "min": 1,
+          "max": 17,
+          "q025": 1,
+          "q05": 1,
+          "q25": 5,
+          "q75": 10,
+          "q95": 12,
+          "q975": 13,
+          "standard_error": 0.048207313107114486,
+          "mean_ci95": {
+            "下限": 7.118113666310056,
+            "上限": 7.307086333689944,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13085,
+          "MECH-TRUST-NEGOTIATION": 9090,
+          "MECH-MUTUAL-CONCESSION": 7914,
+          "MECH-DETERRENCE-RESTRAINT": 5974
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 68.76877600000005,
+            "median": 69.085,
+            "sd": 24.587717752722376,
+            "min": 8.37,
+            "max": 100,
+            "q025": 22.44975,
+            "q05": 28.3005,
+            "q25": 48.11749999999999,
+            "q75": 96.16,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.49175435505444753,
+            "mean_ci95": {
+              "下限": 67.80493746409333,
+              "上限": 69.73261453590676,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 67.95539599999996,
+            "median": 67.89500000000001,
+            "sd": 25.216614079876884,
+            "min": 10.27,
+            "max": 100,
+            "q025": 21.85425,
+            "q05": 26.857999999999997,
+            "q25": 46.7475,
+            "q75": 96.20500000000001,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.5043322815975376,
+            "mean_ci95": {
+              "下限": 66.9669047280688,
+              "上限": 68.94388727193113,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": -0.8133800000000804,
+          "final_tension_difference_mcse": 0.704395766580403,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "diagnostic_single_shared": {
+        "stream_mode": "single_shared",
+        "n": 5000,
+        "base_seed": 50001,
+        "outcome_counts": {
+          "冲突升级": 2162,
+          "持续对抗": 358,
+          "妥协降级": 305,
+          "僵持": 1578,
+          "不对称妥协": 438,
+          "危机降级": 159
+        },
+        "outcome_frequencies": {
+          "冲突升级": 0.4324,
+          "持续对抗": 0.0716,
+          "妥协降级": 0.061,
+          "僵持": 0.3156,
+          "不对称妥协": 0.0876,
+          "危机降级": 0.0318
+        },
+        "escalation": {
+          "count": 2162,
+          "n": 5000,
+          "proportion": 0.4324,
+          "monte_carlo_standard_error": 0.007006143589736082,
+          "wilson_95": {
+            "下限": 0.41872503127514493,
+            "上限": 0.44617876583945604
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 68.85182200000008,
+          "median": 68.72999999999999,
+          "sd": 24.727078073608396,
+          "min": 4.47,
+          "max": 100,
+          "q025": 23.60825,
+          "q05": 28.1475,
+          "q25": 48.6675,
+          "q75": 96.38,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.34969369169555375,
+          "mean_ci95": {
+            "下限": 68.1664223642768,
+            "上限": 69.53722163572337,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 88.95228199999967,
+          "median": 90.49,
+          "sd": 9.527428683119982,
+          "min": 42.07,
+          "max": 100,
+          "q025": 65.43975,
+          "q05": 70.89800000000001,
+          "q25": 83.41,
+          "q75": 96.77,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.13473818858210715,
+          "mean_ci95": {
+            "下限": 88.68819515037875,
+            "上限": 89.2163688496206,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.7612,
+          "median": 10,
+          "sd": 2.347696082413279,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 9,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.03320143640079042,
+          "mean_ci95": {
+            "下限": 8.696125184654452,
+            "上限": 8.826274815345549,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 7.0842,
+          "median": 7,
+          "sd": 3.3672805163239574,
+          "min": 1,
+          "max": 16,
+          "q025": 1,
+          "q05": 1,
+          "q25": 5,
+          "q75": 10,
+          "q95": 12,
+          "q975": 13,
+          "standard_error": 0.047620537745000184,
+          "mean_ci95": {
+            "下限": 6.9908637460198,
+            "上限": 7.1775362539802,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-MUTUAL-CONCESSION": 7792,
+          "MECH-THREAT-ESCALATION": 13074,
+          "MECH-TRUST-NEGOTIATION": 8758,
+          "MECH-DETERRENCE-RESTRAINT": 5797
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 68.75041600000014,
+            "median": 68.93,
+            "sd": 24.78348737537842,
+            "min": 6.25,
+            "max": 100,
+            "q025": 23.512999999999998,
+            "q05": 28.097500000000004,
+            "q25": 48.385,
+            "q75": 96.39,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4956697475075684,
+            "mean_ci95": {
+              "下限": 67.77890329488531,
+              "上限": 69.72192870511498,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 68.95322799999987,
+            "median": 68.58,
+            "sd": 24.67508111985294,
+            "min": 4.47,
+            "max": 100,
+            "q025": 23.63375,
+            "q05": 28.320999999999998,
+            "q25": 48.902499999999996,
+            "q75": 96.38,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4935016223970588,
+            "mean_ci95": {
+              "下限": 67.98596482010163,
+              "上限": 69.92049117989811,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": 0.20281199999972443,
+          "final_tension_difference_mcse": 0.6994514635789576,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "comparison": {
+        "escalation_frequency_difference": 0.01200000000000001,
+        "final_tension_mean_difference": 0.793891999999957,
+        "stability_escalation_frequency_difference": 0.014400000000000024,
+        "stability_final_tension_mean_difference": 0.30415599999994924,
+        "note": "The stream designs and base-seed runs are not pooled. Differences are design-dependent model-internal differences, not random-sample tests."
+      }
+    },
+    {
+      "benchmark_id": "SYN-07",
+      "scenario_id": "syn-07-repeated-escalation",
+      "scenario_file": "benchmarks/scenarios/SYN-07.json",
+      "fixed_parameters": {
+        "最大回合": 10,
+        "温度": 0.45,
+        "学习率": 0.12,
+        "初始紧张度": 60,
+        "初始合作度": 0.12,
+        "信息模式": "完全信息",
+        "信念更新模式": "分数伪计数",
+        "信任模式": "标量",
+        "随机流模式": "actor_round"
+      },
+      "actor_parameters": [
+        {
+          "id": "alpha",
+          "决心": 0.9,
+          "风险容忍": 0.65,
+          "初始信任": 0.1,
+          "能力": 0.8,
+          "立场": 86
+        },
+        {
+          "id": "beta",
+          "决心": 0.86,
+          "风险容忍": 0.6,
+          "初始信任": 0.12,
+          "能力": 0.72,
+          "立场": 84
+        },
+        {
+          "id": "gamma",
+          "决心": 0.82,
+          "风险容忍": 0.58,
+          "初始信任": 0.14,
+          "能力": 0.62,
+          "立场": 82
+        }
+      ],
+      "primary": {
+        "stream_mode": "actor_round",
+        "n": 5000,
+        "base_seed": 50001,
+        "outcome_counts": {
+          "冲突升级": 2488,
+          "不对称妥协": 1034,
+          "持续对抗": 277,
+          "妥协降级": 185,
+          "僵持": 990,
+          "危机降级": 26
+        },
+        "outcome_frequencies": {
+          "冲突升级": 0.4976,
+          "不对称妥协": 0.2068,
+          "持续对抗": 0.0554,
+          "妥协降级": 0.037,
+          "僵持": 0.198,
+          "危机降级": 0.0052
+        },
+        "escalation": {
+          "count": 2488,
+          "n": 5000,
+          "proportion": 0.4976,
+          "monte_carlo_standard_error": 0.007070986352695075,
+          "wilson_95": {
+            "下限": 0.48374803023713775,
+            "上限": 0.5114556548675228
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.62416000000015,
+          "median": 76.00999999999999,
+          "sd": 21.028776251140282,
+          "min": 9,
+          "max": 100,
+          "q025": 32.159749999999995,
+          "q05": 37.047,
+          "q25": 58.38,
+          "q75": 96.55,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.29739180574471835,
+          "mean_ci95": {
+            "下限": 74.0412720607405,
+            "上限": 75.2070479392598,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 90.0874400000002,
+          "median": 91.77,
+          "sd": 8.22045537569037,
+          "min": 47.86,
+          "max": 100,
+          "q025": 70.61900000000001,
+          "q05": 74.9295,
+          "q25": 85.25750000000001,
+          "q75": 96.63,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.11625479481184138,
+          "mean_ci95": {
+            "下限": 89.85958060216899,
+            "上限": 90.31529939783141,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.7372,
+          "median": 10,
+          "sd": 2.2879648416492055,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 8,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.032356709092931174,
+          "mean_ci95": {
+            "下限": 8.673780850177854,
+            "上限": 8.800619149822145,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 9.7944,
+          "median": 11,
+          "sd": 4.378260210688071,
+          "min": 1,
+          "max": 19,
+          "q025": 1,
+          "q05": 1,
+          "q25": 7,
+          "q75": 13,
+          "q95": 16,
+          "q975": 16,
+          "standard_error": 0.06191794969553554,
+          "mean_ci95": {
+            "下限": 9.67304081859675,
+            "上限": 9.91575918140325,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13874,
+          "MECH-DETERRENCE-RESTRAINT": 14195,
+          "MECH-TRUST-NEGOTIATION": 11241,
+          "MECH-MUTUAL-CONCESSION": 9662
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 73.96459600000027,
+            "median": 75.06,
+            "sd": 21.392219334515154,
+            "min": 9,
+            "max": 100,
+            "q025": 30.94225,
+            "q05": 35.963,
+            "q25": 57.815,
+            "q75": 96.54,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.42784438669030306,
+            "mean_ci95": {
+              "下限": 73.12602100208727,
+              "上限": 74.80317099791327,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 75.28372399999984,
+            "median": 77.225,
+            "sd": 20.642150329845023,
+            "min": 12.51,
+            "max": 100,
+            "q025": 33.261250000000004,
+            "q05": 39.191,
+            "q25": 58.9975,
+            "q75": 96.5625,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4128430065969005,
+            "mean_ci95": {
+              "下限": 74.4745517070699,
+              "上限": 76.09289629292977,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": 1.3191279999995658,
+          "final_tension_difference_mcse": 0.5945503908991819,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "stability_seed": {
+        "stream_mode": "actor_round",
+        "n": 5000,
+        "base_seed": 60001,
+        "outcome_counts": {
+          "冲突升级": 2522,
+          "妥协降级": 189,
+          "持续对抗": 278,
+          "不对称妥协": 1080,
+          "僵持": 898,
+          "危机降级": 33
+        },
+        "outcome_frequencies": {
+          "冲突升级": 0.5044,
+          "妥协降级": 0.0378,
+          "持续对抗": 0.0556,
+          "不对称妥协": 0.216,
+          "僵持": 0.1796,
+          "危机降级": 0.0066
+        },
+        "escalation": {
+          "count": 2522,
+          "n": 5000,
+          "proportion": 0.5044,
+          "monte_carlo_standard_error": 0.007070794014818986,
+          "wilson_95": {
+            "下限": 0.4905431862203844,
+            "上限": 0.5182500577544049
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.90489599999982,
+          "median": 76.36,
+          "sd": 21.06158555347601,
+          "min": 12.3,
+          "max": 100,
+          "q025": 32.23375000000001,
+          "q05": 37.977999999999994,
+          "q25": 58.41,
+          "q75": 96.61,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.2978557993480702,
+          "mean_ci95": {
+            "下限": 74.3210986332776,
+            "上限": 75.48869336672205,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 90.09224599999969,
+          "median": 91.83,
+          "sd": 8.310136362825666,
+          "min": 45.07,
+          "max": 100,
+          "q025": 69.88950000000001,
+          "q05": 75.0975,
+          "q25": 85.19,
+          "q75": 96.71,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.1175230754947788,
+          "mean_ci95": {
+            "下限": 89.86190077202993,
+            "上限": 90.32259122796945,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.7716,
+          "median": 10,
+          "sd": 2.260720153208261,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 9,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.031971411013973036,
+          "mean_ci95": {
+            "下限": 8.708936034412613,
+            "上限": 8.834263965587386,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 9.8364,
+          "median": 11,
+          "sd": 4.336057577922975,
+          "min": 1,
+          "max": 19,
+          "q025": 1,
+          "q05": 1,
+          "q25": 7,
+          "q75": 13,
+          "q95": 16,
+          "q975": 16,
+          "standard_error": 0.06132111433929304,
+          "mean_ci95": {
+            "下限": 9.716210615894985,
+            "上限": 9.956589384105014,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13932,
+          "MECH-DETERRENCE-RESTRAINT": 14278,
+          "MECH-TRUST-NEGOTIATION": 11265,
+          "MECH-MUTUAL-CONCESSION": 9707
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 75.20085199999991,
+            "median": 76.61500000000001,
+            "sd": 20.861358051143025,
+            "min": 12.3,
+            "max": 100,
+            "q025": 32.30175,
+            "q05": 38.54600000000001,
+            "q25": 59.27,
+            "q75": 96.6,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4172271610228605,
+            "mean_ci95": {
+              "下限": 74.3830867643951,
+              "上限": 76.01861723560472,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 74.60894000000016,
+            "median": 76.03,
+            "sd": 21.25998046716376,
+            "min": 14.48,
+            "max": 100,
+            "q025": 32.151250000000005,
+            "q05": 37.79899999999999,
+            "q25": 57.8925,
+            "q75": 96.625,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4251996093432752,
+            "mean_ci95": {
+              "下限": 73.77554876568735,
+              "上限": 75.44233123431297,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": -0.591911999999752,
+          "final_tension_difference_mcse": 0.5957123564950368,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "diagnostic_single_shared": {
+        "stream_mode": "single_shared",
+        "n": 5000,
+        "base_seed": 50001,
+        "outcome_counts": {
+          "冲突升级": 2489,
+          "不对称妥协": 1016,
+          "僵持": 1017,
+          "妥协降级": 169,
+          "持续对抗": 289,
+          "危机降级": 20
+        },
+        "outcome_frequencies": {
+          "冲突升级": 0.4978,
+          "不对称妥协": 0.2032,
+          "僵持": 0.2034,
+          "妥协降级": 0.0338,
+          "持续对抗": 0.0578,
+          "危机降级": 0.004
+        },
+        "escalation": {
+          "count": 2489,
+          "n": 5000,
+          "proportion": 0.4978,
+          "monte_carlo_standard_error": 0.007070999363597765,
+          "wilson_95": {
+            "下限": 0.4839478512191028,
+            "上限": 0.5116555267935027
+          },
+          "low_frequency_warning": null
+        },
+        "final_tension": {
+          "n": 5000,
+          "mean": 74.79047800000025,
+          "median": 76.34,
+          "sd": 20.902059495890597,
+          "min": 11.39,
+          "max": 100,
+          "q025": 32.789249999999996,
+          "q05": 37.8095,
+          "q25": 58.60249999999999,
+          "q75": 96.49,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.2955997602061782,
+          "mean_ci95": {
+            "下限": 74.21110246999613,
+            "上限": 75.36985353000436,
+            "方法": "normal_approximation"
+          }
+        },
+        "peak_tension": {
+          "n": 5000,
+          "mean": 89.99206599999972,
+          "median": 91.62,
+          "sd": 8.122961657724504,
+          "min": 39.52,
+          "max": 100,
+          "q025": 70.4195,
+          "q05": 75.04,
+          "q25": 85.00750000000001,
+          "q75": 96.6,
+          "q95": 100,
+          "q975": 100,
+          "standard_error": 0.11487602542990633,
+          "mean_ci95": {
+            "下限": 89.7669089901571,
+            "上限": 90.21722300984234,
+            "方法": "normal_approximation"
+          }
+        },
+        "round_count": {
+          "n": 5000,
+          "mean": 8.7606,
+          "median": 10,
+          "sd": 2.2737461653238884,
+          "min": 3,
+          "max": 10,
+          "q025": 3,
+          "q05": 3,
+          "q25": 9,
+          "q75": 10,
+          "q95": 10,
+          "q975": 10,
+          "standard_error": 0.0321556266439486,
+          "mean_ci95": {
+            "下限": 8.697574971777861,
+            "上限": 8.82362502822214,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_any": {
+          "count": 5000,
+          "n": 5000,
+          "proportion": 1,
+          "monte_carlo_standard_error": 0,
+          "wilson_95": {
+            "下限": 0.9992322698624194,
+            "上限": 1
+          },
+          "low_frequency_warning": null
+        },
+        "candidate_count": {
+          "n": 5000,
+          "mean": 9.8514,
+          "median": 11,
+          "sd": 4.3341752450738475,
+          "min": 1,
+          "max": 19,
+          "q025": 1,
+          "q05": 1,
+          "q25": 7,
+          "q75": 13,
+          "q95": 16,
+          "q975": 16,
+          "standard_error": 0.06129449413285168,
+          "mean_ci95": {
+            "下限": 9.73126279149961,
+            "上限": 9.97153720850039,
+            "方法": "normal_approximation"
+          }
+        },
+        "candidate_template_counts": {
+          "MECH-THREAT-ESCALATION": 13975,
+          "MECH-MUTUAL-CONCESSION": 9659,
+          "MECH-DETERRENCE-RESTRAINT": 14367,
+          "MECH-TRUST-NEGOTIATION": 11256
+        },
+        "split_half": {
+          "first_n": 2500,
+          "second_n": 2500,
+          "final_tension_first": {
+            "n": 2500,
+            "mean": 74.7269120000002,
+            "median": 76.42,
+            "sd": 20.870627416054173,
+            "min": 11.39,
+            "max": 100,
+            "q025": 32.87075,
+            "q05": 38.009499999999996,
+            "q25": 58.285000000000004,
+            "q75": 96.52,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.4174125483210835,
+            "mean_ci95": {
+              "下限": 73.90878340529088,
+              "上限": 75.54504059470952,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_second": {
+            "n": 2500,
+            "mean": 74.85404400000016,
+            "median": 76.32499999999999,
+            "sd": 20.93742671535943,
+            "min": 15.76,
+            "max": 100,
+            "q025": 32.75475,
+            "q05": 37.77250000000001,
+            "q25": 58.957499999999996,
+            "q75": 96.46,
+            "q95": 100,
+            "q975": 100,
+            "standard_error": 0.41874853430718856,
+            "mean_ci95": {
+              "下限": 74.03329687275807,
+              "上限": 75.67479112724224,
+              "方法": "normal_approximation"
+            }
+          },
+          "final_tension_difference": 0.1271319999999605,
+          "final_tension_difference_mcse": 0.5912559263807168,
+          "note": "Split-half descriptive difference; the halves are not independent samples from a population."
+        }
+      },
+      "comparison": {
+        "escalation_frequency_difference": 0.00020000000000003348,
+        "final_tension_mean_difference": 0.16631800000010344,
+        "stability_escalation_frequency_difference": 0.006799999999999973,
+        "stability_final_tension_mean_difference": 0.2807359999996777,
+        "note": "The stream designs and base-seed runs are not pooled. Differences are design-dependent model-internal differences, not random-sample tests."
+      }
+    }
+  ],
+  "boundary": "All frequencies and distributions are model-internal, conditional on fixed parameters, seeds, and stream design. They are not real-world crisis probabilities."
+}

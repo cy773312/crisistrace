@@ -1,0 +1,43 @@
+{
+  "schema": "crisistrace-expected-properties/v1",
+  "benchmark_id": "SYN-08",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "properties": [
+    {
+      "id": "SYN08-P1",
+      "property": "Multiple candidate mechanisms may coexist.",
+      "assertion": "Candidates are independently matched to episodes; the matcher does not require a single exclusive mechanism.",
+      "basis": "mechanisms/matcher.js.",
+      "guaranteed": false
+    },
+    {
+      "id": "SYN08-P2",
+      "property": "Coexistence is not evidence for either mechanism.",
+      "assertion": "A matched template only means the event sequence satisfies its rules.",
+      "basis": "MECHANISM_EPISTEMIC_BOUNDARIES.md.",
+      "guaranteed": true
+    }
+  ],
+  "outcome_hypotheses": [
+    {
+      "id": "SYN-08-BASE-O1",
+      "hypothesis": "Only one template may match.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    },
+    {
+      "id": "SYN-08-BASE-O2",
+      "hypothesis": "No template may match even if the trajectory looks narratively plausible.",
+      "status": "hypothesis_not_guarantee",
+      "not_claim": "Not a predicted outcome; the pilot must report what was observed."
+    }
+  ],
+  "prohibited_claims": [
+    "This scenario represents a real historical crisis.",
+    "The expected properties are empirical findings.",
+    "The outcome label is a prediction or a probability."
+  ],
+  "frozen_with": "BENCHMARK_MANIFEST.json"
+}

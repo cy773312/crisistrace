@@ -1,0 +1,40 @@
+{
+  "name": "crisistrace-research-core",
+  "version": "2.0.0-prng",
+  "private": true,
+  "description": "CrisisTrace Research Core — local, offline, human-in-the-loop crisis research workbench",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:standalone": "vite build && node scripts/inline-build.cjs",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:python": "python3 -I -m unittest discover -s tests/mathematical -p 'test_*.py'",
+    "test:e2e": "playwright test",
+    "test:e2e:chromium": "playwright test --project=chromium",
+    "verify": "npm run test && npm run test:python && npm run build",
+    "audit:english": "node scripts/audit-english-ui.mjs",
+    "experiment": "node scripts/run-experiment.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@vitejs/plugin-react": "4.7.0",
+    "jsdom": "29.1.1",
+    "vite": "6.4.3",
+    "vitest": "2.1.9"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "crisistrace-mechanism-manifest/v1",
+  "version": "1.0.0-phase4.4",
+  "status": "frozen",
+  "freeze_date": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "scope": {
+    "supplementary_cases": 16,
+    "labels": 1,
+    "scripts": 2
+  },
+  "files": [
+    {
+      "path": "benchmarks/mechanism_cases/LEAK-SAME-TRACE-DIFFERENT-LABEL.json",
+      "sha256": "b743229912416397955e33e927e2c01e5de7da7bb2991515e9fd1dab0f5da476",
+      "bytes": 20294
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T2-negative-opponent-escalates.json",
+      "sha256": "95998a11bec02f6550fcf2cd4ef96aada8597828cc7372b9ae4c70f509877200",
+      "bytes": 19401
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T2-partial-no-observed-signal.json",
+      "sha256": "e00df3c169a002fc7ff014e1a3253c83c2becef3707f3d04ccc5a2c308cf1411",
+      "bytes": 19452
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T2-positive-signal-restraint.json",
+      "sha256": "a34c135349a85f4b12aed29b50a0d9de687d00b113d0fe6df90300393da86185",
+      "bytes": 20289
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T2-wrong-order.json",
+      "sha256": "3f49895f1784b4ca336e56f7540c36ab1b64c2e77abed072764501881266fdf9",
+      "bytes": 19466
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T3-negative-full-info.json",
+      "sha256": "dd3f3b5573ab02ef19fe6733f44d00342abfbc52364bbcf608494ae55a4f1b4d",
+      "bytes": 10964
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T3-partial-no-hostility-rise.json",
+      "sha256": "efd60765234786d183f59c021c6ace801d1d3ba7718dc68040d0935a3559bf7d",
+      "bytes": 10997
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T3-positive-incomplete-resonance.json",
+      "sha256": "2bf747068c962ab21a93b132af0e09ad6fc5a7b8d59b941a3844bdab9617f18e",
+      "bytes": 20280
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T3-wrong-order.json",
+      "sha256": "c378389ab24e359df843228baf22f7d1d8a79ca7e6637e05d44809e1f1960f2c",
+      "bytes": 10969
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T4-negative-no-negotiation.json",
+      "sha256": "ba4b1782b25d8108fbdd2649651cfb45839829720686a1f5d170fe429a3aa884",
+      "bytes": 18607
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T4-partial-low-observed-trust.json",
+      "sha256": "bd6dad31ad421449069c0cbeffc90e78e2768e5ebec5f45613400f9ecbf32667",
+      "bytes": 19474
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T4-positive-trust-negotiation.json",
+      "sha256": "86b4d490cc38a582b8caaa54d9ceb3b4ea21ca2b23aaa069cee6b80207d365a9",
+      "bytes": 19484
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T4-wrong-order.json",
+      "sha256": "465bdaad0afbf4a0ea52070c25a1479744041d793a460c7526b64b517965f0aa",
+      "bytes": 19463
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T5-negative-one-low.json",
+      "sha256": "213489d7bbca06a54f8b6708ea28acb8de3e2f9be3a40c0a60fc5b53afc8be8f",
+      "bytes": 20229
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T5-partial-no-interaction.json",
+      "sha256": "1852998e9e16b4511265ef5b3e0646741eb2ca1eb49cee23debfc8d609a27cfd",
+      "bytes": 19454
+    },
+    {
+      "path": "benchmarks/mechanism_cases/T5-wrong-order.json",
+      "sha256": "365b61ff3ac72c6dc43fd295737f74105bf1c0a224785640dca5774b89888023",
+      "bytes": 20270
+    },
+    {
+      "path": "benchmarks/mechanism_cases/labels.json",
+      "sha256": "450c61e726aeebc7ed26a195dec680a341c40ec382d15230c95e3169733e8552",
+      "bytes": 6598
+    },
+    {
+      "path": "experiments/mechanisms/build-mechanism-cases.mjs",
+      "sha256": "29a7a96b308440b88cd5bdffa550a7f816b32c504667b364a9aa8cba5c4116c6",
+      "bytes": 18051
+    },
+    {
+      "path": "experiments/mechanisms/run-mechanism-evaluation.mjs",
+      "sha256": "435b73f825498710daf99e44ca3b6eb1114bda0745b69d959bddf2455cbeb69e",
+      "bytes": 20352
+    }
+  ],
+  "rules": [
+    "The Phase 4.3 benchmark manifest is unchanged.",
+    "Expected labels are construction-based, not matcher output.",
+    "Do not change labels after inspecting formal experiment results.",
+    "These are manually constructed test data, not empirical or historical evidence."
+  ]
+}

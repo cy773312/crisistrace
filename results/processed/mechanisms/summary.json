@@ -1,0 +1,146 @@
+{
+  "schema": "crisistrace-mechanism-summary/v1",
+  "template_count": 6,
+  "active_template_count": 5,
+  "full_match_micro": {
+    "tp": 6,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "full_match_macro": {
+    "template_count": 5,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "partial_retention": [
+    {
+      "template_id": "MECH-THREAT-ESCALATION",
+      "value": 1
+    },
+    {
+      "template_id": "MECH-DETERRENCE-RESTRAINT",
+      "value": 1
+    },
+    {
+      "template_id": "MECH-INCOMPLETE-INFO-ESCALATION",
+      "value": 1
+    },
+    {
+      "template_id": "MECH-TRUST-NEGOTIATION",
+      "value": 1
+    },
+    {
+      "template_id": "MECH-MUTUAL-CONCESSION",
+      "value": 1
+    },
+    {
+      "template_id": "MECH-COMMITMENT-CONSTRAINT",
+      "value": null
+    }
+  ],
+  "leakage_all_same_trace_pass": true,
+  "repeated_escalation_invariance": true,
+  "pathway_run_count": 140,
+  "same_outcome_different_mechanism_sets": [
+    {
+      "outcome": "僵持",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "妥协降级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "危机降级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "持续对抗",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION"
+      ]
+    },
+    {
+      "outcome": "冲突升级",
+      "mechanism_sets": [
+        "MECH-DETERRENCE-RESTRAINT,MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-MUTUAL-CONCESSION,MECH-THREAT-ESCALATION,MECH-TRUST-NEGOTIATION",
+        "MECH-THREAT-ESCALATION"
+      ]
+    }
+  ],
+  "same_mechanism_different_outcomes": [
+    {
+      "mechanism": "MECH-DETERRENCE-RESTRAINT",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-MUTUAL-CONCESSION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-TRUST-NEGOTIATION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    },
+    {
+      "mechanism": "MECH-THREAT-ESCALATION",
+      "outcomes": [
+        "不对称妥协",
+        "僵持",
+        "冲突升级",
+        "危机降级",
+        "妥协降级",
+        "持续对抗"
+      ]
+    }
+  ],
+  "multiple_mechanism_runs": 135,
+  "mechanism_without_expected_outcome": 78,
+  "traceability": {
+    "sample_size": 12,
+    "all_template_known": true,
+    "all_references_resolve": true,
+    "all_not_auto_confirmed": true,
+    "all_have_boundary_text": true
+  },
+  "boundary": "Metrics are benchmark-specific. They are not real-world causal-identification accuracy and must not be generalized to international crises."
+}

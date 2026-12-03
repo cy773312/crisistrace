@@ -1,0 +1,43 @@
+{
+  "schema": "crisistrace-outcome-leakage/v1",
+  "checks": [
+    {
+      "check": "same_trace_different_label",
+      "case_a": "supp:T3-positive-incomplete-resonance",
+      "case_b": "supp:LEAK-SAME-TRACE-DIFFERENT-LABEL",
+      "candidate_signature_a": "MECH-INCOMPLETE-INFO-ESCALATION:matched,MECH-THREAT-ESCALATION:matched",
+      "candidate_signature_b": "MECH-INCOMPLETE-INFO-ESCALATION:matched,MECH-THREAT-ESCALATION:matched",
+      "candidate_equal": true,
+      "legacy_labels_a": [
+        "Not identified"
+      ],
+      "legacy_labels_b": [
+        "Not identified"
+      ],
+      "legacy_labels_equal": true,
+      "expectation": "Identical candidate sets and identical legacy mechanism labels."
+    },
+    {
+      "check": "same_label_different_path",
+      "case_a": "frozen:complete",
+      "case_b": "frozen:outcome-only",
+      "shared_label": "冲突升级",
+      "candidate_signature_a": "MECH-THREAT-ESCALATION:matched",
+      "candidate_signature_b": "(none)",
+      "candidate_sets_differ": true,
+      "expectation": "Different candidate sets show that the label alone does not determine mechanism matching."
+    },
+    {
+      "check": "repeated_mutual_escalation_label_invariance",
+      "label_present": true,
+      "labels_equal_after_outcome_change": true,
+      "labels": [
+        "Repeated mutual escalation"
+      ],
+      "expectation": "The legacy label must depend on trajectory features, not the final outcome label."
+    }
+  ],
+  "all_same_trace_checks_pass": true,
+  "repeated_escalation_check_pass": true,
+  "boundary": "No label leakage was found in these constructed cases. This does not prove the absence of all leakage paths."
+}

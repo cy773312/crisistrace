@@ -1,0 +1,231 @@
+{
+  "schema": "crisistrace-sample-size/v1",
+  "phase": "4.7",
+  "created_at": "2026-12-03T05:16:00.067Z",
+  "model_version": "crisistrace-model/v1",
+  "scenario": {
+    "id": "SYN-05",
+    "file": "benchmarks/scenarios/SYN-05.json",
+    "scenario_id": "syn-05-threat-feedback"
+  },
+  "design": {
+    "schema": "crisistrace-sampling-design/v1",
+    "design_id": "design-4aa87bb1edb1635e",
+    "description": "Exploratory uniform ranges; not empirical distributions.",
+    "sampling_strategy": "random",
+    "independence_assumption": "assumed_independent",
+    "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+    "parameters": [
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.55,
+        "upper": 0.95,
+        "fixed_value": 0.78,
+        "mean": 0.78,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.3,
+        "upper": 0.8,
+        "fixed_value": 0.55,
+        "mean": 0.55,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.5,
+        "upper": 0.9,
+        "fixed_value": 0.72,
+        "mean": 0.72,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.25,
+        "upper": 0.75,
+        "fixed_value": 0.5,
+        "mean": 0.5,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "初始信任",
+        "distribution": "uniform",
+        "lower": 0.05,
+        "upper": 0.3,
+        "fixed_value": 0.1,
+        "mean": 0.1,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      }
+    ],
+    "joint_distribution": null,
+    "correlation": null
+  },
+  "pilot": {
+    "ok": true,
+    "schema": "crisistrace-sampling-stability/v1",
+    "design": {
+      "schema": "crisistrace-sampling-design/v1",
+      "design_id": "design-4aa87bb1edb1635e",
+      "description": "Exploratory uniform ranges; not empirical distributions.",
+      "sampling_strategy": "random",
+      "independence_assumption": "assumed_independent",
+      "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+      "parameters": [
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.55,
+          "upper": 0.95,
+          "fixed_value": 0.78,
+          "mean": 0.78,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.3,
+          "upper": 0.8,
+          "fixed_value": 0.55,
+          "mean": 0.55,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "distribution": "uniform",
+          "lower": 0.5,
+          "upper": 0.9,
+          "fixed_value": 0.72,
+          "mean": 0.72,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "distribution": "uniform",
+          "lower": 0.25,
+          "upper": 0.75,
+          "fixed_value": 0.5,
+          "mean": 0.5,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        },
+        {
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "distribution": "uniform",
+          "lower": 0.05,
+          "upper": 0.3,
+          "fixed_value": 0.1,
+          "mean": 0.1,
+          "sd": null,
+          "alpha": null,
+          "beta": null
+        }
+      ],
+      "joint_distribution": null,
+      "correlation": null
+    },
+    "seed": 50004,
+    "target_relative_mcse": 0.05,
+    "points": [
+      {
+        "n": 200,
+        "模拟升级频率": 0.365,
+        "升级频率MCSE": 0.0340422531569225,
+        "升级频率相对MCSE": 0.09326644700526712,
+        "最终紧张度均值": 65.27315,
+        "最终紧张度MCSE": 1.7315090995129017,
+        "最终紧张度相对MCSE": 0.02652712638371063
+      },
+      {
+        "n": 500,
+        "模拟升级频率": 0.42,
+        "升级频率MCSE": 0.02207260745811423,
+        "升级频率相对MCSE": 0.05255382728122436,
+        "最终紧张度均值": 68.00147999999997,
+        "最终紧张度MCSE": 1.1219636234584112,
+        "最终紧张度相对MCSE": 0.016499105952670613
+      },
+      {
+        "n": 1000,
+        "模拟升级频率": 0.422,
+        "升级频率MCSE": 0.01561781034588396,
+        "升级频率相对MCSE": 0.037009029255649195,
+        "最终紧张度均值": 67.9694800000001,
+        "最终紧张度MCSE": 0.8082784776467985,
+        "最终紧张度相对MCSE": 0.011891785513833521
+      },
+      {
+        "n": 2000,
+        "模拟升级频率": 0.4215,
+        "升级频率MCSE": 0.01104168805029376,
+        "升级频率相对MCSE": 0.02619617568278472,
+        "最终紧张度均值": 67.55190500000008,
+        "最终紧张度MCSE": 0.5785144493826924,
+        "最终紧张度相对MCSE": 0.00856399903722466
+      }
+    ],
+    "skipped": [],
+    "recommendation": {
+      "目标相对MCSE": 0.05,
+      "比例所需n": 696,
+      "均值所需n": 57,
+      "说明": "建议样本量基于初始点的比例/标准差估计，并假设目标 MCSE 是绝对或相对精度。它不保证低频结局的区间足够窄。"
+    },
+    "warnings": [
+      "固定 1000 或 10000 次不自动充分；是否足够取决于目标统计量和所需精度。"
+    ],
+    "boundary": [
+      "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+      "模拟升级频率不是现实国际危机发生战争的客观概率。",
+      "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+      "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+      "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+      "结构不确定性不能通过加大参数扰动来代表。",
+      "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+    ]
+  },
+  "formal_n": 5000,
+  "rule": "Formal n is 5000 (the module maximum) because low-frequency outcomes may occur; the pilot is not merged into formal estimates. If the observed count is zero, report the Wilson upper bound, not a zero probability.",
+  "boundary": "Pilot estimates are not merged into formal estimates. Suggested n is a planning heuristic under the stated design and target."
+}

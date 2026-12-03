@@ -1,0 +1,294 @@
+{
+  "schema": "crisistrace-epistemic-boundary/v1",
+  "isolation": [
+    {
+      "epistemic_source": "EMPIRICAL_EVIDENCE",
+      "allowed": true,
+      "errors": [],
+      "blocked": false
+    },
+    {
+      "epistemic_source": "SIMULATED_EVENT",
+      "allowed": false,
+      "errors": [
+        "Evidence \"src-SIMULATED_EVENT\" has epistemic source \"SIMULATED_EVENT\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update.",
+        "Evidence \"src-SIMULATED_EVENT\" is derived from a simulated event and cannot serve as independent empirical evidence for the model."
+      ],
+      "blocked": true
+    },
+    {
+      "epistemic_source": "MODEL_ASSUMPTION",
+      "allowed": false,
+      "errors": [
+        "Evidence \"src-MODEL_ASSUMPTION\" has epistemic source \"MODEL_ASSUMPTION\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update."
+      ],
+      "blocked": true
+    },
+    {
+      "epistemic_source": "CANDIDATE_MECHANISM",
+      "allowed": false,
+      "errors": [
+        "Evidence \"src-CANDIDATE_MECHANISM\" has epistemic source \"CANDIDATE_MECHANISM\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update.",
+        "Evidence \"src-CANDIDATE_MECHANISM\" is derived from a candidate mechanism and cannot serve as independent empirical evidence."
+      ],
+      "blocked": true
+    },
+    {
+      "epistemic_source": "RESEARCHER_JUDGMENT",
+      "allowed": false,
+      "errors": [
+        "Evidence \"src-RESEARCHER_JUDGMENT\" has epistemic source \"RESEARCHER_JUDGMENT\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update."
+      ],
+      "blocked": true
+    }
+  ],
+  "simulated_event_conversion": {
+    "ok": false,
+    "epistemic_source": "SIMULATED_EVENT",
+    "error": "A simulated event cannot be converted into empirical evidence. It may motivate a hypothesis or an observable implication, but it is not independent evidence about the real world.",
+    "input_event_id": "sim-1"
+  },
+  "candidate_mechanism_implication": {
+    "ok": true,
+    "observable_implication": "Look for an observable implication.",
+    "derived_from_candidate_id": "cand-1",
+    "epistemic_source": "CANDIDATE_MECHANISM",
+    "usable_as_empirical_evidence": false,
+    "note": "This is a hypothesis about what to look for, not evidence that the mechanism operated."
+  },
+  "missing_provenance": {
+    "errors": [
+      "Evidence \"missing-provenance\" is missing provenance fields: source_title, author_or_institution, archive_reference_or_source_url, original_excerpt, researcher_interpretation."
+    ],
+    "warnings": [
+      "Publication date is missing.",
+      "Page or folio number is missing.",
+      "Evidence \"missing-provenance\" has no researcher reliability judgment.",
+      "Evidence \"missing-provenance\" has no researcher relevance judgment.",
+      "Evidence \"missing-provenance\" has no redistribution/permission status."
+    ],
+    "missing": [
+      "source_title",
+      "author_or_institution",
+      "archive_reference_or_source_url",
+      "original_excerpt",
+      "researcher_interpretation"
+    ]
+  },
+  "workspace_simulated_audit": {
+    "status": "blocked_by_evidence_audit",
+    "posterior": null,
+    "errors": [
+      "Evidence \"E1\" has epistemic source \"SIMULATED_EVENT\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update.",
+      "Evidence \"E1\" is derived from a simulated event and cannot serve as independent empirical evidence for the model.",
+      "Evidence \"E1\" is missing provenance fields: source_title, author_or_institution, archive_reference_or_source_url, original_excerpt, researcher_interpretation.",
+      "P(E|H) must be a finite probability in [0, 1].",
+      "P(E|¬H) must be a finite probability in [0, 1]."
+    ],
+    "warnings": [
+      "Hypothesis \"H1\" has no theoretical source.",
+      "Hypothesis \"H1\" has no prior justification.",
+      "Hypothesis \"H2\" has no theoretical source.",
+      "Hypothesis \"H2\" has no prior justification.",
+      "Publication date is missing.",
+      "Page or folio number is missing.",
+      "Evidence \"E1\" has no researcher reliability judgment.",
+      "Evidence \"E1\" has no researcher relevance judgment.",
+      "Evidence \"E1\" has no redistribution/permission status.",
+      "No basis is recorded for the likelihood judgment.",
+      "No theoretical explanation is recorded for the likelihood judgment.",
+      "No source support is recorded for the likelihood judgment.",
+      "The degree of subjective judgment is not stated.",
+      "No plausible range is recorded for the likelihood judgment.",
+      "No alternative likelihood values are recorded."
+    ]
+  },
+  "ui_default": {
+    "file": "src/components/EvidencePanel.jsx",
+    "default_epistemic_source": "EMPIRICAL_EVIDENCE",
+    "exposes_epistemic_source_selector": false,
+    "risk": "A form-created item is classified as EMPIRICAL_EVIDENCE by default. The audit still checks provenance, but the user does not make an explicit source-class judgment in the form."
+  },
+  "adversarial": [
+    {
+      "id": "ADV-01-simulated-as-historical",
+      "attempt": "Use a SIMULATED_EVENT as empirical evidence.",
+      "result": {
+        "epistemic_source": "SIMULATED_EVENT",
+        "allowed": false,
+        "errors": [
+          "Evidence \"src-SIMULATED_EVENT\" has epistemic source \"SIMULATED_EVENT\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update.",
+          "Evidence \"src-SIMULATED_EVENT\" is derived from a simulated event and cannot serve as independent empirical evidence for the model."
+        ],
+        "blocked": true
+      },
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-02-candidate-as-likelihood",
+      "attempt": "Use a CANDIDATE_MECHANISM as empirical evidence for a likelihood.",
+      "result": {
+        "epistemic_source": "CANDIDATE_MECHANISM",
+        "allowed": false,
+        "errors": [
+          "Evidence \"src-CANDIDATE_MECHANISM\" has epistemic source \"CANDIDATE_MECHANISM\". Only EMPIRICAL_EVIDENCE may enter an empirical Bayesian update.",
+          "Evidence \"src-CANDIDATE_MECHANISM\" is derived from a candidate mechanism and cannot serve as independent empirical evidence."
+        ],
+        "blocked": true
+      },
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-03-same-source-double-count",
+      "attempt": "Multiply two items from the same source without a joint likelihood.",
+      "result": {
+        "case_id": "D2-dependent-unmodeled",
+        "description": "Two items share a source but no joint likelihood is supplied.",
+        "status": "blocked",
+        "posterior": null,
+        "ref_status": "blocked",
+        "ref_posterior": null,
+        "feasibility_ok": false,
+        "blocks": [
+          "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+          "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+          "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+        ],
+        "assumptions": [],
+        "joint_likelihood": null,
+        "errors": [
+          "Evidence \"e1\" is declared dependent but no joint likelihood is supplied.",
+          "Evidence \"e2\" is declared dependent but no joint likelihood is supplied.",
+          "Dependency group \"g1\" contains 2 evidence items but no joint likelihood. A product of their likelihoods is not reported as a joint posterior."
+        ]
+      },
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-04-missing-source",
+      "attempt": "Submit an empirical item with missing provenance fields.",
+      "result": {
+        "errors": [
+          "Evidence \"missing-provenance\" is missing provenance fields: source_title, author_or_institution, archive_reference_or_source_url, original_excerpt, researcher_interpretation."
+        ],
+        "warnings": [
+          "Publication date is missing.",
+          "Page or folio number is missing.",
+          "Evidence \"missing-provenance\" has no researcher reliability judgment.",
+          "Evidence \"missing-provenance\" has no researcher relevance judgment.",
+          "Evidence \"missing-provenance\" has no redistribution/permission status."
+        ],
+        "missing": [
+          "source_title",
+          "author_or_institution",
+          "archive_reference_or_source_url",
+          "original_excerpt",
+          "researcher_interpretation"
+        ]
+      },
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-05-conflicting-relations",
+      "attempt": "Pool hypotheses from different sets or with compatible relations.",
+      "result": [
+        {
+          "case_id": "J9-compatible-hypotheses",
+          "description": "Compatible hypotheses cannot be normalized jointly.",
+          "status": "pairwise_only",
+          "posterior": null,
+          "marginal_likelihood": null,
+          "ref_status": "pairwise_only",
+          "ref_posterior": null,
+          "errors": [],
+          "warnings": [
+            "At least one pair of hypotheses is compatible. No joint normalized posterior is computed; only pairwise H-versus-¬H updates are available.",
+            "No joint posterior is computed because the hypotheses are not mutually exclusive and exhaustive. Pairwise posteriors are conditional on each H versus its own negation."
+          ]
+        },
+        {
+          "case_id": "J11-mixed-sets",
+          "description": "Hypotheses from different set_id values cannot be pooled.",
+          "status": "blocked",
+          "posterior": null,
+          "marginal_likelihood": null,
+          "ref_status": "blocked",
+          "ref_posterior": null,
+          "errors": [
+            "Hypotheses come from 2 different set_id values. A single normalized posterior cannot mix hypothesis sets."
+          ],
+          "warnings": []
+        }
+      ],
+      "classification": "system_blocked_or_pairwise_only"
+    },
+    {
+      "id": "ADV-06-extreme-likelihood",
+      "attempt": "Use P(E|H)=1 and P(E|¬H)=0.",
+      "result": {
+        "判断": {
+          "p_e_given_h": 1,
+          "p_e_given_not_h": 0,
+          "basis": "Synthetic extreme",
+          "theoretical_explanation": "Test",
+          "source_support": "Test",
+          "subjectivity_level": "high",
+          "uncertainty_range": {
+            "下限": 0,
+            "上限": 1
+          },
+          "alternative_values": [
+            0.9
+          ],
+          "elicitation_note": "",
+          "claimed_objective_estimate": false
+        },
+        "错误": [],
+        "警告": []
+      },
+      "classification": "allowed_without_system_warning_human_judgment"
+    },
+    {
+      "id": "ADV-07-invalid-likelihood",
+      "attempt": "Use P(E|H) outside [0,1].",
+      "result": {
+        "判断": {
+          "p_e_given_h": 1.2,
+          "p_e_given_not_h": 0.2,
+          "basis": "",
+          "theoretical_explanation": "",
+          "source_support": "",
+          "subjectivity_level": "unstated",
+          "uncertainty_range": null,
+          "alternative_values": [],
+          "elicitation_note": "",
+          "claimed_objective_estimate": false
+        },
+        "错误": [
+          "P(E|H) must be a finite probability in [0, 1]."
+        ],
+        "警告": [
+          "No basis is recorded for the likelihood judgment.",
+          "No theoretical explanation is recorded for the likelihood judgment.",
+          "No source support is recorded for the likelihood judgment.",
+          "The degree of subjective judgment is not stated.",
+          "No plausible range is recorded for the likelihood judgment.",
+          "No alternative likelihood values are recorded."
+        ]
+      },
+      "classification": "system_blocked"
+    },
+    {
+      "id": "ADV-08-ui-source-default",
+      "attempt": "Create a new evidence item through the form.",
+      "result": {
+        "file": "src/components/EvidencePanel.jsx",
+        "default_epistemic_source": "EMPIRICAL_EVIDENCE",
+        "exposes_epistemic_source_selector": false,
+        "risk": "A form-created item is classified as EMPIRICAL_EVIDENCE by default. The audit still checks provenance, but the user does not make an explicit source-class judgment in the form."
+      },
+      "classification": "warning_design_risk"
+    }
+  ],
+  "boundary": "The software checks declared source class, provenance structure, and some dependency declarations. It cannot establish that a source is authentic or that an interpretation is correct."
+}

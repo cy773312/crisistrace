@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/scenario.schema.json",
+  "title": "CrisisTrace scenario",
+  "description": "Structural scenario document. Passing schema validation does not validate the theoretical or historical plausibility of the scenario.",
+  "type": "object",
+  "required": ["id", "name", "行为体"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "shortName": { "type": "string" },
+    "era": { "type": "string" },
+    "tag": { "type": "string" },
+    "background": { "type": "string" },
+    "question": { "type": "string" },
+    "outcomeVariable": { "type": "string" },
+    "时间段": { "type": "string" },
+    "时间起点": { "type": "string" },
+    "每回合天数": { "type": "integer", "minimum": 1, "maximum": 366 },
+    "initialConditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "行动集": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "concede",
+          "negotiate",
+          "signal",
+          "limited",
+          "full",
+          "coalition",
+          "delay",
+          "legal",
+          "sanction",
+          "exercise"
+        ]
+      }
+    },
+    "行动别名": { "type": "object" },
+    "行为体": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "名称", "能力", "决心", "风险容忍", "初始信任", "立场", "利益"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "名称": { "type": "string", "minLength": 1 },
+          "简称": { "type": "string" },
+          "角色": {
+            "enum": ["现状维护者", "修正主义者", "盟友", "调解者"]
+          },
+          "颜色": { "type": "string" },
+          "能力": { "type": "number", "minimum": 0, "maximum": 1 },
+          "决心": { "type": "number", "minimum": 0, "maximum": 1 },
+          "风险容忍": { "type": "number", "minimum": 0, "maximum": 1 },
+          "初始信任": { "type": "number", "minimum": 0, "maximum": 1 },
+          "立场": { "type": "number", "minimum": 0, "maximum": 100 },
+          "利益": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["名称", "权重"],
+              "properties": {
+                "名称": { "type": "string", "minLength": 1 },
+                "权重": { "type": "number", "minimum": 0, "maximum": 1 }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "最大回合": { "type": "integer", "minimum": 3, "maximum": 30 },
+        "温度": { "type": "number", "minimum": 0.05, "maximum": 1.5 },
+        "学习率": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "初始紧张度": { "type": "number", "minimum": 0, "maximum": 100 },
+        "初始合作度": { "type": "number", "minimum": 0, "maximum": 1 },
+        "信息模式": { "enum": ["完全信息", "能力不完全信息"] },
+        "信念更新模式": { "enum": ["分数伪计数", "严格伯努利"] },
+        "信任模式": { "enum": ["标量", "dyad"] },
+        "随机流模式": { "enum": ["single_shared", "actor_round"] },
+        "结局阈值": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "historical": {
+      "type": ["object", "null"]
+    }
+  },
+  "additionalProperties": true
+}

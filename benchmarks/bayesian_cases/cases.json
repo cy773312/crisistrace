@@ -1,0 +1,259 @@
+{
+  "schema": "crisistrace-bayesian-cases/v1",
+  "version": "1.0.0-phase4.5",
+  "created_at": "2026-12-03",
+  "boundary": "All probabilities are researcher-set test values. They are not empirical estimates, priors for a real case, or fixed probabilities attached to Van Evera test types.",
+  "joint_cases": [
+    {
+      "id": "J1-single-observation",
+      "description": "One observation, two mutually exclusive and exhaustive hypotheses.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J2-three-hypotheses",
+      "description": "One observation, three mutually exclusive and exhaustive hypotheses.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.2, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.3, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H3", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.9, "H2": 0.4, "H3": 0.1 }
+    },
+    {
+      "id": "J3-zero-likelihood-one-hypothesis",
+      "description": "One hypothesis assigns zero likelihood; its posterior is zero.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0 }
+    },
+    {
+      "id": "J4-zero-normalization",
+      "description": "Every hypothesis assigns zero likelihood; the marginal likelihood is zero.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0, "H2": 0 }
+    },
+    {
+      "id": "J5-invalid-prior",
+      "description": "A prior outside [0,1] must be rejected.",
+      "hypotheses": [
+        { "id": "H1", "prior": 1.2, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": -0.2, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.2 }
+    },
+    {
+      "id": "J6-prior-sum-not-one",
+      "description": "Priors do not sum to one.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.4, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.4, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.2 }
+    },
+    {
+      "id": "J7-relative-conditional",
+      "description": "Mutually exclusive, exhaustiveness not asserted but acknowledged.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": null, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": null, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J8-incomplete-not-acknowledged",
+      "description": "Mutually exclusive, exhaustiveness not asserted or acknowledged.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": null, "ack": false },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": null, "ack": false }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J9-compatible-hypotheses",
+      "description": "Compatible hypotheses cannot be normalized jointly.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "compatible", "exhaustive": false, "ack": false, "p_e_given_not_h": 0.4 },
+        { "id": "H2", "prior": 0.5, "relation": "compatible", "exhaustive": false, "ack": false, "p_e_given_not_h": 0.6 }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J10-conditional-hypothesis",
+      "description": "A conditional hypothesis without a conditioning model is blocked.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "conditional", "exhaustive": false, "ack": false },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": false, "ack": false }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J11-mixed-sets",
+      "description": "Hypotheses from different set_id values cannot be pooled.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true, "set_id": "A" },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true, "set_id": "B" }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 }
+    },
+    {
+      "id": "J12-single-hypothesis",
+      "description": "One hypothesis has no comparative posterior.",
+      "hypotheses": [
+        { "id": "H1", "prior": 1, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8 }
+    },
+    {
+      "id": "J13-extreme-priors",
+      "description": "Zero and one priors are absorbing.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 1, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.9, "H2": 0.1 }
+    },
+    {
+      "id": "J14-extreme-likelihoods",
+      "description": "Certain and impossible likelihoods produce a boundary posterior.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 1, "H2": 0 }
+    }
+  ],
+  "pairwise_cases": [
+    { "id": "P1-neutral", "description": "Evidence equally likely under H and not-H.", "prior": 0.4, "pEgivenH": 0.5, "pEgivenNotH": 0.5 },
+    { "id": "P2-strong-support", "description": "Evidence strongly favors H.", "prior": 0.3, "pEgivenH": 0.9, "pEgivenNotH": 0.1 },
+    { "id": "P3-incompatible", "description": "Evidence is impossible under H.", "prior": 0.3, "pEgivenH": 0, "pEgivenNotH": 0.8 },
+    { "id": "P4-single-strong", "description": "One highly diagnostic item.", "prior": 0.4, "pEgivenH": 0.95, "pEgivenNotH": 0.05 },
+    { "id": "P5-conflicting-items", "description": "Two items favor opposite directions with equal strength.", "prior": 0.4, "pEgivenH": 0.9, "pEgivenNotH": 0.1, "second": { "pEgivenH": 0.1, "pEgivenNotH": 0.9 } },
+    { "id": "P6-multiple-weak", "description": "Three weak items favor H.", "prior": 0.4, "pEgivenH": 0.6, "pEgivenNotH": 0.5, "repetitions": 3 },
+    { "id": "P7-zero-zero", "description": "Both likelihoods are zero; the ratio is undefined.", "prior": 0.4, "pEgivenH": 0, "pEgivenNotH": 0 },
+    { "id": "P8-infinite-lr", "description": "The evidence is impossible under not-H.", "prior": 0.4, "pEgivenH": 0.8, "pEgivenNotH": 0 },
+    { "id": "P9-absorbing-prior", "description": "A prior of one cannot be moved by finite evidence.", "prior": 1, "pEgivenH": 0.9, "pEgivenNotH": 0.1 }
+  ],
+  "multi_evidence_cases": [
+    {
+      "id": "D1-independent",
+      "description": "Two items multiplied under a recorded and acknowledged independence assumption.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": true,
+      "evidence": [
+        { "evidence_id": "e1", "likelihood_by_hypothesis": { "H1": 0.8, "H2": 0.4 }, "independence": { "status": "assumed_conditionally_independent", "assumption_recorded": true, "note": "Test assumption." } },
+        { "evidence_id": "e2", "likelihood_by_hypothesis": { "H1": 0.7, "H2": 0.3 }, "independence": { "status": "assumed_conditionally_independent", "assumption_recorded": true, "note": "Test assumption." } }
+      ]
+    },
+    {
+      "id": "D2-dependent-unmodeled",
+      "description": "Two items share a source but no joint likelihood is supplied.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": false,
+      "evidence": [
+        { "evidence_id": "e1", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.8, "H2": 0.4 }, "independence": { "status": "dependent_unmodeled", "group_id": "g1", "note": "Same cable." } },
+        { "evidence_id": "e2", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.7, "H2": 0.3 }, "independence": { "status": "dependent_unmodeled", "group_id": "g1", "note": "Same cable." } }
+      ]
+    },
+    {
+      "id": "D3-joint-likelihood",
+      "description": "A researcher-supplied joint likelihood is used once for the group.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": false,
+      "evidence": [
+        { "evidence_id": "e1", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.8, "H2": 0.4 }, "joint_likelihood_by_hypothesis": { "H1": 0.56, "H2": 0.12 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1", "note": "Joint judgment." } },
+        { "evidence_id": "e2", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.7, "H2": 0.3 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1", "note": "Joint judgment." } }
+      ]
+    },
+    {
+      "id": "D4-conflicting-joint",
+      "description": "The same dependency group contains two different joint likelihoods.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": false,
+      "evidence": [
+        { "evidence_id": "e1", "dependency_group": "g1", "joint_likelihood_by_hypothesis": { "H1": 0.56, "H2": 0.12 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1" } },
+        { "evidence_id": "e2", "dependency_group": "g1", "joint_likelihood_by_hypothesis": { "H1": 0.3, "H2": 0.2 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1" } }
+      ]
+    },
+    {
+      "id": "D5-unknown-independence",
+      "description": "The independence status is not stated.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": false,
+      "evidence": [
+        { "evidence_id": "e1", "likelihood_by_hypothesis": { "H1": 0.8, "H2": 0.4 }, "independence": { "status": "unknown" } },
+        { "evidence_id": "e2", "likelihood_by_hypothesis": { "H1": 0.7, "H2": 0.3 }, "independence": { "status": "unknown" } }
+      ]
+    },
+    {
+      "id": "D6-scalar-likelihood",
+      "description": "A single scalar P(E|H) cannot stand for every hypothesis in a multi-hypothesis update.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": true,
+      "evidence": [
+        { "evidence_id": "e1", "p_e_given_h": 0.8, "independence": { "status": "assumed_conditionally_independent", "assumption_recorded": true } }
+      ]
+    },
+    {
+      "id": "D7-correct-joint-difference",
+      "description": "Compare a wrong independent product with a correct supplied joint likelihood.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "allow_independence": true,
+      "evidence": [
+        { "evidence_id": "e1", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.8, "H2": 0.4 }, "joint_likelihood_by_hypothesis": { "H1": 0.3, "H2": 0.2 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1", "assumption_recorded": true } },
+        { "evidence_id": "e2", "dependency_group": "g1", "likelihood_by_hypothesis": { "H1": 0.7, "H2": 0.3 }, "independence": { "status": "joint_likelihood_supplied", "group_id": "g1" } }
+      ]
+    }
+  ],
+  "sensitivity_cases": [
+    {
+      "id": "S1-prior",
+      "description": "Vary the prior of H1 while renormalizing H2.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.9, "H2": 0.4 },
+      "range": { "H1": [0.2, 0.8] }
+    },
+    {
+      "id": "S2-likelihood",
+      "description": "Vary P(E|H1) while holding the other likelihood fixed.",
+      "hypotheses": [
+        { "id": "H1", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true },
+        { "id": "H2", "prior": 0.5, "relation": "mutually_exclusive", "exhaustive": true, "ack": true }
+      ],
+      "likelihoods": { "H1": 0.8, "H2": 0.4 },
+      "range": { "H1": [0.5, 0.99] }
+    }
+  ]
+}

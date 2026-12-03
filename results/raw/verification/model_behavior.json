@@ -1,0 +1,1034 @@
+{
+  "generated_at": "2026-12-02T16:07:52.401Z",
+  "model_version": "crisistrace-model/v1",
+  "seeds": [
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009,
+    20010,
+    20011,
+    20012,
+    20013,
+    20014,
+    20015,
+    20016,
+    20017,
+    20018,
+    20019,
+    20020
+  ],
+  "baseline": {
+    "cuban-1962": {
+      "summary": {
+        "n": 20,
+        "outcomes": {
+          "不对称妥协": 6,
+          "僵持": 11,
+          "妥协降级": 1,
+          "冲突升级": 1,
+          "持续对抗": 1
+        },
+        "mean_final": 56.7945,
+        "mean_peak": 76.2235,
+        "mean_rounds": 10,
+        "min_final": 36.2,
+        "max_final": 78.33,
+        "min_peak": 59,
+        "max_peak": 90.98,
+        "all_bounded": true
+      },
+      "runs": [
+        {
+          "outcome": "不对称妥协",
+          "final": 58.8,
+          "peak": 71.95,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 57.49,
+          "peak": 63.34,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 50.01,
+          "peak": 59,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 45.93,
+          "peak": 73.89,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 37.49,
+          "peak": 86.16,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 73.11,
+          "peak": 73.99,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 61.54,
+          "peak": 90.17,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 60.04,
+          "peak": 72.06,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 40.29,
+          "peak": 90.98,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 36.2,
+          "peak": 70.18,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 66.89,
+          "peak": 79.75,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 51.4,
+          "peak": 69.62,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 53.86,
+          "peak": 75.11,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 78.33,
+          "peak": 89.11,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 60.97,
+          "peak": 74.28,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "持续对抗",
+          "final": 68.94,
+          "peak": 82.91,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 53.15,
+          "peak": 88.04,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 55.89,
+          "peak": 68.57,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 48.18,
+          "peak": 67.98,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 77.38,
+          "peak": 77.38,
+          "rounds": 10,
+          "termination": "max_rounds"
+        }
+      ]
+    },
+    "july-1914": {
+      "summary": {
+        "n": 20,
+        "outcomes": {
+          "冲突升级": 13,
+          "持续对抗": 1,
+          "不对称妥协": 5,
+          "僵持": 1
+        },
+        "mean_final": 85.3545,
+        "mean_peak": 93.5205,
+        "mean_rounds": 10.15,
+        "min_final": 52.19,
+        "max_final": 100,
+        "min_peak": 82.27,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "runs": [
+        {
+          "outcome": "冲突升级",
+          "final": 98.36,
+          "peak": 98.36,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "持续对抗",
+          "final": 77.69,
+          "peak": 89.5,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 97.49,
+          "peak": 97.49,
+          "rounds": 4,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 96.34,
+          "peak": 96.34,
+          "rounds": 10,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 97.78,
+          "peak": 97.78,
+          "rounds": 6,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 94.51,
+          "peak": 94.51,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 74.11,
+          "peak": 89.15,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 98.86,
+          "peak": 98.86,
+          "rounds": 10,
+          "termination": "early"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 52.19,
+          "peak": 83.34,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 64.9,
+          "peak": 92.16,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 75.22,
+          "peak": 92.98,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 81.21,
+          "peak": 82.27,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 66.44,
+          "peak": 83.7,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 90.84,
+          "peak": 90.84,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 62.54,
+          "peak": 92.24,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 99.63,
+          "peak": 99.63,
+          "rounds": 5,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 99.97,
+          "peak": 99.97,
+          "rounds": 9,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 100,
+          "peak": 100,
+          "rounds": 9,
+          "termination": "early"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 82.49,
+          "peak": 94.77,
+          "rounds": 12,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 96.52,
+          "peak": 96.52,
+          "rounds": 6,
+          "termination": "early"
+        }
+      ]
+    },
+    "us-japan-semiconductor-1986": {
+      "summary": {
+        "n": 20,
+        "outcomes": {
+          "妥协降级": 11,
+          "危机降级": 9
+        },
+        "mean_final": 16.772,
+        "mean_peak": 40.244,
+        "mean_rounds": 10,
+        "min_final": 0,
+        "max_final": 30.99,
+        "min_peak": 27.21,
+        "max_peak": 50.05,
+        "all_bounded": true
+      },
+      "runs": [
+        {
+          "outcome": "妥协降级",
+          "final": 17.65,
+          "peak": 48.81,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 7.35,
+          "peak": 42.1,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 30.99,
+          "peak": 30.99,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 9.53,
+          "peak": 27.21,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 0,
+          "peak": 33.23,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 14.32,
+          "peak": 44.31,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 29.46,
+          "peak": 50.05,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 18.81,
+          "peak": 45.55,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 13.33,
+          "peak": 36.57,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 20.36,
+          "peak": 46.09,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 20.72,
+          "peak": 43.57,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 23.93,
+          "peak": 29.62,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 20.89,
+          "peak": 46.83,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 11.2,
+          "peak": 43.57,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 12.89,
+          "peak": 41.61,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 20.61,
+          "peak": 30.61,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 13.84,
+          "peak": 46.09,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 25.76,
+          "peak": 37.31,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 0,
+          "peak": 35.21,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "危机降级",
+          "final": 23.8,
+          "peak": 45.55,
+          "rounds": 10,
+          "termination": "max_rounds"
+        }
+      ]
+    }
+  },
+  "parameter_sweeps": {
+    "cuban-1962": {
+      "能力=0.01": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 2,
+          "僵持": 7,
+          "妥协降级": 1
+        },
+        "mean_final": 46.043,
+        "mean_peak": 75.642,
+        "mean_rounds": 10,
+        "min_final": 35.44,
+        "max_final": 59.02,
+        "min_peak": 55.49,
+        "max_peak": 88.54,
+        "all_bounded": true
+      },
+      "能力=0.99": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 1,
+          "僵持": 8,
+          "妥协降级": 1
+        },
+        "mean_final": 52.198,
+        "mean_peak": 78.095,
+        "mean_rounds": 10,
+        "min_final": 37.53,
+        "max_final": 74.74,
+        "min_peak": 70.78,
+        "max_peak": 90.98,
+        "all_bounded": true
+      },
+      "决心=0.01": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 2,
+          "危机降级": 1,
+          "妥协降级": 3,
+          "僵持": 4
+        },
+        "mean_final": 36.484,
+        "mean_peak": 61.824,
+        "mean_rounds": 10,
+        "min_final": 18.08,
+        "max_final": 58.79,
+        "min_peak": 46.23,
+        "max_peak": 73.99,
+        "all_bounded": true
+      },
+      "决心=0.99": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 3,
+          "僵持": 6,
+          "冲突升级": 1
+        },
+        "mean_final": 63.026,
+        "mean_peak": 77.361,
+        "mean_rounds": 9.5,
+        "min_final": 36.56,
+        "max_final": 97.25,
+        "min_peak": 59.32,
+        "max_peak": 97.25,
+        "all_bounded": true
+      },
+      "风险容忍=0.01": {
+        "n": 10,
+        "outcomes": {
+          "妥协降级": 5,
+          "危机降级": 1,
+          "不对称妥协": 1,
+          "僵持": 3
+        },
+        "mean_final": 28.889,
+        "mean_peak": 48.722,
+        "mean_rounds": 10,
+        "min_final": 17.16,
+        "max_final": 41.53,
+        "min_peak": 41.53,
+        "max_peak": 64.36,
+        "all_bounded": true
+      },
+      "风险容忍=0.99": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 10
+        },
+        "mean_final": 98.733,
+        "mean_peak": 98.733,
+        "mean_rounds": 3.8,
+        "min_final": 96.24,
+        "max_final": 100,
+        "min_peak": 96.24,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "初始信任=0.01": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 3,
+          "冲突升级": 3,
+          "僵持": 4
+        },
+        "mean_final": 69.993,
+        "mean_peak": 84.749,
+        "mean_rounds": 9.2,
+        "min_final": 41.33,
+        "max_final": 97.38,
+        "min_peak": 67.66,
+        "max_peak": 97.38,
+        "all_bounded": true
+      },
+      "初始信任=0.99": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 2,
+          "危机降级": 1,
+          "妥协降级": 3,
+          "僵持": 4
+        },
+        "mean_final": 36.604,
+        "mean_peak": 60.719,
+        "mean_rounds": 10,
+        "min_final": 18.02,
+        "max_final": 58.79,
+        "min_peak": 46.23,
+        "max_peak": 73.99,
+        "all_bounded": true
+      }
+    },
+    "july-1914": {
+      "能力=0.01": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 4,
+          "不对称妥协": 5,
+          "僵持": 1
+        },
+        "mean_final": 76.917,
+        "mean_peak": 89.645,
+        "mean_rounds": 11.1,
+        "min_final": 48.84,
+        "max_final": 100,
+        "min_peak": 75.49,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "能力=0.99": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 7,
+          "持续对抗": 1,
+          "不对称妥协": 2
+        },
+        "mean_final": 89.22,
+        "mean_peak": 95.381,
+        "mean_rounds": 10.3,
+        "min_final": 52.64,
+        "max_final": 100,
+        "min_peak": 88.25,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "决心=0.01": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 5,
+          "冲突升级": 1,
+          "僵持": 3,
+          "持续对抗": 1
+        },
+        "mean_final": 57.25,
+        "mean_peak": 75.385,
+        "mean_rounds": 12,
+        "min_final": 37.41,
+        "max_final": 82.97,
+        "min_peak": 58.28,
+        "max_peak": 94.85,
+        "all_bounded": true
+      },
+      "决心=0.99": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 8,
+          "僵持": 2
+        },
+        "mean_final": 88.49,
+        "mean_peak": 95.997,
+        "mean_rounds": 9,
+        "min_final": 55.28,
+        "max_final": 100,
+        "min_peak": 88.97,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "风险容忍=0.01": {
+        "n": 10,
+        "outcomes": {
+          "不对称妥协": 5,
+          "妥协降级": 2,
+          "危机降级": 2,
+          "僵持": 1
+        },
+        "mean_final": 39.166,
+        "mean_peak": 58.809,
+        "mean_rounds": 12,
+        "min_final": 24.6,
+        "max_final": 65.78,
+        "min_peak": 46.99,
+        "max_peak": 73.92,
+        "all_bounded": true
+      },
+      "风险容忍=0.99": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 10
+        },
+        "mean_final": 99.05,
+        "mean_peak": 99.05,
+        "mean_rounds": 3.9,
+        "min_final": 96.23,
+        "max_final": 100,
+        "min_peak": 96.23,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "初始信任=0.01": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 8,
+          "僵持": 2
+        },
+        "mean_final": 88.716,
+        "mean_peak": 96.315,
+        "mean_rounds": 8.8,
+        "min_final": 55.3,
+        "max_final": 100,
+        "min_peak": 90.2,
+        "max_peak": 100,
+        "all_bounded": true
+      },
+      "初始信任=0.99": {
+        "n": 10,
+        "outcomes": {
+          "冲突升级": 2,
+          "不对称妥协": 4,
+          "僵持": 3,
+          "持续对抗": 1
+        },
+        "mean_final": 57.517,
+        "mean_peak": 72.375,
+        "mean_rounds": 12,
+        "min_final": 36.21,
+        "max_final": 84.92,
+        "min_peak": 58.12,
+        "max_peak": 94.51,
+        "all_bounded": true
+      }
+    }
+  },
+  "actor_counts": {
+    "2": {
+      "n": 10,
+      "outcomes": {
+        "冲突升级": 8,
+        "僵持": 2
+      },
+      "mean_final": 86.03,
+      "mean_peak": 94.508,
+      "mean_rounds": 8.8,
+      "min_final": 57.99,
+      "max_final": 100,
+      "min_peak": 86.97,
+      "max_peak": 100,
+      "all_bounded": true
+    },
+    "3": {
+      "n": 10,
+      "outcomes": {
+        "冲突升级": 7,
+        "僵持": 3
+      },
+      "mean_final": 83.524,
+      "mean_peak": 90.885,
+      "mean_rounds": 10.4,
+      "min_final": 60.78,
+      "max_final": 100,
+      "min_peak": 81.19,
+      "max_peak": 100,
+      "all_bounded": true
+    },
+    "4": {
+      "n": 10,
+      "outcomes": {
+        "冲突升级": 7,
+        "不对称妥协": 2,
+        "僵持": 1
+      },
+      "mean_final": 86.872,
+      "mean_peak": 94.513,
+      "mean_rounds": 10.4,
+      "min_final": 51.54,
+      "max_final": 100,
+      "min_peak": 81.57,
+      "max_peak": 100,
+      "all_bounded": true
+    },
+    "5": {
+      "n": 10,
+      "outcomes": {
+        "冲突升级": 6,
+        "持续对抗": 1,
+        "不对称妥协": 2,
+        "僵持": 1
+      },
+      "mean_final": 85.223,
+      "mean_peak": 93.749,
+      "mean_rounds": 10.2,
+      "min_final": 52.19,
+      "max_final": 98.86,
+      "min_peak": 83.34,
+      "max_peak": 98.86,
+      "all_bounded": true
+    }
+  },
+  "rounds": {
+    "3": {
+      "summary": {
+        "n": 3,
+        "outcomes": {
+          "不对称妥协": 3
+        },
+        "mean_final": 49.0367,
+        "mean_peak": 53.6667,
+        "mean_rounds": 3,
+        "min_final": 37.9,
+        "max_final": 68.94,
+        "min_peak": 40.9,
+        "max_peak": 68.94,
+        "all_bounded": true
+      },
+      "max_round_respected": true,
+      "runs": [
+        {
+          "outcome": "不对称妥协",
+          "final": 68.94,
+          "peak": 68.94,
+          "rounds": 3,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 40.27,
+          "peak": 51.16,
+          "rounds": 3,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 37.9,
+          "peak": 40.9,
+          "rounds": 3,
+          "termination": "max_rounds"
+        }
+      ]
+    },
+    "10": {
+      "summary": {
+        "n": 3,
+        "outcomes": {
+          "不对称妥协": 2,
+          "僵持": 1
+        },
+        "mean_final": 55.4333,
+        "mean_peak": 64.7633,
+        "mean_rounds": 10,
+        "min_final": 50.01,
+        "max_final": 58.8,
+        "min_peak": 59,
+        "max_peak": 71.95,
+        "all_bounded": true
+      },
+      "max_round_respected": true,
+      "runs": [
+        {
+          "outcome": "不对称妥协",
+          "final": 58.8,
+          "peak": 71.95,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "僵持",
+          "final": 57.49,
+          "peak": 63.34,
+          "rounds": 10,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "不对称妥协",
+          "final": 50.01,
+          "peak": 59,
+          "rounds": 10,
+          "termination": "max_rounds"
+        }
+      ]
+    },
+    "30": {
+      "summary": {
+        "n": 3,
+        "outcomes": {
+          "僵持": 1,
+          "妥协降级": 1,
+          "冲突升级": 1
+        },
+        "mean_final": 64.3333,
+        "mean_peak": 86.0067,
+        "mean_rounds": 25.3333,
+        "min_final": 31.99,
+        "max_final": 96.17,
+        "min_peak": 79.06,
+        "max_peak": 96.17,
+        "all_bounded": true
+      },
+      "max_round_respected": true,
+      "runs": [
+        {
+          "outcome": "僵持",
+          "final": 64.84,
+          "peak": 79.06,
+          "rounds": 30,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "妥协降级",
+          "final": 31.99,
+          "peak": 82.79,
+          "rounds": 30,
+          "termination": "max_rounds"
+        },
+        {
+          "outcome": "冲突升级",
+          "final": 96.17,
+          "peak": 96.17,
+          "rounds": 16,
+          "termination": "early"
+        }
+      ]
+    }
+  },
+  "termination_boundaries": [
+    {
+      "round": 2,
+      "tension": 100,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "round": 3,
+      "tension": 95.99,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "round": 3,
+      "tension": 96,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "round": 30,
+      "tension": 100,
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "termination": {
+    "run": {
+      "outcome": "不对称妥协",
+      "final": 58.96,
+      "peak": 100,
+      "rounds": 10,
+      "termination": "max_rounds"
+    },
+    "early_stop_expected": false,
+    "reason": "未提前终止"
+  },
+  "symmetry": {
+    "symmetric": {
+      "n": 3,
+      "outcomes": {
+        "不对称妥协": 1,
+        "危机降级": 1,
+        "僵持": 1
+      },
+      "mean_final": 41.5067,
+      "mean_peak": 65.9067,
+      "mean_rounds": 10,
+      "min_final": 19.31,
+      "max_final": 55.79,
+      "min_peak": 61.81,
+      "max_peak": 69.93,
+      "all_bounded": true
+    },
+    "asymmetric": {
+      "n": 3,
+      "outcomes": {
+        "妥协降级": 1,
+        "危机降级": 1,
+        "僵持": 1
+      },
+      "mean_final": 23.8033,
+      "mean_peak": 58.3267,
+      "mean_rounds": 10,
+      "min_final": 4.91,
+      "max_final": 47.19,
+      "min_peak": 47.19,
+      "max_peak": 65.98,
+      "all_bounded": true
+    },
+    "note": "Descriptive only; the model has no theoretical monotonicity requirement for these contrasts."
+  }
+}

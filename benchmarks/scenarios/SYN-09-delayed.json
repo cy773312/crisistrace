@@ -1,0 +1,190 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-09",
+  "condition_id": "DELAYED",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Delayed escalation path",
+  "research_purpose": "Provide a second path for the same-label/different-path exploration.",
+  "theoretical_motivation": "A slow path tests whether the same label can hide different intermediate dynamics.",
+  "initial_conditions": [
+    "Moderate resolve and trust.",
+    "Initial tension is lower than in SYN-09A.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "角色": "现状维护者",
+        "能力": 0.65,
+        "决心": 0.68,
+        "风险容忍": 0.45,
+        "初始信任": 0.3,
+        "立场": 72
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "角色": "现状维护者",
+        "能力": 0.63,
+        "决心": 0.66,
+        "风险容忍": 0.44,
+        "初始信任": 0.32,
+        "立场": 70
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN09B-P1",
+    "SYN09B-P2",
+    "SYN09B-P3"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN09B-P1",
+      "property": "Outcome labels are computed from the full trajectory.",
+      "assertion": "The label is not stored as an input and can change with the trajectory.",
+      "basis": "dynamics/outcome.js.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN09B-P2",
+      "property": "Same label does not imply same path.",
+      "assertion": "Different final tension, peak tension, action sequences, and event traces can share a label.",
+      "basis": "Threshold partition allows multiple paths into one region.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN09B-P3",
+      "property": "The pair is not guaranteed to share a label.",
+      "assertion": "The pilot must report the observed labels; no label is baked into the scenario.",
+      "basis": "Benchmark design rule.",
+      "guaranteed": false
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "May not share the fast path label.",
+    "May end in stalemate or sustained confrontation."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "No conclusion about real-world equifinality is permitted."
+  ],
+  "scenario": {
+    "id": "syn-09b-delayed-path",
+    "name": "SYN-09B Delayed Escalation Path",
+    "shortName": "SYN-09B Delayed",
+    "era": "Synthetic benchmark",
+    "tag": "Pathway",
+    "background": "A lower-temperature condition starting from lower tension. The benchmark does not assume the final label in advance.",
+    "question": "Can a delayed path reach the same descriptive label as a fast path without matching its intermediate trajectory?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–12",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "Moderate resolve and trust.",
+      "Initial tension is lower than in SYN-09A.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "简称": "AL",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.65,
+        "决心": 0.68,
+        "风险容忍": 0.45,
+        "初始信任": 0.3,
+        "立场": 72,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.3
+          },
+          {
+            "名称": "Welfare",
+            "权重": 0.2
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "简称": "BE",
+        "角色": "现状维护者",
+        "颜色": "#E0677A",
+        "能力": 0.63,
+        "决心": 0.66,
+        "风险容忍": 0.44,
+        "初始信任": 0.32,
+        "立场": 70,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.3
+          },
+          {
+            "名称": "Welfare",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 12,
+      "温度": 0.35,
+      "学习率": 0.12,
+      "初始紧张度": 48,
+      "初始合作度": 0.3,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

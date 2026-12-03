@@ -1,0 +1,338 @@
+{
+  "schema": "crisistrace-counterfactual-independent-analysis-check/v1",
+  "phase": "4.6",
+  "source": "Python standard library; reads raw pair files; does not import the JavaScript analysis",
+  "all_pass": true,
+  "checks": [
+    {
+      "experiment_id": "CF-01",
+      "n_comparable": 50,
+      "statistics_ok": true,
+      "t_interval_ok": true,
+      "bootstrap_median_ok": true,
+      "outcome_wilson_ok": true,
+      "first_divergence_ok": true,
+      "python": {
+        "n": 50,
+        "mean": -5.9498,
+        "median": -1.5400000000000027,
+        "sd": 10.6638080440338,
+        "standard_error": 1.5080901962415907,
+        "t_interval": {
+          "lower": -8.981061294445597,
+          "upper": -2.9185387055544028,
+          "df": 49,
+          "t": 2.01
+        },
+        "median_bootstrap": {
+          "lower": -3.549999999999999,
+          "upper": -0.3999999999999986,
+          "iterations": 1000,
+          "seed": 20261203
+        },
+        "positive": 0,
+        "zero": 15,
+        "negative": 35
+      },
+      "javascript": {
+        "n": 50,
+        "mean": -5.9498,
+        "median": -1.5400000000000027,
+        "sd": 10.663808044033798,
+        "standard_error": 1.5080901962415905,
+        "min": -61.74999999999999,
+        "max": 0,
+        "q25": -7.342499999999999,
+        "q75": 0,
+        "t_interval": {
+          "lower": -8.981061294445595,
+          "upper": -2.918538705554403,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": -3.549999999999999,
+          "upper": -0.3999999999999986,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 0,
+        "zero": 15,
+        "negative": 35
+      },
+      "python_outcome": {
+        "changed": 10,
+        "wilson_95": {
+          "lower": 0.11243629945973886,
+          "upper": 0.3303737210448524
+        }
+      }
+    },
+    {
+      "experiment_id": "CF-02",
+      "n_comparable": 50,
+      "statistics_ok": true,
+      "t_interval_ok": true,
+      "bootstrap_median_ok": true,
+      "outcome_wilson_ok": true,
+      "first_divergence_ok": true,
+      "python": {
+        "n": 50,
+        "mean": -2.9667999999999997,
+        "median": 0.0,
+        "sd": 10.118047613556879,
+        "standard_error": 1.4309080159828866,
+        "t_interval": {
+          "lower": -5.842925112125601,
+          "upper": -0.09067488787439792,
+          "df": 49,
+          "t": 2.01
+        },
+        "median_bootstrap": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "iterations": 1000,
+          "seed": 20261203
+        },
+        "positive": 1,
+        "zero": 32,
+        "negative": 17
+      },
+      "javascript": {
+        "n": 50,
+        "mean": -2.9667999999999997,
+        "median": 0,
+        "sd": 10.11804761355688,
+        "standard_error": 1.4309080159828869,
+        "min": -50.209999999999994,
+        "max": 3.8900000000000006,
+        "q25": -0.24750000000000405,
+        "q75": 0,
+        "t_interval": {
+          "lower": -5.842925112125602,
+          "upper": -0.09067488787439748,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0,
+          "upper": 0,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 1,
+        "zero": 32,
+        "negative": 17
+      },
+      "python_outcome": {
+        "changed": 5,
+        "wilson_95": {
+          "lower": 0.04347512399157111,
+          "upper": 0.2136049033478839
+        }
+      }
+    },
+    {
+      "experiment_id": "CF-03",
+      "n_comparable": 50,
+      "statistics_ok": true,
+      "t_interval_ok": true,
+      "bootstrap_median_ok": true,
+      "outcome_wilson_ok": true,
+      "first_divergence_ok": true,
+      "python": {
+        "n": 50,
+        "mean": 5.135400000000001,
+        "median": 1.8350000000000026,
+        "sd": 12.5109903048545,
+        "standard_error": 1.7693212167843537,
+        "t_interval": {
+          "lower": 1.57906435426345,
+          "upper": 8.691735645736552,
+          "df": 49,
+          "t": 2.01
+        },
+        "median_bootstrap": {
+          "lower": 1.5300000000000011,
+          "upper": 1.8500000000000014,
+          "iterations": 1000,
+          "seed": 20261203
+        },
+        "positive": 44,
+        "zero": 6,
+        "negative": 0
+      },
+      "javascript": {
+        "n": 50,
+        "mean": 5.135400000000001,
+        "median": 1.8350000000000026,
+        "sd": 12.510990304854502,
+        "standard_error": 1.769321216784354,
+        "min": 0,
+        "max": 69.37,
+        "q25": 1.049999999999999,
+        "q75": 2.1875,
+        "t_interval": {
+          "lower": 1.5790643542634495,
+          "upper": 8.691735645736552,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 1.5300000000000011,
+          "upper": 1.8500000000000014,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 44,
+        "zero": 6,
+        "negative": 0
+      },
+      "python_outcome": {
+        "changed": 6,
+        "wilson_95": {
+          "lower": 0.05617523710624646,
+          "upper": 0.23805078886623582
+        }
+      }
+    },
+    {
+      "experiment_id": "CF-04",
+      "n_comparable": 50,
+      "statistics_ok": true,
+      "t_interval_ok": true,
+      "bootstrap_median_ok": true,
+      "outcome_wilson_ok": true,
+      "first_divergence_ok": true,
+      "python": {
+        "n": 50,
+        "mean": 1.2886000000000002,
+        "median": 0.0,
+        "sd": 3.471294535919135,
+        "standard_error": 0.49091518116884597,
+        "t_interval": {
+          "lower": 0.30186048585061986,
+          "upper": 2.2753395141493806,
+          "df": 49,
+          "t": 2.01
+        },
+        "median_bootstrap": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "iterations": 1000,
+          "seed": 20261203
+        },
+        "positive": 11,
+        "zero": 30,
+        "negative": 9
+      },
+      "javascript": {
+        "n": 50,
+        "mean": 1.2886000000000002,
+        "median": 0,
+        "sd": 3.4712945359191334,
+        "standard_error": 0.4909151811688457,
+        "min": -1.6900000000000048,
+        "max": 14.549999999999997,
+        "q25": 0,
+        "q75": 0,
+        "t_interval": {
+          "lower": 0.3018604858506204,
+          "upper": 2.2753395141493797,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": 0,
+          "upper": 0,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 11,
+        "zero": 30,
+        "negative": 9
+      },
+      "python_outcome": {
+        "changed": 2,
+        "wilson_95": {
+          "lower": 0.011038652660826577,
+          "upper": 0.13460337877954667
+        }
+      }
+    },
+    {
+      "experiment_id": "CF-05",
+      "n_comparable": 50,
+      "statistics_ok": true,
+      "t_interval_ok": true,
+      "bootstrap_median_ok": true,
+      "outcome_wilson_ok": true,
+      "first_divergence_ok": true,
+      "python": {
+        "n": 50,
+        "mean": -16.0104,
+        "median": -9.559999999999999,
+        "sd": 18.290551476271087,
+        "standard_error": 2.5866745961025805,
+        "t_interval": {
+          "lower": -21.209615938166188,
+          "upper": -10.811184061833814,
+          "df": 49,
+          "t": 2.01
+        },
+        "median_bootstrap": {
+          "lower": -14.689999999999998,
+          "upper": -4.621125000000011,
+          "iterations": 1000,
+          "seed": 20261203
+        },
+        "positive": 1,
+        "zero": 12,
+        "negative": 37
+      },
+      "javascript": {
+        "n": 50,
+        "mean": -16.010399999999997,
+        "median": -9.559999999999999,
+        "sd": 18.290551476271087,
+        "standard_error": 2.5866745961025805,
+        "min": -60.46000000000001,
+        "max": 3.1700000000000017,
+        "q25": -27.4925,
+        "q75": -0.09750000000000014,
+        "t_interval": {
+          "lower": -21.209615938166184,
+          "upper": -10.81118406183381,
+          "df": 49,
+          "t": 2.01,
+          "method": "t_approximation_descriptive"
+        },
+        "median_bootstrap": {
+          "lower": -14.689999999999998,
+          "upper": -4.621125000000011,
+          "iterations": 1000,
+          "seed": 20261203,
+          "method": "percentile_bootstrap_descriptive"
+        },
+        "positive": 1,
+        "zero": 12,
+        "negative": 37
+      },
+      "python_outcome": {
+        "changed": 21,
+        "wilson_95": {
+          "lower": 0.2937479723456693,
+          "upper": 0.5576680331222217
+        }
+      }
+    }
+  ]
+}

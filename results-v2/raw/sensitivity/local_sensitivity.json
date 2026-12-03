@@ -1,0 +1,2496 @@
+{
+  "schema": "crisistrace-local-sensitivity-experiment/v1",
+  "phase": "4.7",
+  "created_at": "2026-12-03T13:13:32.859Z",
+  "model_version": "crisistrace-model/v2.0.0-prng",
+  "scenario": {
+    "id": "SYN-05",
+    "file": "benchmarks/scenarios/SYN-05.json",
+    "scenario_id": "syn-05-threat-feedback"
+  },
+  "design": {
+    "schema": "crisistrace-sampling-design/v1",
+    "design_id": "design-4aa87bb1edb1635e",
+    "description": "Exploratory uniform ranges; not empirical distributions.",
+    "sampling_strategy": "random",
+    "independence_assumption": "assumed_independent",
+    "independence_rationale": "No empirical correlation is available; independence is an explicit exploratory assumption.",
+    "parameters": [
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.55,
+        "upper": 0.95,
+        "fixed_value": 0.78,
+        "mean": 0.78,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "alpha",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.3,
+        "upper": 0.8,
+        "fixed_value": 0.55,
+        "mean": 0.55,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "决心",
+        "distribution": "uniform",
+        "lower": 0.5,
+        "upper": 0.9,
+        "fixed_value": 0.72,
+        "mean": 0.72,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "风险容忍",
+        "distribution": "uniform",
+        "lower": 0.25,
+        "upper": 0.75,
+        "fixed_value": 0.5,
+        "mean": 0.5,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      },
+      {
+        "actor_id": "beta",
+        "scope": "actor",
+        "name": "初始信任",
+        "distribution": "uniform",
+        "lower": 0.05,
+        "upper": 0.3,
+        "fixed_value": 0.1,
+        "mean": 0.1,
+        "sd": null,
+        "alpha": null,
+        "beta": null
+      }
+    ],
+    "joint_distribution": null,
+    "correlation": null
+  },
+  "runs": [
+    {
+      "magnitude": 0.05,
+      "result": {
+        "ok": true,
+        "schema": "crisistrace-local-sensitivity/v1",
+        "指标": "mean_final_tension",
+        "指标说明": "重复运行最终紧张度的均值。",
+        "基准": {
+          "metric": 69.41257000000003,
+          "次数": 1000,
+          "种子": 50004,
+          "design_id": "design-146770af199eed16"
+        },
+        "扰动幅度": {
+          "mode": "range_fraction",
+          "value": 0.05
+        },
+        "rows": [
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.525,
+            "actual_delta": -0.025,
+            "standardized_delta": -0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 67.95822000000004,
+            "metric_delta": -1.4543499999999998,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -1.4543499999999998,
+              "sd": 6.887720266384859,
+              "standard_error": 0.2178088392787784,
+              "ci95": {
+                "下限": -1.8812553249864055,
+                "上限": -1.0274446750135942,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 29.08699999999997,
+            "standardized_effect_ci95": {
+              "下限": 20.548893500271866,
+              "上限": 37.625106499728076
+            },
+            "direction": -1,
+            "rank": 1
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.525,
+            "actual_delta": 0.025,
+            "standardized_delta": 0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.86074,
+            "metric_delta": 1.4481699999999997,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 1.4481699999999997,
+              "sd": 7.269811105152864,
+              "standard_error": 0.22989161251468898,
+              "ci95": {
+                "下限": 0.9975824394712094,
+                "上限": 1.89875756052879,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 28.963399999999968,
+            "standardized_effect_ci95": {
+              "下限": 19.95164878942417,
+              "上限": 37.97515121057577
+            },
+            "direction": 1,
+            "rank": 2
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.575,
+            "actual_delta": 0.025,
+            "standardized_delta": 0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.73363000000002,
+            "metric_delta": 1.3210600000000008,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 1.3210600000000008,
+              "sd": 6.687920166430851,
+              "standard_error": 0.2114906053529387,
+              "ci95": {
+                "下限": 0.9065384135082409,
+                "上限": 1.7355815864917608,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 26.421199999999992,
+            "standardized_effect_ci95": {
+              "下限": 18.130768270164804,
+              "上限": 34.71163172983518
+            },
+            "direction": 1,
+            "rank": 3
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.475,
+            "actual_delta": -0.025,
+            "standardized_delta": -0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 68.18310999999999,
+            "metric_delta": -1.2294599999999998,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -1.2294599999999998,
+              "sd": 6.375278369034701,
+              "standard_error": 0.20160400363753136,
+              "ci95": {
+                "下限": -1.6246038471295612,
+                "上限": -0.8343161528704384,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 24.589199999999973,
+            "standardized_effect_ci95": {
+              "下限": 16.686323057408753,
+              "上限": 32.4920769425912
+            },
+            "direction": -1,
+            "rank": 4
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.74,
+            "actual_delta": 0.02,
+            "standardized_delta": 0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.69719000000002,
+            "metric_delta": 0.28462,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.28462,
+              "sd": 2.746432366971075,
+              "standard_error": 0.08684981719235994,
+              "ci95": {
+                "下限": 0.11439435830297451,
+                "上限": 0.45484564169702546,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 5.692399999999995,
+            "standardized_effect_ci95": {
+              "下限": 2.287887166059488,
+              "上限": 9.0969128339405
+            },
+            "direction": 1,
+            "rank": 5
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.7,
+            "actual_delta": -0.02,
+            "standardized_delta": -0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.19205000000002,
+            "metric_delta": -0.2205200000000001,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.2205200000000001,
+              "sd": 2.9499350580049053,
+              "standard_error": 0.09328513732876424,
+              "ci95": {
+                "下限": -0.403358869164378,
+                "上限": -0.03768113083562219,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 4.410399999999998,
+            "standardized_effect_ci95": {
+              "下限": 0.7536226167124431,
+              "上限": 8.067177383287554
+            },
+            "direction": -1,
+            "rank": 6
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.8,
+            "actual_delta": 0.02,
+            "standardized_delta": 0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.621,
+            "metric_delta": 0.20843,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.20843,
+              "sd": 2.57595850069396,
+              "standard_error": 0.08145896020265343,
+              "ci95": {
+                "下限": 0.04877043800279929,
+                "上限": 0.3680895619972007,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 4.168599999999995,
+            "standardized_effect_ci95": {
+              "下限": 0.9754087600559846,
+              "上限": 7.361791239944006
+            },
+            "direction": 1,
+            "rank": 7
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.1125,
+            "actual_delta": 0.0125,
+            "standardized_delta": 0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.22753000000003,
+            "metric_delta": -0.18504000000000007,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.18504000000000007,
+              "sd": 2.898534267401257,
+              "standard_error": 0.09165970161035514,
+              "ci95": {
+                "下限": -0.36469301515629615,
+                "上限": -0.005386984843704007,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -3.7008000000000023,
+            "standardized_effect_ci95": {
+              "下限": -7.293860303125925,
+              "上限": -0.10773969687408017
+            },
+            "direction": 1,
+            "rank": 8
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.0875,
+            "actual_delta": -0.0125,
+            "standardized_delta": -0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.59652000000001,
+            "metric_delta": 0.18395,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.18395,
+              "sd": 2.1802541608046115,
+              "standard_error": 0.0689456902620158,
+              "ci95": {
+                "下限": 0.04881644708644903,
+                "上限": 0.31908355291355095,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -3.6790000000000007,
+            "standardized_effect_ci95": {
+              "下限": -6.381671058271021,
+              "上限": -0.9763289417289808
+            },
+            "direction": -1,
+            "rank": 9
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.76,
+            "actual_delta": -0.02,
+            "standardized_delta": -0.05,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.30823000000005,
+            "metric_delta": -0.10434,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.10434,
+              "sd": 1.3069303850747023,
+              "standard_error": 0.04132876760116989,
+              "ci95": {
+                "下限": -0.185344384498293,
+                "上限": -0.023335615501707027,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 2.0867999999999975,
+            "standardized_effect_ci95": {
+              "下限": 0.46671231003414,
+              "上限": 3.7068876899658556
+            },
+            "direction": -1,
+            "rank": 10
+          }
+        ],
+        "warnings": [
+          "这是局部、单因素分析；排名依赖基准值、扰动幅度和参数尺度，不是全局变量重要性。",
+          "标准化的“每单位范围效应”只用于同尺度比较，不是方差贡献。"
+        ],
+        "boundary": [
+          "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+          "模拟升级频率不是现实国际危机发生战争的客观概率。",
+          "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+          "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+          "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+          "结构不确定性不能通过加大参数扰动来代表。",
+          "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+        ]
+      }
+    },
+    {
+      "magnitude": 0.1,
+      "result": {
+        "ok": true,
+        "schema": "crisistrace-local-sensitivity/v1",
+        "指标": "mean_final_tension",
+        "指标说明": "重复运行最终紧张度的均值。",
+        "基准": {
+          "metric": 69.41257000000003,
+          "次数": 1000,
+          "种子": 50004,
+          "design_id": "design-146770af199eed16"
+        },
+        "扰动幅度": {
+          "mode": "range_fraction",
+          "value": 0.1
+        },
+        "rows": [
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.6,
+            "actual_delta": 0.05,
+            "standardized_delta": 0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 72.36211000000002,
+            "metric_delta": 2.949539999999999,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 2.949539999999999,
+              "sd": 10.143410312176053,
+              "standard_error": 0.320762798281159,
+              "ci95": {
+                "下限": 2.3208449153689275,
+                "上限": 3.5782350846310704,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 29.495399999999965,
+            "standardized_effect_ci95": {
+              "下限": 23.208449153689255,
+              "上限": 35.78235084631067
+            },
+            "direction": 1,
+            "rank": 1
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.45,
+            "actual_delta": -0.05,
+            "standardized_delta": -0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 66.52361000000002,
+            "metric_delta": -2.8889599999999986,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -2.8889599999999986,
+              "sd": 9.800355385601225,
+              "standard_error": 0.3099144489759762,
+              "ci95": {
+                "下限": -3.496392319992912,
+                "上限": -2.2815276800070854,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 28.889599999999994,
+            "standardized_effect_ci95": {
+              "下限": 22.81527680007086,
+              "上限": 34.96392319992913
+            },
+            "direction": -1,
+            "rank": 2
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.55,
+            "actual_delta": 0.05,
+            "standardized_delta": 0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 72.11772,
+            "metric_delta": 2.70515,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 2.70515,
+              "sd": 9.688097088835567,
+              "standard_error": 0.30636452993567026,
+              "ci95": {
+                "下限": 2.1046755213260866,
+                "上限": 3.3056244786739137,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 27.051499999999976,
+            "standardized_effect_ci95": {
+              "下限": 21.046755213260848,
+              "上限": 33.05624478673911
+            },
+            "direction": 1,
+            "rank": 3
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.5,
+            "actual_delta": -0.05,
+            "standardized_delta": -0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 66.81643000000005,
+            "metric_delta": -2.59614,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -2.59614,
+              "sd": 9.261530134963692,
+              "standard_error": 0.2928752984477192,
+              "ci95": {
+                "下限": -3.17017558495753,
+                "上限": -2.0221044150424703,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 25.96139999999998,
+            "standardized_effect_ci95": {
+              "下限": 20.221044150424685,
+              "上限": 31.70175584957527
+            },
+            "direction": -1,
+            "rank": 4
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.82,
+            "actual_delta": 0.04,
+            "standardized_delta": 0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.04323,
+            "metric_delta": 0.6306600000000001,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.6306600000000001,
+              "sd": 4.985031143323004,
+              "standard_error": 0.15764052619773972,
+              "ci95": {
+                "下限": 0.3216845686524303,
+                "上限": 0.9396354313475699,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 6.306599999999993,
+            "standardized_effect_ci95": {
+              "下限": 3.216845686524299,
+              "上限": 9.396354313475689
+            },
+            "direction": 1,
+            "rank": 5
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.76,
+            "actual_delta": 0.04,
+            "standardized_delta": 0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.99414000000002,
+            "metric_delta": 0.5815699999999999,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.5815699999999999,
+              "sd": 4.173597339208711,
+              "standard_error": 0.13198073628317897,
+              "ci95": {
+                "下限": 0.3228877568849691,
+                "上限": 0.8402522431150308,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 5.815699999999994,
+            "standardized_effect_ci95": {
+              "下限": 3.2288775688496885,
+              "上限": 8.4025224311503
+            },
+            "direction": 1,
+            "rank": 6
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.68,
+            "actual_delta": -0.04,
+            "standardized_delta": -0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 68.94887000000001,
+            "metric_delta": -0.4637000000000001,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.4637000000000001,
+              "sd": 3.8129152669358795,
+              "standard_error": 0.12057496768746284,
+              "ci95": {
+                "下限": -0.7000269366674272,
+                "上限": -0.22737306333257296,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 4.636999999999997,
+            "standardized_effect_ci95": {
+              "下限": 2.2737306333257274,
+              "上限": 7.0002693666742655
+            },
+            "direction": -1,
+            "rank": 7
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.075,
+            "actual_delta": -0.025,
+            "standardized_delta": -0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.78203000000002,
+            "metric_delta": 0.36945999999999996,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.36945999999999996,
+              "sd": 3.1677175288751536,
+              "standard_error": 0.10017202375285682,
+              "ci95": {
+                "下限": 0.1731228334444006,
+                "上限": 0.5657971665555993,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -3.6946000000000003,
+            "standardized_effect_ci95": {
+              "下限": -5.657971665555994,
+              "上限": -1.7312283344440065
+            },
+            "direction": -1,
+            "rank": 8
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.125,
+            "actual_delta": 0.025,
+            "standardized_delta": 0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.09540000000003,
+            "metric_delta": -0.3171700000000001,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.3171700000000001,
+              "sd": 3.2229149650544198,
+              "standard_error": 0.10191751994613944,
+              "ci95": {
+                "下限": -0.5169283390944335,
+                "上限": -0.11741166090556682,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -3.1717000000000017,
+            "standardized_effect_ci95": {
+              "下限": -5.169283390944336,
+              "上限": -1.1741166090556685
+            },
+            "direction": 1,
+            "rank": 9
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.74,
+            "actual_delta": -0.04,
+            "standardized_delta": -0.1,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 69.11445000000002,
+            "metric_delta": -0.29812,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.29812,
+              "sd": 2.6185825631895296,
+              "standard_error": 0.08280685140880703,
+              "ci95": {
+                "下限": -0.4604214287612618,
+                "上限": -0.13581857123873822,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 2.9811999999999963,
+            "standardized_effect_ci95": {
+              "下限": 1.3581857123873806,
+              "上限": 4.604214287612613
+            },
+            "direction": -1,
+            "rank": 10
+          }
+        ],
+        "warnings": [
+          "这是局部、单因素分析；排名依赖基准值、扰动幅度和参数尺度，不是全局变量重要性。",
+          "标准化的“每单位范围效应”只用于同尺度比较，不是方差贡献。"
+        ],
+        "boundary": [
+          "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+          "模拟升级频率不是现实国际危机发生战争的客观概率。",
+          "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+          "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+          "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+          "结构不确定性不能通过加大参数扰动来代表。",
+          "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+        ]
+      }
+    },
+    {
+      "magnitude": 0.2,
+      "result": {
+        "ok": true,
+        "schema": "crisistrace-local-sensitivity/v1",
+        "指标": "mean_final_tension",
+        "指标说明": "重复运行最终紧张度的均值。",
+        "基准": {
+          "metric": 69.41257000000003,
+          "次数": 1000,
+          "种子": 50004,
+          "design_id": "design-146770af199eed16"
+        },
+        "扰动幅度": {
+          "mode": "range_fraction",
+          "value": 0.2
+        },
+        "rows": [
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.65,
+            "actual_delta": 0.1,
+            "standardized_delta": 0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 75.25210999999997,
+            "metric_delta": 5.839540000000002,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 5.839540000000002,
+              "sd": 13.74463446458169,
+              "standard_error": 0.4346435051452705,
+              "ci95": {
+                "下限": 4.987638729915272,
+                "上限": 6.6914412700847326,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 29.19770000000002,
+            "standardized_effect_ci95": {
+              "下限": 24.938193649576366,
+              "上限": 33.45720635042367
+            },
+            "direction": 1,
+            "rank": 1
+          },
+          {
+            "key": "actor:alpha:风险容忍",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.55,
+            "lower": 0.3,
+            "upper": 0.8,
+            "perturbed_value": 0.45,
+            "actual_delta": -0.1,
+            "standardized_delta": -0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 63.891130000000025,
+            "metric_delta": -5.521439999999997,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -5.521439999999997,
+              "sd": 13.645393497077656,
+              "standard_error": 0.4315052302001555,
+              "ci95": {
+                "下限": -6.3671902511923015,
+                "上限": -4.675689748807692,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 27.607199999999988,
+            "standardized_effect_ci95": {
+              "下限": 23.37844874403846,
+              "上限": 31.835951255961515
+            },
+            "direction": -1,
+            "rank": 2
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.4,
+            "actual_delta": -0.1,
+            "standardized_delta": -0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 64.03185000000002,
+            "metric_delta": -5.38072,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -5.38072,
+              "sd": 12.963071121246525,
+              "standard_error": 0.4099283021389175,
+              "ci95": {
+                "下限": -6.1841794721922785,
+                "上限": -4.577260527807722,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 26.903600000000008,
+            "standardized_effect_ci95": {
+              "下限": 22.886302639038615,
+              "上限": 30.920897360961398
+            },
+            "direction": -1,
+            "rank": 3
+          },
+          {
+            "key": "actor:beta:风险容忍",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "风险容忍",
+            "baseline_value": 0.5,
+            "lower": 0.25,
+            "upper": 0.75,
+            "perturbed_value": 0.6,
+            "actual_delta": 0.1,
+            "standardized_delta": 0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 74.77367000000001,
+            "metric_delta": 5.361100000000002,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 5.361100000000002,
+              "sd": 13.018665847560934,
+              "standard_error": 0.41168636174938983,
+              "ci95": {
+                "下限": 4.554194730971198,
+                "上限": 6.168005269028806,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 26.805500000000016,
+            "standardized_effect_ci95": {
+              "下限": 22.770973654855997,
+              "上限": 30.84002634514404
+            },
+            "direction": 1,
+            "rank": 4
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.8,
+            "actual_delta": 0.08,
+            "standardized_delta": 0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.52043,
+            "metric_delta": 1.1078599999999998,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 1.1078599999999998,
+              "sd": 6.300301772361572,
+              "standard_error": 0.19923303547058246,
+              "ci95": {
+                "下限": 0.7173632504776581,
+                "上限": 1.4983567495223415,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 5.539299999999995,
+            "standardized_effect_ci95": {
+              "下限": 3.5868162523882874,
+              "上限": 7.491783747611701
+            },
+            "direction": 1,
+            "rank": 5
+          },
+          {
+            "key": "actor:beta:决心",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.72,
+            "lower": 0.5,
+            "upper": 0.9,
+            "perturbed_value": 0.64,
+            "actual_delta": -0.08,
+            "standardized_delta": -0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 68.35356999999999,
+            "metric_delta": -1.0589999999999993,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -1.0589999999999993,
+              "sd": 5.718706830027822,
+              "standard_error": 0.1808413885364931,
+              "ci95": {
+                "下限": -1.4134491215315257,
+                "上限": -0.7045508784684729,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 5.294999999999992,
+            "standardized_effect_ci95": {
+              "下限": 3.522754392342361,
+              "上限": 7.067245607657622
+            },
+            "direction": -1,
+            "rank": 6
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.86,
+            "actual_delta": 0.08,
+            "standardized_delta": 0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.32513999999999,
+            "metric_delta": 0.9125700000000002,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.9125700000000002,
+              "sd": 5.665263639691167,
+              "standard_error": 0.1791513664675958,
+              "ci95": {
+                "下限": 0.5614333217235125,
+                "上限": 1.2637066782764879,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 4.562850000000002,
+            "standardized_effect_ci95": {
+              "下限": 2.807166608617563,
+              "上限": 6.318533391382441
+            },
+            "direction": 1,
+            "rank": 7
+          },
+          {
+            "key": "actor:alpha:决心",
+            "actor_id": "alpha",
+            "scope": "actor",
+            "name": "决心",
+            "baseline_value": 0.78,
+            "lower": 0.55,
+            "upper": 0.95,
+            "perturbed_value": 0.7,
+            "actual_delta": -0.08,
+            "standardized_delta": -0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 68.57756000000003,
+            "metric_delta": -0.8350100000000003,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.8350100000000003,
+              "sd": 5.002346776581312,
+              "standard_error": 0.15818809459998387,
+              "ci95": {
+                "下限": -1.1450586654159687,
+                "上限": -0.5249613345840318,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": 4.175050000000002,
+            "standardized_effect_ci95": {
+              "下限": 2.6248066729201596,
+              "上限": 5.725293327079845
+            },
+            "direction": -1,
+            "rank": 8
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.05,
+            "actual_delta": -0.05,
+            "standardized_delta": -0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 70.22446000000001,
+            "metric_delta": 0.8118899999999996,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": 0.8118899999999996,
+              "sd": 5.4057605732473695,
+              "standard_error": 0.17094515896999168,
+              "ci95": {
+                "下限": 0.47683748841881585,
+                "上限": 1.1469425115811833,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -4.059449999999997,
+            "standardized_effect_ci95": {
+              "下限": -5.734712557905916,
+              "上限": -2.384187442094079
+            },
+            "direction": -1,
+            "rank": 9
+          },
+          {
+            "key": "actor:beta:初始信任",
+            "actor_id": "beta",
+            "scope": "actor",
+            "name": "初始信任",
+            "baseline_value": 0.1,
+            "lower": 0.05,
+            "upper": 0.3,
+            "perturbed_value": 0.15,
+            "actual_delta": 0.05,
+            "standardized_delta": 0.2,
+            "metric": "mean_final_tension",
+            "baseline_metric": 69.41257000000003,
+            "variant_metric": 68.82946999999999,
+            "metric_delta": -0.5831,
+            "metric_delta_source": "paired_mean_difference",
+            "paired_difference": {
+              "n": 1000,
+              "mean": -0.5831,
+              "sd": 4.084064369200336,
+              "standard_error": 0.12914945517411885,
+              "ci95": {
+                "下限": -0.8362329321412729,
+                "上限": -0.329967067858727,
+                "方法": "normal_approximation"
+              }
+            },
+            "standardized_effect": -2.915499999999999,
+            "standardized_effect_ci95": {
+              "下限": -4.181164660706363,
+              "上限": -1.6498353392936345
+            },
+            "direction": 1,
+            "rank": 10
+          }
+        ],
+        "warnings": [
+          "这是局部、单因素分析；排名依赖基准值、扰动幅度和参数尺度，不是全局变量重要性。",
+          "标准化的“每单位范围效应”只用于同尺度比较，不是方差贡献。"
+        ],
+        "boundary": [
+          "所有频率都是在给定模型、参数分布、种子安排和重复次数下的模拟频率。",
+          "模拟升级频率不是现实国际危机发生战争的客观概率。",
+          "参数分布是研究者设定的，不是从现实数据估计的后验分布。",
+          "蒙特卡洛标准误只描述有限重复带来的估计不确定性。",
+          "局部敏感性不是全局变量重要性；Morris 筛选不是方差分解。",
+          "结构不确定性不能通过加大参数扰动来代表。",
+          "没有经验数据、似然函数和可识别参数时，不引入 MCMC。"
+        ]
+      }
+    }
+  ],
+  "ranking_comparison": [
+    {
+      "magnitude": 0.05,
+      "ranking": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "value": 29.08699999999997
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "value": 28.963399999999968
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "value": 26.421199999999992
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "value": 24.589199999999973
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 5,
+          "value": 5.692399999999995
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 6,
+          "value": 4.410399999999998
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 7,
+          "value": 4.168599999999995
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 8,
+          "value": -3.7008000000000023
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 9,
+          "value": -3.6790000000000007
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 10,
+          "value": 2.0867999999999975
+        }
+      ],
+      "rows": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.525,
+          "actual_delta": -0.025,
+          "standardized_delta": -0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 67.95822000000004,
+          "metric_delta": -1.4543499999999998,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -1.4543499999999998,
+            "sd": 6.887720266384859,
+            "standard_error": 0.2178088392787784,
+            "ci95": {
+              "下限": -1.8812553249864055,
+              "上限": -1.0274446750135942,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 29.08699999999997,
+          "standardized_effect_ci95": {
+            "下限": 20.548893500271866,
+            "上限": 37.625106499728076
+          },
+          "direction": -1,
+          "rank": 1
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.525,
+          "actual_delta": 0.025,
+          "standardized_delta": 0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.86074,
+          "metric_delta": 1.4481699999999997,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 1.4481699999999997,
+            "sd": 7.269811105152864,
+            "standard_error": 0.22989161251468898,
+            "ci95": {
+              "下限": 0.9975824394712094,
+              "上限": 1.89875756052879,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 28.963399999999968,
+          "standardized_effect_ci95": {
+            "下限": 19.95164878942417,
+            "上限": 37.97515121057577
+          },
+          "direction": 1,
+          "rank": 2
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.575,
+          "actual_delta": 0.025,
+          "standardized_delta": 0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.73363000000002,
+          "metric_delta": 1.3210600000000008,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 1.3210600000000008,
+            "sd": 6.687920166430851,
+            "standard_error": 0.2114906053529387,
+            "ci95": {
+              "下限": 0.9065384135082409,
+              "上限": 1.7355815864917608,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 26.421199999999992,
+          "standardized_effect_ci95": {
+            "下限": 18.130768270164804,
+            "上限": 34.71163172983518
+          },
+          "direction": 1,
+          "rank": 3
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.475,
+          "actual_delta": -0.025,
+          "standardized_delta": -0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 68.18310999999999,
+          "metric_delta": -1.2294599999999998,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -1.2294599999999998,
+            "sd": 6.375278369034701,
+            "standard_error": 0.20160400363753136,
+            "ci95": {
+              "下限": -1.6246038471295612,
+              "上限": -0.8343161528704384,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 24.589199999999973,
+          "standardized_effect_ci95": {
+            "下限": 16.686323057408753,
+            "上限": 32.4920769425912
+          },
+          "direction": -1,
+          "rank": 4
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.74,
+          "actual_delta": 0.02,
+          "standardized_delta": 0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.69719000000002,
+          "metric_delta": 0.28462,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.28462,
+            "sd": 2.746432366971075,
+            "standard_error": 0.08684981719235994,
+            "ci95": {
+              "下限": 0.11439435830297451,
+              "上限": 0.45484564169702546,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 5.692399999999995,
+          "standardized_effect_ci95": {
+            "下限": 2.287887166059488,
+            "上限": 9.0969128339405
+          },
+          "direction": 1,
+          "rank": 5
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.7,
+          "actual_delta": -0.02,
+          "standardized_delta": -0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.19205000000002,
+          "metric_delta": -0.2205200000000001,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.2205200000000001,
+            "sd": 2.9499350580049053,
+            "standard_error": 0.09328513732876424,
+            "ci95": {
+              "下限": -0.403358869164378,
+              "上限": -0.03768113083562219,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 4.410399999999998,
+          "standardized_effect_ci95": {
+            "下限": 0.7536226167124431,
+            "上限": 8.067177383287554
+          },
+          "direction": -1,
+          "rank": 6
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.8,
+          "actual_delta": 0.02,
+          "standardized_delta": 0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.621,
+          "metric_delta": 0.20843,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.20843,
+            "sd": 2.57595850069396,
+            "standard_error": 0.08145896020265343,
+            "ci95": {
+              "下限": 0.04877043800279929,
+              "上限": 0.3680895619972007,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 4.168599999999995,
+          "standardized_effect_ci95": {
+            "下限": 0.9754087600559846,
+            "上限": 7.361791239944006
+          },
+          "direction": 1,
+          "rank": 7
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.1125,
+          "actual_delta": 0.0125,
+          "standardized_delta": 0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.22753000000003,
+          "metric_delta": -0.18504000000000007,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.18504000000000007,
+            "sd": 2.898534267401257,
+            "standard_error": 0.09165970161035514,
+            "ci95": {
+              "下限": -0.36469301515629615,
+              "上限": -0.005386984843704007,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -3.7008000000000023,
+          "standardized_effect_ci95": {
+            "下限": -7.293860303125925,
+            "上限": -0.10773969687408017
+          },
+          "direction": 1,
+          "rank": 8
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.0875,
+          "actual_delta": -0.0125,
+          "standardized_delta": -0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.59652000000001,
+          "metric_delta": 0.18395,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.18395,
+            "sd": 2.1802541608046115,
+            "standard_error": 0.0689456902620158,
+            "ci95": {
+              "下限": 0.04881644708644903,
+              "上限": 0.31908355291355095,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -3.6790000000000007,
+          "standardized_effect_ci95": {
+            "下限": -6.381671058271021,
+            "上限": -0.9763289417289808
+          },
+          "direction": -1,
+          "rank": 9
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.76,
+          "actual_delta": -0.02,
+          "standardized_delta": -0.05,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.30823000000005,
+          "metric_delta": -0.10434,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.10434,
+            "sd": 1.3069303850747023,
+            "standard_error": 0.04132876760116989,
+            "ci95": {
+              "下限": -0.185344384498293,
+              "上限": -0.023335615501707027,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 2.0867999999999975,
+          "standardized_effect_ci95": {
+            "下限": 0.46671231003414,
+            "上限": 3.7068876899658556
+          },
+          "direction": -1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "magnitude": 0.1,
+      "ranking": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "value": 29.495399999999965
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "value": 28.889599999999994
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "value": 27.051499999999976
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "value": 25.96139999999998
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 5,
+          "value": 6.306599999999993
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 6,
+          "value": 5.815699999999994
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 7,
+          "value": 4.636999999999997
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 8,
+          "value": -3.6946000000000003
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 9,
+          "value": -3.1717000000000017
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 10,
+          "value": 2.9811999999999963
+        }
+      ],
+      "rows": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.6,
+          "actual_delta": 0.05,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 72.36211000000002,
+          "metric_delta": 2.949539999999999,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 2.949539999999999,
+            "sd": 10.143410312176053,
+            "standard_error": 0.320762798281159,
+            "ci95": {
+              "下限": 2.3208449153689275,
+              "上限": 3.5782350846310704,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 29.495399999999965,
+          "standardized_effect_ci95": {
+            "下限": 23.208449153689255,
+            "上限": 35.78235084631067
+          },
+          "direction": 1,
+          "rank": 1
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.45,
+          "actual_delta": -0.05,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 66.52361000000002,
+          "metric_delta": -2.8889599999999986,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -2.8889599999999986,
+            "sd": 9.800355385601225,
+            "standard_error": 0.3099144489759762,
+            "ci95": {
+              "下限": -3.496392319992912,
+              "上限": -2.2815276800070854,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 28.889599999999994,
+          "standardized_effect_ci95": {
+            "下限": 22.81527680007086,
+            "上限": 34.96392319992913
+          },
+          "direction": -1,
+          "rank": 2
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.55,
+          "actual_delta": 0.05,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 72.11772,
+          "metric_delta": 2.70515,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 2.70515,
+            "sd": 9.688097088835567,
+            "standard_error": 0.30636452993567026,
+            "ci95": {
+              "下限": 2.1046755213260866,
+              "上限": 3.3056244786739137,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 27.051499999999976,
+          "standardized_effect_ci95": {
+            "下限": 21.046755213260848,
+            "上限": 33.05624478673911
+          },
+          "direction": 1,
+          "rank": 3
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.5,
+          "actual_delta": -0.05,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 66.81643000000005,
+          "metric_delta": -2.59614,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -2.59614,
+            "sd": 9.261530134963692,
+            "standard_error": 0.2928752984477192,
+            "ci95": {
+              "下限": -3.17017558495753,
+              "上限": -2.0221044150424703,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 25.96139999999998,
+          "standardized_effect_ci95": {
+            "下限": 20.221044150424685,
+            "上限": 31.70175584957527
+          },
+          "direction": -1,
+          "rank": 4
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.82,
+          "actual_delta": 0.04,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.04323,
+          "metric_delta": 0.6306600000000001,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.6306600000000001,
+            "sd": 4.985031143323004,
+            "standard_error": 0.15764052619773972,
+            "ci95": {
+              "下限": 0.3216845686524303,
+              "上限": 0.9396354313475699,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 6.306599999999993,
+          "standardized_effect_ci95": {
+            "下限": 3.216845686524299,
+            "上限": 9.396354313475689
+          },
+          "direction": 1,
+          "rank": 5
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.76,
+          "actual_delta": 0.04,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.99414000000002,
+          "metric_delta": 0.5815699999999999,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.5815699999999999,
+            "sd": 4.173597339208711,
+            "standard_error": 0.13198073628317897,
+            "ci95": {
+              "下限": 0.3228877568849691,
+              "上限": 0.8402522431150308,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 5.815699999999994,
+          "standardized_effect_ci95": {
+            "下限": 3.2288775688496885,
+            "上限": 8.4025224311503
+          },
+          "direction": 1,
+          "rank": 6
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.68,
+          "actual_delta": -0.04,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 68.94887000000001,
+          "metric_delta": -0.4637000000000001,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.4637000000000001,
+            "sd": 3.8129152669358795,
+            "standard_error": 0.12057496768746284,
+            "ci95": {
+              "下限": -0.7000269366674272,
+              "上限": -0.22737306333257296,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 4.636999999999997,
+          "standardized_effect_ci95": {
+            "下限": 2.2737306333257274,
+            "上限": 7.0002693666742655
+          },
+          "direction": -1,
+          "rank": 7
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.075,
+          "actual_delta": -0.025,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.78203000000002,
+          "metric_delta": 0.36945999999999996,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.36945999999999996,
+            "sd": 3.1677175288751536,
+            "standard_error": 0.10017202375285682,
+            "ci95": {
+              "下限": 0.1731228334444006,
+              "上限": 0.5657971665555993,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -3.6946000000000003,
+          "standardized_effect_ci95": {
+            "下限": -5.657971665555994,
+            "上限": -1.7312283344440065
+          },
+          "direction": -1,
+          "rank": 8
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.125,
+          "actual_delta": 0.025,
+          "standardized_delta": 0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.09540000000003,
+          "metric_delta": -0.3171700000000001,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.3171700000000001,
+            "sd": 3.2229149650544198,
+            "standard_error": 0.10191751994613944,
+            "ci95": {
+              "下限": -0.5169283390944335,
+              "上限": -0.11741166090556682,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -3.1717000000000017,
+          "standardized_effect_ci95": {
+            "下限": -5.169283390944336,
+            "上限": -1.1741166090556685
+          },
+          "direction": 1,
+          "rank": 9
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.74,
+          "actual_delta": -0.04,
+          "standardized_delta": -0.1,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 69.11445000000002,
+          "metric_delta": -0.29812,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.29812,
+            "sd": 2.6185825631895296,
+            "standard_error": 0.08280685140880703,
+            "ci95": {
+              "下限": -0.4604214287612618,
+              "上限": -0.13581857123873822,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 2.9811999999999963,
+          "standardized_effect_ci95": {
+            "下限": 1.3581857123873806,
+            "上限": 4.604214287612613
+          },
+          "direction": -1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "magnitude": 0.2,
+      "ranking": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 1,
+          "value": 29.19770000000002
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "name": "风险容忍",
+          "rank": 2,
+          "value": 27.607199999999988
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 3,
+          "value": 26.903600000000008
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "name": "风险容忍",
+          "rank": 4,
+          "value": 26.805500000000016
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 5,
+          "value": 5.539299999999995
+        },
+        {
+          "key": "actor:beta:决心",
+          "name": "决心",
+          "rank": 6,
+          "value": 5.294999999999992
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 7,
+          "value": 4.562850000000002
+        },
+        {
+          "key": "actor:alpha:决心",
+          "name": "决心",
+          "rank": 8,
+          "value": 4.175050000000002
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 9,
+          "value": -4.059449999999997
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "name": "初始信任",
+          "rank": 10,
+          "value": -2.915499999999999
+        }
+      ],
+      "rows": [
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.65,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 75.25210999999997,
+          "metric_delta": 5.839540000000002,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 5.839540000000002,
+            "sd": 13.74463446458169,
+            "standard_error": 0.4346435051452705,
+            "ci95": {
+              "下限": 4.987638729915272,
+              "上限": 6.6914412700847326,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 29.19770000000002,
+          "standardized_effect_ci95": {
+            "下限": 24.938193649576366,
+            "上限": 33.45720635042367
+          },
+          "direction": 1,
+          "rank": 1
+        },
+        {
+          "key": "actor:alpha:风险容忍",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.55,
+          "lower": 0.3,
+          "upper": 0.8,
+          "perturbed_value": 0.45,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 63.891130000000025,
+          "metric_delta": -5.521439999999997,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -5.521439999999997,
+            "sd": 13.645393497077656,
+            "standard_error": 0.4315052302001555,
+            "ci95": {
+              "下限": -6.3671902511923015,
+              "上限": -4.675689748807692,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 27.607199999999988,
+          "standardized_effect_ci95": {
+            "下限": 23.37844874403846,
+            "上限": 31.835951255961515
+          },
+          "direction": -1,
+          "rank": 2
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.4,
+          "actual_delta": -0.1,
+          "standardized_delta": -0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 64.03185000000002,
+          "metric_delta": -5.38072,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -5.38072,
+            "sd": 12.963071121246525,
+            "standard_error": 0.4099283021389175,
+            "ci95": {
+              "下限": -6.1841794721922785,
+              "上限": -4.577260527807722,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 26.903600000000008,
+          "standardized_effect_ci95": {
+            "下限": 22.886302639038615,
+            "上限": 30.920897360961398
+          },
+          "direction": -1,
+          "rank": 3
+        },
+        {
+          "key": "actor:beta:风险容忍",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "风险容忍",
+          "baseline_value": 0.5,
+          "lower": 0.25,
+          "upper": 0.75,
+          "perturbed_value": 0.6,
+          "actual_delta": 0.1,
+          "standardized_delta": 0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 74.77367000000001,
+          "metric_delta": 5.361100000000002,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 5.361100000000002,
+            "sd": 13.018665847560934,
+            "standard_error": 0.41168636174938983,
+            "ci95": {
+              "下限": 4.554194730971198,
+              "上限": 6.168005269028806,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 26.805500000000016,
+          "standardized_effect_ci95": {
+            "下限": 22.770973654855997,
+            "上限": 30.84002634514404
+          },
+          "direction": 1,
+          "rank": 4
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.8,
+          "actual_delta": 0.08,
+          "standardized_delta": 0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.52043,
+          "metric_delta": 1.1078599999999998,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 1.1078599999999998,
+            "sd": 6.300301772361572,
+            "standard_error": 0.19923303547058246,
+            "ci95": {
+              "下限": 0.7173632504776581,
+              "上限": 1.4983567495223415,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 5.539299999999995,
+          "standardized_effect_ci95": {
+            "下限": 3.5868162523882874,
+            "上限": 7.491783747611701
+          },
+          "direction": 1,
+          "rank": 5
+        },
+        {
+          "key": "actor:beta:决心",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.72,
+          "lower": 0.5,
+          "upper": 0.9,
+          "perturbed_value": 0.64,
+          "actual_delta": -0.08,
+          "standardized_delta": -0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 68.35356999999999,
+          "metric_delta": -1.0589999999999993,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -1.0589999999999993,
+            "sd": 5.718706830027822,
+            "standard_error": 0.1808413885364931,
+            "ci95": {
+              "下限": -1.4134491215315257,
+              "上限": -0.7045508784684729,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 5.294999999999992,
+          "standardized_effect_ci95": {
+            "下限": 3.522754392342361,
+            "上限": 7.067245607657622
+          },
+          "direction": -1,
+          "rank": 6
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.86,
+          "actual_delta": 0.08,
+          "standardized_delta": 0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.32513999999999,
+          "metric_delta": 0.9125700000000002,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.9125700000000002,
+            "sd": 5.665263639691167,
+            "standard_error": 0.1791513664675958,
+            "ci95": {
+              "下限": 0.5614333217235125,
+              "上限": 1.2637066782764879,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 4.562850000000002,
+          "standardized_effect_ci95": {
+            "下限": 2.807166608617563,
+            "上限": 6.318533391382441
+          },
+          "direction": 1,
+          "rank": 7
+        },
+        {
+          "key": "actor:alpha:决心",
+          "actor_id": "alpha",
+          "scope": "actor",
+          "name": "决心",
+          "baseline_value": 0.78,
+          "lower": 0.55,
+          "upper": 0.95,
+          "perturbed_value": 0.7,
+          "actual_delta": -0.08,
+          "standardized_delta": -0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 68.57756000000003,
+          "metric_delta": -0.8350100000000003,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.8350100000000003,
+            "sd": 5.002346776581312,
+            "standard_error": 0.15818809459998387,
+            "ci95": {
+              "下限": -1.1450586654159687,
+              "上限": -0.5249613345840318,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": 4.175050000000002,
+          "standardized_effect_ci95": {
+            "下限": 2.6248066729201596,
+            "上限": 5.725293327079845
+          },
+          "direction": -1,
+          "rank": 8
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.05,
+          "actual_delta": -0.05,
+          "standardized_delta": -0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 70.22446000000001,
+          "metric_delta": 0.8118899999999996,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": 0.8118899999999996,
+            "sd": 5.4057605732473695,
+            "standard_error": 0.17094515896999168,
+            "ci95": {
+              "下限": 0.47683748841881585,
+              "上限": 1.1469425115811833,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -4.059449999999997,
+          "standardized_effect_ci95": {
+            "下限": -5.734712557905916,
+            "上限": -2.384187442094079
+          },
+          "direction": -1,
+          "rank": 9
+        },
+        {
+          "key": "actor:beta:初始信任",
+          "actor_id": "beta",
+          "scope": "actor",
+          "name": "初始信任",
+          "baseline_value": 0.1,
+          "lower": 0.05,
+          "upper": 0.3,
+          "perturbed_value": 0.15,
+          "actual_delta": 0.05,
+          "standardized_delta": 0.2,
+          "metric": "mean_final_tension",
+          "baseline_metric": 69.41257000000003,
+          "variant_metric": 68.82946999999999,
+          "metric_delta": -0.5831,
+          "metric_delta_source": "paired_mean_difference",
+          "paired_difference": {
+            "n": 1000,
+            "mean": -0.5831,
+            "sd": 4.084064369200336,
+            "standard_error": 0.12914945517411885,
+            "ci95": {
+              "下限": -0.8362329321412729,
+              "上限": -0.329967067858727,
+              "方法": "normal_approximation"
+            }
+          },
+          "standardized_effect": -2.915499999999999,
+          "standardized_effect_ci95": {
+            "下限": -4.181164660706363,
+            "上限": -1.6498353392936345
+          },
+          "direction": 1,
+          "rank": 10
+        }
+      ]
+    }
+  ],
+  "boundary": "Local one-factor analysis at declared magnitudes. Rankings depend on the base point, perturbation size, and parameter scale; they are not global variable importance."
+}

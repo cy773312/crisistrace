@@ -1,0 +1,216 @@
+{
+  "schema": "crisistrace-synthetic-benchmark/v1",
+  "benchmark_id": "SYN-10",
+  "condition_id": "BASE",
+  "version": "1.0.0-phase4.3",
+  "status": "freeze-candidate",
+  "created_at": "2026-12-03",
+  "title": "Similar trajectory, multiple explanations",
+  "research_purpose": "Test preservation of competing interpretations in mechanism output.",
+  "theoretical_motivation": "Process tracing requires differentiating rival explanations rather than selecting the first plausible story.",
+  "initial_conditions": [
+    "One actor is escalation-prone; one is a mediator; one is restrained.",
+    "Initial tension is moderate.",
+    "No intervention is applied."
+  ],
+  "agent_parameters": {
+    "note": "Parameters are modeling assumptions, not measurements of real decision makers.",
+    "actors": [
+      {
+        "id": "alpha",
+        "名称": "Escalatory Actor",
+        "角色": "修正主义者",
+        "能力": 0.8,
+        "决心": 0.82,
+        "风险容忍": 0.5,
+        "初始信任": 0.2,
+        "立场": 78
+      },
+      {
+        "id": "beta",
+        "名称": "Mediator",
+        "角色": "调解者",
+        "能力": 0.55,
+        "决心": 0.4,
+        "风险容忍": 0.2,
+        "初始信任": 0.7,
+        "立场": 50
+      },
+      {
+        "id": "gamma",
+        "名称": "Restrained Actor",
+        "角色": "现状维护者",
+        "能力": 0.5,
+        "决心": 0.45,
+        "风险容忍": 0.25,
+        "初始信任": 0.65,
+        "立场": 48
+      }
+    ]
+  },
+  "information_structure": {
+    "mode": "完全信息",
+    "description": "Opponent capability is visible; resolve, risk tolerance, stance, interests, and initial trust are not visible to actors."
+  },
+  "decision_rules": {
+    "rule_id": "rule:weighted-score-softmax/v1",
+    "description": "Six-term weighted score followed by softmax/Gumbel-max selection. Actions are broadcast; there is no targeted signalling or formal alliance commitment.",
+    "model_version": "crisistrace-model/v1"
+  },
+  "randomness_configuration": {
+    "stream_mode": "actor_round",
+    "note": "Pilot seeds come from the PILOT block 1001–1010. Formal seeds are not selected here.",
+    "pilot_seed_block": [
+      1001,
+      1010
+    ]
+  },
+  "expected_model_properties": [
+    "SYN10-P1",
+    "SYN10-P2"
+  ],
+  "expected_property_details": [
+    {
+      "id": "SYN10-P1",
+      "property": "Alternative explanations remain attached to candidates.",
+      "assertion": "Each candidate carries its template alternative_explanations; the software does not select a true explanation.",
+      "basis": "mechanisms/templates.js and matcher output.",
+      "guaranteed": true
+    },
+    {
+      "id": "SYN10-P2",
+      "property": "The same trace may support more than one template.",
+      "assertion": "No uniqueness constraint is imposed across mechanism candidates.",
+      "basis": "matcher design.",
+      "guaranteed": false
+    }
+  ],
+  "potential_alternative_outcomes": [
+    "Only a threat-feedback candidate may appear.",
+    "Only a restraint or negotiation candidate may appear.",
+    "No candidate may clear the partial threshold."
+  ],
+  "known_limitations": [
+    "This is a synthetic scenario, not a historical case or an empirical claim.",
+    "Actor parameters are researcher-specified modeling assumptions.",
+    "The outcome label is a descriptive threshold partition, not a prediction or equilibrium.",
+    "No signaling, audience-cost, alliance-commitment, or targeted-interaction mechanism is implemented.",
+    "The model does not perform causal adjudication between theories."
+  ],
+  "scenario": {
+    "id": "syn-10-ambiguous-explanation",
+    "name": "SYN-10 Similar Trajectory, Multiple Explanations",
+    "shortName": "SYN-10 Ambiguity",
+    "era": "Synthetic benchmark",
+    "tag": "Explanatory ambiguity",
+    "background": "A mixed actor configuration can support both a threat-feedback reading and a mutual-restraint reading at different points. The benchmark tests whether the software keeps alternatives visible instead of choosing one.",
+    "question": "When one trajectory supports multiple candidate templates, does the output preserve the alternatives rather than declaring a single mechanism?",
+    "outcomeVariable": "Descriptive threshold outcome label",
+    "时间段": "Synthetic rounds 1–12",
+    "时间起点": "T+0",
+    "每回合天数": 1,
+    "行动集": [
+      "concede",
+      "negotiate",
+      "signal",
+      "coalition",
+      "delay",
+      "limited",
+      "full"
+    ],
+    "initialConditions": [
+      "One actor is escalation-prone; one is a mediator; one is restrained.",
+      "Initial tension is moderate.",
+      "No intervention is applied."
+    ],
+    "行为体": [
+      {
+        "id": "alpha",
+        "名称": "Escalatory Actor",
+        "简称": "EA",
+        "角色": "修正主义者",
+        "颜色": "#E0677A",
+        "能力": 0.8,
+        "决心": 0.82,
+        "风险容忍": 0.5,
+        "初始信任": 0.2,
+        "立场": 78,
+        "利益": [
+          {
+            "名称": "Security",
+            "权重": 0.5
+          },
+          {
+            "名称": "Status",
+            "权重": 0.35
+          },
+          {
+            "名称": "Regime",
+            "权重": 0.15
+          }
+        ]
+      },
+      {
+        "id": "beta",
+        "名称": "Mediator",
+        "简称": "ME",
+        "角色": "调解者",
+        "颜色": "#6FB3A8",
+        "能力": 0.55,
+        "决心": 0.4,
+        "风险容忍": 0.2,
+        "初始信任": 0.7,
+        "立场": 50,
+        "利益": [
+          {
+            "名称": "Stability",
+            "权重": 0.6
+          },
+          {
+            "名称": "Relationship",
+            "权重": 0.4
+          }
+        ]
+      },
+      {
+        "id": "gamma",
+        "名称": "Restrained Actor",
+        "简称": "RA",
+        "角色": "现状维护者",
+        "颜色": "#5B8DEF",
+        "能力": 0.5,
+        "决心": 0.45,
+        "风险容忍": 0.25,
+        "初始信任": 0.65,
+        "立场": 48,
+        "利益": [
+          {
+            "名称": "Welfare",
+            "权重": 0.5
+          },
+          {
+            "名称": "Security",
+            "权重": 0.3
+          },
+          {
+            "名称": "Relationship",
+            "权重": 0.2
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "最大回合": 12,
+      "温度": 0.4,
+      "学习率": 0.12,
+      "初始紧张度": 50,
+      "初始合作度": 0.4,
+      "信息模式": "完全信息",
+      "信念更新模式": "分数伪计数",
+      "信任模式": "标量",
+      "随机流模式": "actor_round"
+    },
+    "historical": null
+  },
+  "conditions": []
+}

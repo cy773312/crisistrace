@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/mechanism.schema.json",
+  "title": "CrisisTrace candidate mechanism",
+  "description": "A rule-matched, model-internal candidate mechanism. Matching is not empirical validation and does not establish real-world causation.",
+  "type": "object",
+  "required": [
+    "schema",
+    "candidate_id",
+    "run_id",
+    "mechanism_id",
+    "mechanism_name",
+    "match_status",
+    "rule_satisfaction",
+    "matched_event_ids",
+    "conditions",
+    "researcher"
+  ],
+  "properties": {
+    "schema": {
+      "const": "crisistrace-mechanism/v1"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "mechanism_id": {
+      "type": "string",
+      "pattern": "^MECH-[A-Z0-9-]+$"
+    },
+    "mechanism_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_version": {
+      "type": "string"
+    },
+    "matcher_version": {
+      "type": "string"
+    },
+    "match_status": {
+      "enum": [
+        "matched",
+        "partial",
+        "excluded"
+      ]
+    },
+    "rule_satisfaction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rule_satisfaction_meaning": {
+      "type": "string"
+    },
+    "required_satisfied": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "required_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "anchor_event_id": {
+      "type": "string"
+    },
+    "round_start": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "round_end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "failed_conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "intermediate_states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "event_type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "观察值": {}
+        }
+      }
+    },
+    "alternative_explanations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exclusion_conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "does_not_establish": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_empirical_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "researcher": {
+      "$ref": "#/$defs/review"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "matcher_version",
+        "event_run_id"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string"
+        },
+        "template_version": {
+          "type": "string"
+        },
+        "matcher_version": {
+          "type": "string"
+        },
+        "event_run_id": {
+          "type": "string"
+        },
+        "generated_by": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "description",
+        "satisfied"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exclusion": {
+          "type": "boolean"
+        },
+        "satisfied": {
+          "type": "boolean"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed": {},
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "review_status"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "automatically_suggested",
+            "researcher_reviewed",
+            "researcher_confirmed_model_consistent",
+            "researcher_rejected",
+            "requires_further_evidence"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "theoretical_label": {
+          "type": "string"
+        },
+        "reviewed_by": {
+          "const": "researcher"
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "required": [
+        "mechanism_id",
+        "mechanism_name",
+        "theoretical_source",
+        "scope_conditions",
+        "required_event_types",
+        "event_order_constraints",
+        "actor_relationships",
+        "state_conditions",
+        "expected_intermediate_states",
+        "alternative_explanations",
+        "exclusion_conditions"
+      ],
+      "properties": {
+        "template_version": {
+          "type": "string"
+        },
+        "mechanism_id": {
+          "type": "string",
+          "pattern": "^MECH-[A-Z0-9-]+$"
+        },
+        "mechanism_name": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "model_support": {
+          "enum": [
+            "direct",
+            "partial",
+            "theoretical_only"
+          ]
+        },
+        "inactive_reason": {
+          "type": "string"
+        },
+        "theoretical_source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "citation",
+              "claim"
+            ],
+            "properties": {
+              "citation": {
+                "type": "string"
+              },
+              "claim": {
+                "type": "string"
+              },
+              "verification": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "scope_conditions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "required_event_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_order_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "actor_relationships": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "state_conditions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "expected_intermediate_states": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "alternative_explanations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "exclusion_conditions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "does_not_establish": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_empirical_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

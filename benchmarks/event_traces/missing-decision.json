@@ -1,0 +1,724 @@
+{
+  "schema": "crisistrace-manual-trace/v1",
+  "trace_id": "missing-decision",
+  "version": "1.0.0-phase4.3",
+  "manual_test_data": true,
+  "warning": "This is manually constructed test data, not a simulation run, historical record, or empirical evidence.",
+  "description": "The same trajectory with one Decision event removed.",
+  "defect_class": "missing_required_event",
+  "record": {
+    "记录id": "manual-trace",
+    "场景id": "SYN-MANUAL-TRACE",
+    "场景名称": "Manually constructed trace benchmark",
+    "种子": 20001,
+    "参数": {
+      "最大回合": 3,
+      "信息模式": "完全信息",
+      "温度": 0.3,
+      "学习率": 0.12
+    },
+    "初始状态": [
+      {
+        "id": "alpha",
+        "名称": "Actor Alpha",
+        "初始信任": 0.4
+      },
+      {
+        "id": "beta",
+        "名称": "Actor Beta",
+        "初始信任": 0.4
+      }
+    ],
+    "结局": {
+      "标签": "冲突升级",
+      "最终紧张度": 88.38,
+      "峰值紧张度": 88.38
+    },
+    "事件": [
+      {
+        "event_id": "manual-trace:000001",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 1,
+        "round": 1,
+        "event_type": "Observation",
+        "actor_id": "alpha",
+        "observations": {
+          "威胁": 0.7,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "beta": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "manual-trace:000002",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 2,
+        "round": 1,
+        "event_type": "Observation",
+        "actor_id": "beta",
+        "observations": {
+          "威胁": 0.2,
+          "上轮合作度": 0.5,
+          "对手能力": {
+            "alpha": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "manual-trace:000003",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 3,
+        "round": 1,
+        "event_type": "Decision",
+        "actor_id": "alpha",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.7,
+            "上轮合作度": 0.5,
+            "对手信任": {
+              "beta": 0.4
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "full",
+            "label": "全面升级",
+            "utility": 1.2,
+            "probability": 0.7
+          },
+          {
+            "action": "negotiate",
+            "label": "外交磋商",
+            "utility": 0.2,
+            "probability": 0.3
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "manual-trace:000001"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000005",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 5,
+        "round": 1,
+        "event_type": "Action",
+        "actor_id": "alpha",
+        "action": "full",
+        "target_id": null,
+        "observations": {
+          "攻击性": 1,
+          "选择概率": 0.5,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000003"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000006",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 6,
+        "round": 1,
+        "event_type": "Action",
+        "actor_id": "beta",
+        "action": "negotiate",
+        "target_id": null,
+        "observations": {
+          "攻击性": 0.12,
+          "选择概率": 0.5,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000004"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000007",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 7,
+        "round": 1,
+        "event_type": "Environmental",
+        "actor_id": null,
+        "observations": {
+          "攻击性统计": {
+            "平均": 0.56,
+            "最高": 1
+          }
+        },
+        "pre_state": {
+          "紧张度": 50
+        },
+        "post_state": {
+          "紧张度": 70.61
+        },
+        "state_delta": {
+          "紧张度": 20.61
+        },
+        "triggering_conditions": {
+          "惯性": 0.55
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ],
+        "related_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000008",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 8,
+        "round": 1,
+        "event_type": "Interaction",
+        "actor_id": null,
+        "observations": {
+          "互动": [
+            {
+              "类型": "共振升级",
+              "描述": "共振升级"
+            },
+            {
+              "类型": "不对称施压",
+              "描述": "不对称施压"
+            }
+          ]
+        },
+        "triggering_conditions": {
+          "规则": "互动事件识别"
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ],
+        "related_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000009",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 9,
+        "round": 1,
+        "event_type": "BeliefUpdate",
+        "actor_id": "alpha",
+        "pre_state": {
+          "信任": 0.4,
+          "敌意": {
+            "beta": 0.6
+          }
+        },
+        "post_state": {
+          "信任": 0.38,
+          "敌意": {
+            "beta": 0.72
+          }
+        },
+        "state_delta": {
+          "信任": -0.02,
+          "敌意": {
+            "beta": 0.12
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ],
+        "related_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000010",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 10,
+        "round": 1,
+        "event_type": "BeliefUpdate",
+        "actor_id": "beta",
+        "pre_state": {
+          "信任": 0.4,
+          "敌意": {
+            "alpha": 0.6
+          }
+        },
+        "post_state": {
+          "信任": 0.37,
+          "敌意": {
+            "alpha": 0.63
+          }
+        },
+        "state_delta": {
+          "信任": -0.03,
+          "敌意": {
+            "alpha": 0.03
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ],
+        "related_event_ids": [
+          "manual-trace:000005",
+          "manual-trace:000006"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000011",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 11,
+        "round": 1,
+        "event_type": "StateTransition",
+        "actor_id": null,
+        "pre_state": {
+          "紧张度": 50
+        },
+        "post_state": {
+          "紧张度": 70.61
+        },
+        "state_delta": {
+          "紧张度": 20.61
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "manual-trace:000007",
+          "manual-trace:000009",
+          "manual-trace:000010"
+        ],
+        "related_event_ids": [
+          "manual-trace:000007",
+          "manual-trace:000009",
+          "manual-trace:000010"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000012",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 12,
+        "round": 2,
+        "event_type": "Observation",
+        "actor_id": "alpha",
+        "observations": {
+          "威胁": 0.78,
+          "上轮合作度": 0.48,
+          "对手能力": {
+            "beta": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "manual-trace:000013",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 13,
+        "round": 2,
+        "event_type": "Observation",
+        "actor_id": "beta",
+        "observations": {
+          "威胁": 0.3,
+          "上轮合作度": 0.48,
+          "对手能力": {
+            "alpha": 0.6
+          }
+        },
+        "provenance_type": "observed"
+      },
+      {
+        "event_id": "manual-trace:000014",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 14,
+        "round": 2,
+        "event_type": "Decision",
+        "actor_id": "alpha",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.78,
+            "上轮合作度": 0.48,
+            "对手信任": {
+              "beta": 0.4
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "full",
+            "label": "全面升级",
+            "utility": 1.3,
+            "probability": 0.75
+          },
+          {
+            "action": "limited",
+            "label": "有限升级",
+            "utility": 0.7,
+            "probability": 0.25
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "manual-trace:000012"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000015",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 15,
+        "round": 2,
+        "event_type": "Decision",
+        "actor_id": "beta",
+        "decision_rule_id": "rule:weighted-score-softmax/v1",
+        "decision_inputs": {
+          "上下文": {
+            "威胁": 0.3,
+            "上轮合作度": 0.48,
+            "对手信任": {
+              "alpha": 0.4
+            }
+          },
+          "温度": 0.3,
+          "信息模式": "完全信息"
+        },
+        "decision_scores": [
+          {
+            "action": "limited",
+            "label": "有限升级",
+            "utility": 0.6,
+            "probability": 0.6
+          },
+          {
+            "action": "negotiate",
+            "label": "外交磋商",
+            "utility": 0.4,
+            "probability": 0.4
+          }
+        ],
+        "random_draws": {
+          "种子": 20001,
+          "随机流模式": "actor_round"
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "manual-trace:000013"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000016",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 16,
+        "round": 2,
+        "event_type": "Action",
+        "actor_id": "alpha",
+        "action": "full",
+        "target_id": null,
+        "observations": {
+          "攻击性": 1,
+          "选择概率": 0.5,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000014"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000017",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 17,
+        "round": 2,
+        "event_type": "Action",
+        "actor_id": "beta",
+        "action": "limited",
+        "target_id": null,
+        "observations": {
+          "攻击性": 0.64,
+          "选择概率": 0.5,
+          "实际干预": false
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000015"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000018",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 18,
+        "round": 2,
+        "event_type": "Environmental",
+        "actor_id": null,
+        "observations": {
+          "攻击性统计": {
+            "平均": 0.56,
+            "最高": 1
+          }
+        },
+        "pre_state": {
+          "紧张度": 70.61
+        },
+        "post_state": {
+          "紧张度": 88.38
+        },
+        "state_delta": {
+          "紧张度": 17.77
+        },
+        "triggering_conditions": {
+          "惯性": 0.55
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ],
+        "related_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000019",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 19,
+        "round": 2,
+        "event_type": "Interaction",
+        "actor_id": null,
+        "observations": {
+          "互动": [
+            {
+              "类型": "共振升级",
+              "描述": "共振升级"
+            }
+          ]
+        },
+        "triggering_conditions": {
+          "规则": "互动事件识别"
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ],
+        "related_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000020",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 20,
+        "round": 2,
+        "event_type": "BeliefUpdate",
+        "actor_id": "alpha",
+        "pre_state": {
+          "信任": 0.4,
+          "敌意": {
+            "beta": 0.6
+          }
+        },
+        "post_state": {
+          "信任": 0.39,
+          "敌意": {
+            "beta": 0.65
+          }
+        },
+        "state_delta": {
+          "信任": -0.01,
+          "敌意": {
+            "beta": 0.05
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ],
+        "related_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000021",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 21,
+        "round": 2,
+        "event_type": "BeliefUpdate",
+        "actor_id": "beta",
+        "pre_state": {
+          "信任": 0.4,
+          "敌意": {
+            "alpha": 0.6
+          }
+        },
+        "post_state": {
+          "信任": 0.38,
+          "敌意": {
+            "alpha": 0.6599999999999999
+          }
+        },
+        "state_delta": {
+          "信任": -0.02,
+          "敌意": {
+            "alpha": 0.06
+          }
+        },
+        "triggering_conditions": {
+          "规则": "Beta 信念 / RW 信任更新"
+        },
+        "provenance_type": "data_dependency",
+        "parent_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ],
+        "related_event_ids": [
+          "manual-trace:000016",
+          "manual-trace:000017"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000022",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 22,
+        "round": 2,
+        "event_type": "StateTransition",
+        "actor_id": null,
+        "pre_state": {
+          "紧张度": 70.61
+        },
+        "post_state": {
+          "紧张度": 88.38
+        },
+        "state_delta": {
+          "紧张度": 17.77
+        },
+        "provenance_type": "computed",
+        "parent_event_ids": [
+          "manual-trace:000018",
+          "manual-trace:000020",
+          "manual-trace:000021"
+        ],
+        "related_event_ids": [
+          "manual-trace:000018",
+          "manual-trace:000020",
+          "manual-trace:000021"
+        ]
+      },
+      {
+        "event_id": "manual-trace:000023",
+        "run_id": "manual-trace",
+        "scenario_id": "SYN-MANUAL-TRACE",
+        "model_version": "crisistrace-model/v1",
+        "sequence": 23,
+        "round": 2,
+        "event_type": "Termination",
+        "actor_id": null,
+        "observations": {
+          "原因": "达到最大回合（2）",
+          "回合数": 2,
+          "最大回合": 2
+        },
+        "pre_state": {
+          "紧张度": 88.38
+        },
+        "post_state": {
+          "结局": "冲突升级",
+          "最终紧张度": 88.38
+        },
+        "provenance_type": "rule_triggered",
+        "parent_event_ids": [
+          "manual-trace:000022"
+        ]
+      }
+    ]
+  },
+  "independent_labels": {
+    "expected_integrity_errors": [
+      "missing Decision beta round 1"
+    ],
+    "expected_candidates": [
+      {
+        "mechanism_id": "MECH-THREAT-ESCALATION",
+        "status": "matched"
+      }
+    ],
+    "matcher_note": "By independent rule reading, T1.order filters missing events out of the sequence list, so removing a Decision does not change the order result; the integrity check, not the template, detects the missing event."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crisistrace.local/schemas/intervention.schema.json",
+  "title": "CrisisTrace model-internal intervention",
+  "description": "A researcher-specified intervention on a baseline run. The intervention is applied inside the model; it is not a claim about a real-world causal effect. The kernel validates target availability, value ranges, original values against the baseline, and type-specific constraints beyond this structural schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "intervention_id",
+    "baseline_run_id",
+    "intervention_type",
+    "application_stage",
+    "intervention_round",
+    "intervention_duration",
+    "intervention_mode",
+    "changes",
+    "affected_variables",
+    "preserved_conditions",
+    "theoretical_justification",
+    "composite",
+    "source"
+  ],
+  "properties": {
+    "schema": {
+      "const": "crisistrace-intervention/v1"
+    },
+    "intervention_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intervention_type": {
+      "type": "string",
+      "enum": [
+        "INITIAL_PARAMETER",
+        "DYNAMIC_STATE",
+        "ACTION",
+        "INFORMATION",
+        "RULE"
+      ]
+    },
+    "application_stage": {
+      "type": "string",
+      "enum": [
+        "BEFORE_RUN",
+        "ROUND_START"
+      ]
+    },
+    "intervention_round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "intervention_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Number of rounds in the intervention window; null means until the end of the run."
+    },
+    "intervention_mode": {
+      "type": "string",
+      "enum": [
+        "one_shot",
+        "sustained"
+      ]
+    },
+    "intervention_target": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/target"
+        }
+      ]
+    },
+    "original_value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ],
+      "description": "Value in the baseline at the application point, or null for a composite intervention; the kernel derives and checks it from the baseline."
+    },
+    "modified_value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ],
+      "description": "Researcher-specified replacement value; null for a composite intervention."
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/change"
+      }
+    },
+    "affected_variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/target"
+      }
+    },
+    "preserved_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "theoretical_justification": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Researcher-authored justification. The software does not generate or infer this text."
+    },
+    "researcher_note": {
+      "type": "string"
+    },
+    "composite": {
+      "type": "boolean",
+      "description": "True when changes contains more than one target. Composite effects must not be attributed to a single variable."
+    },
+    "source": {
+      "const": "RESEARCHER"
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "variable",
+        "path"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opponent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "original_value",
+        "modified_value"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "original_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "modified_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "original_value_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "schema": "crisistrace-independent-bayes-reference/v1",
+  "source": "Python standard-library implementation; does not import src/bayesian",
+  "cases": {
+    "J1-single-observation": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "marginal_likelihood": 0.6000000000000001,
+      "log_marginal_likelihood": -0.5108256237659906
+    },
+    "J2-three-hypotheses": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.5142857142857142,
+        "H2": 0.34285714285714286,
+        "H3": 0.14285714285714288
+      },
+      "marginal_likelihood": 0.35000000000000003,
+      "log_marginal_likelihood": -1.0498221244986776
+    },
+    "J3-zero-likelihood-one-hypothesis": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 1.0,
+        "H2": 0.0
+      },
+      "marginal_likelihood": 0.4,
+      "log_marginal_likelihood": -0.916290731874155
+    },
+    "J4-zero-normalization": {
+      "status": "error",
+      "reason": "zero normalization"
+    },
+    "J5-invalid-prior": {
+      "status": "error",
+      "reason": "invalid prior"
+    },
+    "J6-prior-sum-not-one": {
+      "status": "error",
+      "reason": "priors do not sum to 1"
+    },
+    "J7-relative-conditional": {
+      "status": "relative_conditional",
+      "posterior": {
+        "H1": 0.6666666666666666,
+        "H2": 0.33333333333333337
+      },
+      "marginal_likelihood": 0.6000000000000001,
+      "log_marginal_likelihood": -0.5108256237659906
+    },
+    "J8-incomplete-not-acknowledged": {
+      "status": "error",
+      "reason": "exhaustiveness not acknowledged"
+    },
+    "J9-compatible-hypotheses": {
+      "status": "pairwise_only",
+      "reason": "compatible hypotheses"
+    },
+    "J10-conditional-hypothesis": {
+      "status": "blocked",
+      "reason": "conditional hypothesis"
+    },
+    "J11-mixed-sets": {
+      "status": "blocked",
+      "reason": "mixed set_id"
+    },
+    "J12-single-hypothesis": {
+      "status": "blocked",
+      "reason": "fewer than two hypotheses"
+    },
+    "J13-extreme-priors": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.0,
+        "H2": 1.0
+      },
+      "marginal_likelihood": 0.10000000000000002,
+      "log_marginal_likelihood": -2.3025850929940455
+    },
+    "J14-extreme-likelihoods": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 1.0,
+        "H2": 0.0
+      },
+      "marginal_likelihood": 0.5,
+      "log_marginal_likelihood": -0.6931471805599453
+    },
+    "P1-neutral": {
+      "status": "ok",
+      "prior_odds": 0.6666666666666667,
+      "likelihood_ratio": 1.0,
+      "bayes_factor": 1.0,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4
+    },
+    "P2-strong-support": {
+      "status": "ok",
+      "prior_odds": 0.4285714285714286,
+      "likelihood_ratio": 9.0,
+      "bayes_factor": 9.0,
+      "posterior_odds": 3.8571428571428577,
+      "posterior": 0.7941176470588236
+    },
+    "P3-incompatible": {
+      "status": "ok",
+      "prior_odds": 0.4285714285714286,
+      "likelihood_ratio": 0.0,
+      "bayes_factor": 0.0,
+      "posterior_odds": 0.0,
+      "posterior": 0.0
+    },
+    "P4-single-strong": {
+      "status": "ok",
+      "prior_odds": 0.6666666666666667,
+      "likelihood_ratio": 18.999999999999996,
+      "bayes_factor": 18.999999999999996,
+      "posterior_odds": 12.666666666666666,
+      "posterior": 0.926829268292683
+    },
+    "P5-conflicting-items": {
+      "status": "ok",
+      "prior_odds": 0.6666666666666667,
+      "likelihood_ratio": 1.0,
+      "bayes_factor": 1.0,
+      "posterior_odds": 0.6666666666666667,
+      "posterior": 0.4
+    },
+    "P6-multiple-weak": {
+      "status": "ok",
+      "prior_odds": 0.6666666666666667,
+      "likelihood_ratio": 1.7279999999999998,
+      "bayes_factor": 1.7279999999999998,
+      "posterior_odds": 1.152,
+      "posterior": 0.5353159851301115
+    },
+    "P7-zero-zero": {
+      "status": "error",
+      "reason": "both likelihoods zero"
+    },
+    "P8-infinite-lr": {
+      "status": "ok",
+      "prior_odds": 0.6666666666666667,
+      "likelihood_ratio": "Infinity",
+      "bayes_factor": "Infinity",
+      "posterior_odds": "Infinity",
+      "posterior": 1.0
+    },
+    "P9-absorbing-prior": {
+      "status": "error",
+      "reason": "prior outside (0,1)"
+    },
+    "D1-independent": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.8235294117647058,
+        "H2": 0.17647058823529413
+      },
+      "marginal_likelihood": 0.33999999999999997,
+      "log_marginal_likelihood": -1.07880966137193
+    },
+    "D2-dependent-unmodeled": {
+      "status": "blocked",
+      "reason": "dependent unmodeled"
+    },
+    "D3-joint-likelihood": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.823529411764706,
+        "H2": 0.17647058823529413
+      },
+      "marginal_likelihood": 0.33999999999999997,
+      "log_marginal_likelihood": -1.07880966137193
+    },
+    "D4-conflicting-joint": {
+      "status": "blocked",
+      "reason": "conflicting joint likelihoods in g1"
+    },
+    "D5-unknown-independence": {
+      "status": "blocked",
+      "reason": "unknown independence"
+    },
+    "D6-scalar-likelihood": {
+      "status": "error",
+      "reason": "scalar or missing likelihood"
+    },
+    "D7-correct-joint-difference": {
+      "status": "normalized_joint",
+      "posterior": {
+        "H1": 0.5999999999999999,
+        "H2": 0.39999999999999997
+      },
+      "marginal_likelihood": 0.25000000000000006,
+      "log_marginal_likelihood": -1.3862943611198904
+    },
+    "S1-prior": {
+      "status": "ok",
+      "H1_posterior_values": [
+        0.36,
+        0.9
+      ],
+      "H1_posterior_range": [
+        0.36,
+        0.9
+      ]
+    },
+    "S2-likelihood": {
+      "status": "ok",
+      "H1_posterior_values": [
+        0.5555555555555556,
+        0.7122302158273381,
+        0.7272727272727273,
+        0.6153846153846154
+      ],
+      "H1_posterior_range": [
+        0.5555555555555556,
+        0.7272727272727273
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "crisistrace-bayesian-manifest/v1",
+  "version": "1.0.0-phase4.5",
+  "status": "frozen",
+  "freeze_date": "2026-12-03",
+  "model_version": "crisistrace-model/v1",
+  "files": [
+    {
+      "path": "benchmarks/bayesian_cases/cases.json",
+      "sha256": "bea5b8a747c0d0d55c80e5414c79a135ab84a8049fd262f43b6732fe89b5db81",
+      "bytes": 14218
+    },
+    {
+      "path": "experiments/bayesian/independent_bayes.py",
+      "sha256": "08800d74d7ce0b7dd0e12f96425028c138721ee244a21e02b47a6f12a40a72ac",
+      "bytes": 11206
+    },
+    {
+      "path": "experiments/bayesian/run-bayesian-evaluation.mjs",
+      "sha256": "265f03e0388283dbddf1967cfe6d5fd62a7eacef9007d5362783b21b0103063c",
+      "bytes": 21816
+    }
+  ],
+  "rules": [
+    "All probabilities are synthetic test values, not empirical estimates.",
+    "Expected arithmetic is generated independently in Python; it is not copied from src/bayesian.",
+    "Do not change cases after inspecting formal results.",
+    "No MCMC or empirical parameter estimation is part of this benchmark."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-02T16:07:20.333Z",
+  "seeds": [
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009,
+    20010,
+    20011,
+    20012,
+    20013,
+    20014,
+    20015,
+    20016,
+    20017,
+    20018,
+    20019,
+    20020
+  ],
+  "scenarios": {
+    "cuban-1962": {
+      "actor_round": {
+        "n": 20,
+        "actions_equal": 1,
+        "tension_equal": 1,
+        "outcome_equal": 1,
+        "divergent_seeds": []
+      },
+      "single_shared": {
+        "n": 20,
+        "actions_equal": 0,
+        "tension_equal": 0,
+        "outcome_equal": 0.6,
+        "divergent_seeds": [
+          20001,
+          20002,
+          20003,
+          20004,
+          20005,
+          20006,
+          20007,
+          20008,
+          20009,
+          20010,
+          20011,
+          20012,
+          20013,
+          20014,
+          20015,
+          20016,
+          20017,
+          20018,
+          20019,
+          20020
+        ]
+      }
+    },
+    "july-1914": {
+      "actor_round": {
+        "n": 20,
+        "actions_equal": 1,
+        "tension_equal": 1,
+        "outcome_equal": 1,
+        "divergent_seeds": []
+      },
+      "single_shared": {
+        "n": 20,
+        "actions_equal": 0,
+        "tension_equal": 0.35,
+        "outcome_equal": 1,
+        "divergent_seeds": [
+          20001,
+          20002,
+          20003,
+          20004,
+          20005,
+          20006,
+          20007,
+          20008,
+          20009,
+          20010,
+          20011,
+          20012,
+          20013,
+          20014,
+          20015,
+          20016,
+          20017,
+          20018,
+          20019,
+          20020
+        ]
+      }
+    },
+    "us-japan-semiconductor-1986": {
+      "actor_round": {
+        "n": 20,
+        "actions_equal": 1,
+        "tension_equal": 1,
+        "outcome_equal": 1,
+        "divergent_seeds": []
+      },
+      "single_shared": {
+        "n": 20,
+        "actions_equal": 0,
+        "tension_equal": 0.15,
+        "outcome_equal": 0.75,
+        "divergent_seeds": [
+          20001,
+          20002,
+          20003,
+          20004,
+          20005,
+          20006,
+          20007,
+          20008,
+          20009,
+          20010,
+          20011,
+          20012,
+          20013,
+          20014,
+          20015,
+          20016,
+          20017,
+          20018,
+          20019,
+          20020
+        ]
+      }
+    }
+  },
+  "initial_state_sensitivity": {
+    "note": "Different initial conditions are expected to change trajectories; this is not an order artifact.",
+    "rows": [
+      {
+        "seed": 20001,
+        "actionsEqual": true,
+        "tensionEqual": false,
+        "outcomeEqual": true,
+        "finalA": 58.8,
+        "finalB": 58.8
+      },
+      {
+        "seed": 20002,
+        "actionsEqual": true,
+        "tensionEqual": false,
+        "outcomeEqual": true,
+        "finalA": 57.49,
+        "finalB": 57.47
+      },
+      {
+        "seed": 20003,
+        "actionsEqual": true,
+        "tensionEqual": false,
+        "outcomeEqual": true,
+        "finalA": 50.01,
+        "finalB": 50.01
+      }
+    ]
+  }
+}
