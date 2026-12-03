@@ -29,8 +29,9 @@ required by the affiliation, remains the author's responsibility.
 ## Public release
 
 The research core is publicly available at https://github.com/cy773312/crisistrace
-(release `v2.0.0-prng`). A Zenodo DOI will be minted from that release; until the DOI
-exists, cite the repository URL and do not describe the package as Zenodo-archived.
+(release `v2.0.0-prng`) and archived at https://doi.org/10.5281/zenodo.24789042.
+The repository distributes the software; the Zenodo record provides the fixed-version
+citation DOI.
 
 ## Third-party software
 

@@ -3,7 +3,7 @@
 - Package: `crisistrace-research-core`
 - Version: `2.0.0-prng`
 - Model version: `crisistrace-model/v2.0.0-prng`
-- Status: public release; licenses activated; repository published; Zenodo DOI pending the `v2.0.0-prng` archive
+- Status: public release; licenses activated; repository published; Zenodo version DOI assigned
 - Repository: https://github.com/cy773312/crisistrace
 - Built from branch: `research/jcss-phase8.2`
 - Builder: `scripts/build-jcss-candidate.sh`
@@ -55,11 +55,11 @@
 
 ## 3. Sanitization
 
-The builder replaces the absolute local repository prefix with `<repo-root>` and internal material names with `<internal-material>` in text-like files (`.md`, `.txt`, `.json`, `.csv`, `.log`). It also replaces the author's contact email with a withheld placeholder in the package copy; the source repository retains the address pending the author's approval. This is a path/privacy sanitization, not a change to numerical results.
+The builder replaces the absolute local repository prefix with `<repo-root>` and internal material names with `<internal-material>` in text-like files (`.md`, `.txt`, `.json`, `.csv`, `.log`). The approved public contact address is hzchenyang@gmail.com. This is a path/privacy sanitization, not a change to numerical results.
 
 **Pre-release checks completed on 2026-12-03:**
 
-- The author's contact email remains withheld from the package pending explicit approval of a public address.
+- The public contact address is hzchenyang@gmail.com, approved by the author for the manuscript and repository metadata.
 - `CHANGELOG.md` references to private material names were replaced with `<internal-material>` by the builder; no private files are included.
 - `review/` is excluded from the package; internal AI-assisted audits are not external peer review.
 - A text scan of the built package found no author email addresses, local `/Users/...` paths, or API-key patterns. Binary files and dependency archives were not exhaustively scanned.
@@ -94,4 +94,4 @@ This is a clean-environment reproduction, not an independent researcher reproduc
 
 The author activated Apache-2.0 for code and CC BY 4.0 for original documentation/data on 2026-12-03. See `LICENSE`, `LICENSE-DATA`, and `NOTICE`. The historical MIT text remains an audit record and is not the current release license. Third-party dependencies and archival documents retain their original terms.
 
-The research core is publicly available at https://github.com/cy773312/crisistrace (release `v2.0.0-prng`). A Zenodo DOI will be minted from that release. Until the DOI exists, cite the repository URL and do not describe the package as Zenodo-archived.
+The research core is publicly available at https://github.com/cy773312/crisistrace (release `v2.0.0-prng`) and archived at https://doi.org/10.5281/zenodo.24789042.

@@ -1,6 +1,6 @@
 # Start Here — CrisisTrace Research Core
 
-**Status: public release `v2.0.0-prng`. Code is Apache-2.0; original documentation and data are CC BY 4.0. Repository: https://github.com/cy773312/crisistrace. Zenodo DOI: to be minted from the `v2.0.0-prng` release.**
+**Status: public release `v2.0.0-prng`. Code is Apache-2.0; original documentation and data are CC BY 4.0. Repository: https://github.com/cy773312/crisistrace. Archived at https://doi.org/10.5281/zenodo.24789042.**
 
 ## Run it
 
@@ -41,6 +41,5 @@ npm ci
 - Internal review documents and v1 figures are not included. Expanded v1 results
   are retained under `results/` because the artifact tests read them, and are also
   preserved in `archive/v1-ssrn-preprint/v1-results.tar.gz`.
-- The package is public at https://github.com/cy773312/crisistrace. A Zenodo DOI
-  will be minted from the `v2.0.0-prng` release. Until the DOI exists, cite the
-  repository URL and do not describe the package as Zenodo-archived.
+- The package is public at https://github.com/cy773312/crisistrace and archived at
+  https://doi.org/10.5281/zenodo.24789042.

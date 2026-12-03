@@ -15,10 +15,12 @@ authors:
     given-names: "Chen"
     alias: "陈扬"
     affiliation: "School of International Relations, Sun Yat-sen University"
-# Version 2.0.0-prng. The repository is public; the Zenodo DOI is not yet minted.
-# Do not add a DOI until it actually exists.
+    email: "hzchenyang@gmail.com"
+# Version 2.0.0-prng. Repository and Zenodo version DOI are public.
 version: "2.0.0-prng"
+date-released: 2026-12-03
 license: Apache-2.0
+doi: "10.5281/zenodo.24789042"
 repository-code: "https://github.com/cy773312/crisistrace"
 url: "https://github.com/cy773312/crisistrace"
 type: software

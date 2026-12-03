@@ -11,8 +11,8 @@
 | Role | Master's student |
 | Affiliation | School of International Relations, Sun Yat-sen University |
 | Author order | Sole author |
-| Contact author | Chen Yang, [contact email withheld pending author approval] |
-| ORCID | Not provided; no placeholder is used |
+| Contact author | Chen Yang, hzchenyang@gmail.com |
+| ORCID | Not provided; no ORCID identifier is asserted |
 
 ## 2. Contribution
 
@@ -44,7 +44,8 @@ Generative AI assistance is disclosed in `AI_USAGE.md`. AI is not an author and 
 - Competing interests: no known conflict. The author holds the copyright to the
   research software. The research core is licensed under Apache-2.0 (code) and CC BY
   4.0 (original documentation and data); it was publicly released at
-  https://github.com/cy773312/crisistrace on 2026-12-03.
+  https://github.com/cy773312/crisistrace on 2026-12-03 and archived at
+  https://doi.org/10.5281/zenodo.24789042.
 - ORCID: not provided; this is not treated as a project-closure blocker.
 
 ## 6. Open items

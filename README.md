@@ -1,6 +1,6 @@
 # CrisisTrace Research Core — Open-Source Research Software
 
-**Status: public research-software release `v2.0.0-prng`. Code is Apache-2.0; original documentation and data are CC BY 4.0. Repository: https://github.com/cy773312/crisistrace. A Zenodo DOI will be minted from the `v2.0.0-prng` release; until it exists, cite the repository URL.**
+**Status: public research-software release `v2.0.0-prng`. Code is Apache-2.0; original documentation and data are CC BY 4.0. Repository: https://github.com/cy773312/crisistrace. Archived at https://doi.org/10.5281/zenodo.24789042.**
 
 Start with `START_HERE.md` for the one-page map and expected values.
 
@@ -97,7 +97,7 @@ For Phase 8.4 archival research, the author commissioned and directed the invest
 
 **Activated 2026-12-03: Apache-2.0 for code; CC BY 4.0 for original documentation and data.** The full texts are `LICENSE`, `LICENSE-DATA`, and `NOTICE` at the package root. The author confirmed that the historical MIT text was not privately distributed, that no patent is being pursued, and that copyright is personally held.
 
-Third-party dependencies and third-party archival documents are not relicensed; see `THIRD_PARTY_LICENSES.md` and the case source register. The research core is publicly available at https://github.com/cy773312/crisistrace. A Zenodo DOI will be minted from the `v2.0.0-prng` release; until it exists, cite the repository URL.
+Third-party dependencies and third-party archival documents are not relicensed; see `THIRD_PARTY_LICENSES.md` and the case source register. The research core is publicly available at https://github.com/cy773312/crisistrace and archived at https://doi.org/10.5281/zenodo.24789042.
 
 ## Citation
 
